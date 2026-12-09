@@ -73,6 +73,49 @@ nav_active: home
   .features .trust-row .btn { margin-top: 1rem; display: inline-block; }
   @media (max-width: 820px) { .features .trust-list { grid-template-columns: 1fr; } }
 
+  /* ============ INTERACTIVE ROOF ============ */
+  .roof-anatomy { background: var(--white); border-top: 1px solid var(--line); padding: clamp(3rem, 6vw, 4.5rem) 0; }
+  .roof-anatomy .roof-heading { text-align: center; }
+  .roof-anatomy .roof-heading .eyebrow { color: var(--sky-deep) !important; }
+  .roof-anatomy .roof-heading .section-title { color: var(--black) !important; font-size: clamp(1.7rem, 3vw, 2.3rem) !important; line-height: 1.15 !important; }
+  .roof-anatomy .roof-heading .rule { background: var(--sky) !important; width: 48px; height: 3px; border-radius: 0; margin-left: auto; margin-right: auto; }
+  .roof-anatomy .roof-intro { max-width: 40rem; margin: 1rem auto 0; color: var(--body-text); font-size: 1rem; line-height: 1.7; }
+  .roof-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(1.75rem, 4vw, 3.5rem); align-items: center; margin-top: 2.25rem; }
+  .roof-figure { position: relative; border-radius: 14px; overflow: hidden; background: #86a95f; box-shadow: 0 14px 34px rgba(0,0,0,.16); }
+  .roof-figure svg { display: block; width: 100%; height: auto; }
+  .roof-figure .part { transition: filter .3s ease; }
+  .roof-figure .part.hl { filter: drop-shadow(0 0 2px #5CB8F0) drop-shadow(0 0 6px rgba(92,184,240,.9)); }
+  .roof-dot { position: absolute; transform: translate(-50%, -50%); width: 32px; height: 32px; border-radius: 50%; border: 3px solid var(--white); background: var(--sky); color: var(--black); font-family: 'Montserrat', Arial, sans-serif; font-weight: 800; font-size: .82rem; line-height: 1; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,.35); padding: 0; transition: opacity .25s ease, transform .2s ease; }
+  .roof-dot::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--sky); animation: roofPulse 2.2s ease-out infinite; pointer-events: none; }
+  .roof-dot:hover { transform: translate(-50%, -50%) scale(1.12); }
+  @keyframes roofPulse { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.9); opacity: 0; } }
+  .roof-figure.zoomed .roof-dot { opacity: 0; pointer-events: none; }
+  .roof-back { position: absolute; top: 12px; left: 12px; font-family: 'Montserrat', Arial, sans-serif; font-weight: 700; font-size: .85rem; background: var(--black); color: var(--white); border: 2px solid var(--sky); border-radius: 999px; padding: .45rem .95rem; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .25s ease, background .2s ease, color .2s ease; }
+  .roof-figure.zoomed .roof-back { opacity: 1; pointer-events: auto; }
+  .roof-back:hover { background: var(--sky); color: var(--black); }
+  .roof-panel { border-top: 3px solid var(--sky); padding-top: 1.25rem; min-height: 17rem; }
+  .roof-panel .roof-step { font-family: 'Montserrat', Arial, sans-serif; font-weight: 800; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--sky-deep); }
+  .roof-panel h3 { font-family: 'Montserrat', Arial, sans-serif; font-weight: 800; font-size: clamp(1.35rem, 2.2vw, 1.7rem); line-height: 1.2; letter-spacing: -0.015em; color: var(--black); margin: .4rem 0 .7rem; }
+  .roof-panel h4 { font-family: 'Montserrat', Arial, sans-serif; font-weight: 800; font-size: .78rem; letter-spacing: .07em; text-transform: uppercase; color: var(--black); margin: 1rem 0 .3rem; }
+  .roof-panel p { font-family: 'Inter', Arial, sans-serif; font-size: 1rem; line-height: 1.7; color: var(--body-text); margin: 0; }
+  .roof-nav { display: flex; gap: 1.1rem; margin-top: 1.4rem; }
+  .roof-nav[hidden] { display: none; }
+  .roof-nav button { font-family: 'Montserrat', Arial, sans-serif; font-weight: 700; font-size: .9rem; background: transparent; color: var(--sky-deep); border: 0; border-bottom: 2px solid var(--sky); padding: 0 0 2px; cursor: pointer; }
+  .roof-nav button:hover { color: var(--black); border-color: var(--black); }
+  .roof-list { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: 2rem; }
+  .roof-list button { font-family: 'Montserrat', Arial, sans-serif; font-weight: 700; font-size: .82rem; background: #f1f5f8; color: var(--black); border: 0; border-radius: 999px; padding: .5rem .95rem; cursor: pointer; transition: background .2s ease; }
+  .roof-list button:hover { background: #dcebf6; }
+  .roof-list button.active { background: var(--sky); }
+  @media (max-width: 900px) {
+    .roof-grid { grid-template-columns: 1fr; }
+    .roof-panel { min-height: 0; }
+  }
+  @media (max-width: 600px) {
+    .roof-dot { width: 24px; height: 24px; font-size: .68rem; border-width: 2px; }
+    .roof-back { font-size: .75rem; padding: .35rem .75rem; top: 8px; left: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .roof-dot::after { animation: none; } }
+
   /* ============ REVIEWS ============ */
   .reviews { background: var(--white); border-top: 1px solid var(--line); padding: clamp(3rem, 6vw, 4.5rem) 0; }
   .reviews .reviews-heading { text-align: center; }
@@ -234,6 +277,186 @@ nav_active: home
         <p>Start with a free roof inspection, photos of our findings, and a straightforward explanation of your options.</p>
         <a href="#inspection-form" class="btn btn-primary btn-glow">Schedule My Free Inspection</a>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INTERACTIVE ROOF ===== -->
+<section class="roof-anatomy" id="roof-anatomy">
+  <div class="container">
+    <div class="roof-heading">
+      <span class="eyebrow">Know Your Roof</span>
+      <h2 class="section-title">What Goes Into a 4P Roof</h2>
+      <div class="rule"></div>
+      <p class="roof-intro">A roof is a whole system, not just shingles. Here's a bird's-eye view of a roof with one corner peeled back. Tap any number to zoom in and see what each part looks like and the job it does.</p>
+    </div>
+
+    <div class="roof-grid">
+      <div class="roof-figure" id="roofFigure">
+        <svg id="roofSvg" viewBox="0 0 800 520" role="img" aria-label="Aerial view of a roof showing each part of the roofing system">
+          <defs>
+            <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.05"/></filter>
+            <filter id="grassGrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".35" numOctaves="3" seed="9"/><feColorMatrix type="matrix" values="0 0 0 0 .12  0 0 0 0 .2  0 0 0 0 .06  0 0 0 -.9 .75"/></filter>
+            <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+            <filter id="softSm" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
+            <pattern id="shH" width="96" height="12" patternUnits="userSpaceOnUse">
+              <rect x="0" y="0" width="22" height="6" fill="rgba(255,255,255,.05)"/><rect x="22" y="0" width="16" height="6" fill="rgba(0,0,0,.10)"/><rect x="38" y="0" width="28" height="6" fill="rgba(255,255,255,.03)"/><rect x="66" y="0" width="14" height="6" fill="rgba(0,0,0,.14)"/><rect x="80" y="0" width="16" height="6" fill="rgba(255,255,255,.06)"/>
+              <rect x="0" y="6" width="12" height="6" fill="rgba(0,0,0,.12)"/><rect x="12" y="6" width="26" height="6" fill="rgba(255,255,255,.05)"/><rect x="38" y="6" width="18" height="6" fill="rgba(0,0,0,.08)"/><rect x="56" y="6" width="24" height="6" fill="rgba(255,255,255,.04)"/><rect x="80" y="6" width="16" height="6" fill="rgba(0,0,0,.11)"/>
+              <line x1="0" y1="5.6" x2="96" y2="5.6" stroke="rgba(0,0,0,.35)" stroke-width=".8"/><line x1="0" y1="11.6" x2="96" y2="11.6" stroke="rgba(0,0,0,.35)" stroke-width=".8"/>
+            </pattern>
+            <pattern id="shV" href="#shH" patternTransform="rotate(90)"/>
+            <pattern id="deck" width="200" height="24" patternUnits="userSpaceOnUse">
+              <rect width="200" height="24" fill="#c49a63"/><rect y="0" width="200" height="3" fill="#cfa771"/>
+              <line x1="0" y1="23.5" x2="200" y2="23.5" stroke="#9c7443" stroke-width="1"/><line x1="96" y1="0" x2="96" y2="24" stroke="#9c7443" stroke-width="1"/>
+              <path d="M10 8 q30 -3 60 1 M120 14 q35 3 70 -1" stroke="#b48a55" stroke-width=".8" fill="none"/>
+            </pattern>
+            <pattern id="under" width="140" height="30" patternUnits="userSpaceOnUse">
+              <rect width="140" height="30" fill="#c3cad0"/><line x1="0" y1="29.5" x2="140" y2="29.5" stroke="#9ea8b1" stroke-width="1"/>
+              <text x="6" y="17" font-family="Arial, sans-serif" font-size="5.5" font-weight="700" fill="#a3adb6" letter-spacing=".8">SYNTHETIC UNDERLAYMENT</text>
+              <circle cx="12" cy="25" r="1.4" fill="#86919b"/><circle cx="82" cy="25" r="1.4" fill="#86919b"/>
+            </pattern>
+            <linearGradient id="iceG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c333a"/><stop offset=".5" stop-color="#1c2126"/><stop offset="1" stop-color="#262c32"/></linearGradient>
+            <pattern id="brick" width="16" height="8" patternUnits="userSpaceOnUse"><rect width="16" height="8" fill="#97503b"/><path d="M0 .5h16M0 4.5h16M.5 0v4M8.5 4v4" stroke="#bf8a75" stroke-width=".9"/></pattern>
+            <radialGradient id="tree" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#7aa452"/><stop offset=".6" stop-color="#4f7a33"/><stop offset="1" stop-color="#3a5d25"/></radialGradient>
+            <radialGradient id="shrub" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#6f9a4a"/><stop offset="1" stop-color="#40662b"/></radialGradient>
+            <clipPath id="roofClip"><polygon points="140,120 560,120 560,160 720,160 720,320 560,320 560,360 140,360"/></clipPath>
+            <clipPath id="southClip"><polygon points="140,360 560,360 440,240 260,240"/></clipPath>
+            <clipPath id="cutClip"><polygon points="160,364 160,277 170,277 184,274 194,280 204,277 218,274 232,274 242,274 254,277 264,274 274,280 286,274 300,274 310,280 324,280 334,280 348,277 358,274 365,272 365,278 356,278 356,284 361,284 361,290 361,290 361,296 356,296 356,302 365,302 365,308 356,308 356,314 365,314 365,320 361,320 361,326 365,326 365,332 365,332 365,338 356,338 356,344 356,344 356,350 365,350 365,356 365,356 365,362 365,362 365,362 362,364"/></clipPath>
+          </defs>
+
+          <!-- yard -->
+          <rect width="800" height="520" fill="#86a95f"/>
+          <rect width="800" height="520" filter="url(#grassGrain)"/>
+          <rect x="0" y="474" width="800" height="22" fill="#d9d6cf"/>
+          <rect x="596" y="320" width="112" height="154" fill="#d2cfc7"/>
+          <rect x="596" y="320" width="112" height="154" filter="url(#grain)" opacity=".25"/>
+          <rect x="318" y="360" width="26" height="114" fill="#d9d6cf"/>
+          <ellipse cx="88" cy="462" rx="58" ry="52" fill="rgba(0,0,0,.28)" filter="url(#soft)"/>
+          <circle cx="74" cy="446" r="56" fill="url(#tree)"/>
+          <ellipse cx="770" cy="70" rx="54" ry="48" fill="rgba(0,0,0,.28)" filter="url(#soft)"/>
+          <circle cx="758" cy="56" r="52" fill="url(#tree)"/>
+          <g fill="url(#shrub)"><circle cx="170" cy="374" r="11"/><circle cx="196" cy="376" r="10"/><circle cx="222" cy="374" r="11"/><circle cx="416" cy="375" r="10"/><circle cx="442" cy="374" r="11"/><circle cx="468" cy="376" r="10"/></g>
+
+          <!-- house shadow -->
+          <polygon points="154,136 574,136 574,176 734,176 734,336 574,336 574,376 154,376" fill="rgba(0,0,0,.35)" filter="url(#soft)"/>
+
+          <!-- roof planes (shingles) -->
+          <g class="part" data-part="6">
+            <polygon points="140,120 560,120 440,240 260,240" fill="#62666c"/><polygon points="140,120 560,120 440,240 260,240" fill="url(#shH)"/><polygon points="140,120 560,120 440,240 260,240" fill="rgba(255,255,255,.04)"/>
+            <polygon points="560,120 440,240 560,360" fill="#4b4f55"/><polygon points="560,120 440,240 560,360" fill="url(#shV)"/><polygon points="560,120 440,240 560,360" fill="rgba(0,0,0,.10)"/>
+            <polygon points="140,360 560,360 440,240 260,240" fill="#55595f"/><polygon points="140,360 560,360 440,240 260,240" fill="url(#shH)"/><polygon points="140,360 560,360 440,240 260,240" fill="rgba(0,0,0,.04)"/>
+            <polygon points="140,120 260,240 140,360" fill="#6e7278"/><polygon points="140,120 260,240 140,360" fill="url(#shV)"/><polygon points="140,120 260,240 140,360" fill="rgba(255,255,255,.07)"/>
+            <polygon points="560,160 720,160 640,240 480,240" fill="#62666c"/><polygon points="560,160 720,160 640,240 480,240" fill="url(#shH)"/><polygon points="560,160 720,160 640,240 480,240" fill="rgba(255,255,255,.04)"/>
+            <polygon points="560,320 720,320 640,240 480,240" fill="#55595f"/><polygon points="560,320 720,320 640,240 480,240" fill="url(#shH)"/><polygon points="560,320 720,320 640,240 480,240" fill="rgba(0,0,0,.04)"/>
+            <polygon points="720,160 640,240 720,320" fill="#4b4f55"/><polygon points="720,160 640,240 720,320" fill="url(#shV)"/><polygon points="720,160 640,240 720,320" fill="rgba(0,0,0,.10)"/>
+            <rect x="140" y="120" width="580" height="240" clip-path="url(#roofClip)" filter="url(#grain)" opacity=".18"/>
+          </g>
+
+          <!-- valleys -->
+          <path d="M560 160 L480 240 L560 320" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="1.6"/>
+
+          <!-- cutaway: layers under the shingles -->
+          <g clip-path="url(#southClip)">
+            <g clip-path="url(#cutClip)">
+              <g class="part" data-part="2"><rect x="150" y="260" width="220" height="110" fill="url(#under)"/></g>
+              <rect x="150" y="260" width="66" height="110" fill="url(#deck)"/>
+              <path d="M216 262 l3 10 l-4 9 l4 11 l-3 10 l4 12 l-3 11 l3 12 l-4 13 V370 H150 V262 Z" fill="url(#deck)"/>
+              <g class="part" data-part="3"><path d="M218 318 H276 V364 H216 Z" fill="url(#iceG)"/><path d="M220 322 H274" stroke="rgba(255,255,255,.10)" stroke-width="2"/></g>
+              <g class="part" data-part="0"><rect x="276" y="346" width="90" height="18" fill="#3e4248"/><path d="M279 351 H362" stroke="#16191c" stroke-width="2.4" stroke-dasharray="7 4"/><line x1="276" y1="346" x2="366" y2="346" stroke="rgba(0,0,0,.5)" stroke-width="1"/></g>
+            </g>
+            <polygon points="160,364 160,277 170,277 184,274 194,280 204,277 218,274 232,274 242,274 254,277 264,274 274,280 286,274 300,274 310,280 324,280 334,280 348,277 358,274 365,272 365,278 356,278 356,284 361,284 361,290 361,290 361,296 356,296 356,302 365,302 365,308 356,308 356,314 365,314 365,320 361,320 361,326 365,326 365,332 365,332 365,338 356,338 356,344 356,344 356,350 365,350 365,356 365,356 365,362 365,362 365,362 362,364" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="1.4"/>
+          </g>
+
+          <!-- ridge cap on ridges and hips -->
+          <g class="part" data-part="7">
+            <path d="M260 240 L440 240 M140 120 L260 240 M140 360 L260 240 M560 120 L440 240 M560 360 L440 240 M480 240 L640 240 M640 240 L720 160 M640 240 L720 320" fill="none" stroke="#3a3e43" stroke-width="9" stroke-linecap="round"/>
+            <path d="M260 240 L440 240 M140 120 L260 240 M140 360 L260 240 M560 120 L440 240 M560 360 L440 240 M480 240 L640 240 M640 240 L720 160 M640 240 L720 320" fill="none" stroke="#565a60" stroke-width="7" stroke-dasharray="6 1.6"/>
+            <path d="M260 240 L440 240 M140 120 L260 240 M140 360 L260 240 M560 120 L440 240 M560 360 L440 240 M480 240 L640 240 M640 240 L720 160 M640 240 L720 320" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1.2" transform="translate(-1.5 -1.5)"/>
+          </g>
+
+          <!-- drip edge around the eaves -->
+          <g class="part" data-part="1">
+            <polygon points="140,120 560,120 560,160 720,160 720,320 560,320 560,360 140,360" fill="none" stroke="#2a2d31" stroke-width="5"/>
+            <polygon points="140,120 560,120 560,160 720,160 720,320 560,320 560,360 140,360" fill="none" stroke="#cfd5da" stroke-width="2.6"/>
+          </g>
+
+          <!-- pipe jacks -->
+          <g class="part" data-part="4">
+              <ellipse cx="335" cy="181" rx="10" ry="8" fill="rgba(0,0,0,.4)" filter="url(#softSm)"/>
+              <rect x="320" y="165" width="20" height="20" rx="3" fill="#8e979e" stroke="#6f777e" stroke-width="1"/>
+              <circle cx="330" cy="175" r="7" fill="#1d2024"/><circle cx="330" cy="175" r="4.6" fill="#e2e5e7"/><circle cx="330" cy="175" r="2.6" fill="#3a3f44"/>
+              <ellipse cx="201" cy="256" rx="10" ry="8" fill="rgba(0,0,0,.4)" filter="url(#softSm)"/>
+              <rect x="186" y="240" width="20" height="20" rx="3" fill="#8e979e" stroke="#6f777e" stroke-width="1"/>
+              <circle cx="196" cy="250" r="7" fill="#1d2024"/><circle cx="196" cy="250" r="4.6" fill="#e2e5e7"/><circle cx="196" cy="250" r="2.6" fill="#3a3f44"/>
+          </g>
+
+          <!-- box vents -->
+          <g class="part" data-part="5">
+              <rect x="300" y="261" width="22" height="18" rx="3" fill="rgba(0,0,0,.45)" filter="url(#softSm)"/>
+              <rect x="293" y="253" width="26" height="22" rx="2" fill="#33373b"/>
+              <rect x="296" y="256" width="20" height="16" rx="4" fill="#5b6167"/>
+              <path d="M299 261h14M299 264h14M299 267h14" stroke="#41464b" stroke-width="1.2"/>
+              <path d="M298 257.5h16" stroke="#7d848a" stroke-width="1.2" stroke-linecap="round"/>
+              <rect x="338" y="261" width="22" height="18" rx="3" fill="rgba(0,0,0,.45)" filter="url(#softSm)"/>
+              <rect x="331" y="253" width="26" height="22" rx="2" fill="#33373b"/>
+              <rect x="334" y="256" width="20" height="16" rx="4" fill="#5b6167"/>
+              <path d="M337 261h14M337 264h14M337 267h14" stroke="#41464b" stroke-width="1.2"/>
+              <path d="M336 257.5h16" stroke="#7d848a" stroke-width="1.2" stroke-linecap="round"/>
+          </g>
+
+          <!-- chimney -->
+          <polygon points="476,134 500,150 500,196 480,182" fill="rgba(0,0,0,.35)" filter="url(#softSm)"/>
+          <g class="part" data-part="8">
+            <rect x="433" y="146" width="7" height="38" fill="#c3cbd1" stroke="#8f99a2" stroke-width=".8"/>
+            <rect x="476" y="146" width="7" height="38" fill="#aeb7be" stroke="#8f99a2" stroke-width=".8"/>
+            <rect x="433" y="176" width="50" height="9" rx="1" fill="#c9d0d6" stroke="#8f99a2" stroke-width=".8"/>
+          </g>
+          <rect x="440" y="150" width="36" height="26" fill="url(#brick)"/>
+          <g class="part" data-part="9">
+            <rect x="440" y="167" width="36" height="9" fill="#9aa3aa"/>
+            <line x1="440" y1="167.5" x2="476" y2="167.5" stroke="#5e666d" stroke-width="1.4"/>
+          </g>
+          <rect x="437" y="132" width="42" height="20" rx="1.5" fill="#bdb9b1" stroke="#9c988f" stroke-width=".8"/>
+          <rect x="451" y="137" width="14" height="10" rx="1" fill="#6e6a64"/><rect x="454" y="139.5" width="8" height="5" fill="#2a2826"/>
+        </svg>
+
+        <button class="roof-dot" type="button" data-i="0" style="left:39.75%;top:68.27%" aria-label="1: Starter Strip">1</button>
+        <button class="roof-dot" type="button" data-i="1" style="left:24.50%;top:70.00%" aria-label="2: Drip Edge">2</button>
+        <button class="roof-dot" type="button" data-i="2" style="left:37.50%;top:57.31%" aria-label="3: Synthetic Underlayment">3</button>
+        <button class="roof-dot" type="button" data-i="3" style="left:30.75%;top:65.38%" aria-label="4: Ice &amp; Water Shield">4</button>
+        <button class="roof-dot" type="button" data-i="4" style="left:41.25%;top:33.65%" aria-label="5: Pipe Jacks">5</button>
+        <button class="roof-dot" type="button" data-i="5" style="left:40.62%;top:50.77%" aria-label="6: Ventilation">6</button>
+        <button class="roof-dot" type="button" data-i="6" style="left:55.00%;top:60.77%" aria-label="7: Shingles">7</button>
+        <button class="roof-dot" type="button" data-i="7" style="left:49.00%;top:46.15%" aria-label="8: Ridge Cap">8</button>
+        <button class="roof-dot" type="button" data-i="8" style="left:53.75%;top:37.69%" aria-label="9: Flashing">9</button>
+        <button class="roof-dot" type="button" data-i="9" style="left:61.50%;top:32.69%" aria-label="10: Counter Flashing">10</button>
+        <button class="roof-back" type="button" id="roofBack">← Full Roof</button>
+      </div>
+
+      <div class="roof-panel" aria-live="polite">
+        <span class="roof-step" id="roofStep">Explore Your Roof</span>
+        <h3 id="roofTitle">Every Layer Has a Job</h3>
+        <div id="roofBody">
+          <p>Tap a number on the roof, or pick a part below, to zoom in for a closer look at what it is and why it matters.</p>
+        </div>
+        <div class="roof-nav" id="roofNav" hidden>
+          <button type="button" id="roofPrev">← Previous</button>
+          <button type="button" id="roofNext">Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="roof-list" role="group" aria-label="Roof parts">
+      <button type="button" data-i="0">Starter Strip</button>
+      <button type="button" data-i="1">Drip Edge</button>
+      <button type="button" data-i="2">Synthetic Underlayment</button>
+      <button type="button" data-i="3">Ice &amp; Water Shield</button>
+      <button type="button" data-i="4">Pipe Jacks</button>
+      <button type="button" data-i="5">Ventilation</button>
+      <button type="button" data-i="6">Shingles</button>
+      <button type="button" data-i="7">Ridge Cap</button>
+      <button type="button" data-i="8">Flashing</button>
+      <button type="button" data-i="9">Counter Flashing</button>
     </div>
   </div>
 </section>
@@ -442,6 +665,104 @@ nav_active: home
   function update(){ cta.classList.toggle('show', !heroOn && !formOn); }
   new IntersectionObserver(function(e){ heroOn = e[0].isIntersecting; update(); }, { threshold: 0.15 }).observe(hero);
   new IntersectionObserver(function(e){ formOn = e[0].isIntersecting; update(); }, { threshold: 0.2 }).observe(form);
+})();
+
+/* Interactive roof: click a part to zoom in */
+(function(){
+  var parts = [
+    { t: 'Starter Strip', z: [312, 340, 200],
+      what: 'A row of starter shingles with a factory sealant strip, installed along the eaves and rakes before the first full row of shingles.',
+      why: 'Wind tries to get under the edges of a roof first. The starter strip seals that first row down so your shingles stay put in North Texas storms.' },
+    { t: 'Drip Edge', z: [205, 345, 200],
+      what: 'L-shaped metal flashing installed along the edges of the roof. We replace the drip edge on every roof replacement.',
+      why: 'It directs water off the roof and into the gutters instead of letting it curl back behind them, protecting your fascia boards and the edges of your decking from rot.' },
+    { t: 'Synthetic Underlayment', z: [262, 312, 240],
+      what: 'A tough, water-resistant synthetic layer rolled out over the entire roof deck before any shingles go on.',
+      why: "It's your roof's backup barrier. If wind-driven rain ever gets under a shingle, the underlayment keeps it off the wood. It's also stronger and more tear-resistant than old-style felt paper." },
+    { t: 'Ice & Water Shield', z: [246, 334, 200],
+      what: 'A heavy, self-adhering waterproof membrane that sticks directly to the roof deck.',
+      why: "It goes in the spots most likely to leak, like valleys, low-slope areas, and around penetrations, and it seals tight around every nail driven through it." },
+    { t: 'Pipe Jacks', z: [330, 178, 170],
+      what: 'The metal-and-rubber collars that seal around the plumbing vent pipes coming through your roof.',
+      why: 'The Texas sun breaks down the rubber over time, and a cracked pipe jack is one of the most common roof leaks we see. We check every one on every inspection.' },
+    { t: 'Ventilation', z: [325, 262, 180],
+      what: 'Exhaust vents like box vents, ridge vents, or solar attic fans, working together with intake vents at the soffits.',
+      why: 'A hot, poorly vented attic bakes your shingles from underneath and traps moisture. Good airflow helps your roof last longer and keeps your attic cooler. Ask us about ventilation upgrades like a ridge vent or solar attic fan.' },
+    { t: 'Shingles', z: [420, 300, 300],
+      what: 'The layer everyone sees and the first line of defense against sun, rain, wind, and hail. We are big fans of Owens Corning shingles for their build quality, SureNail strip, strong warranties, and color options.',
+      why: 'Installed right, with the correct nailing pattern, they shed water and stand up to weather for years. Ask about impact-resistant options during your inspection.' },
+    { t: 'Ridge Cap', z: [380, 225, 320],
+      what: 'Thicker, pre-bent shingles that wrap over the peaks and hips of your roof, where two slopes meet.',
+      why: 'The ridge takes a beating from wind. Ridge cap seals and finishes the peaks and covers the ridge vent while still letting the attic breathe.' },
+    { t: 'Flashing', z: [458, 165, 140],
+      what: 'Metal pieces installed where the roof meets a wall or chimney. Step flashing is layered in with each row of shingles, and apron flashing runs along the base.',
+      why: 'Water runs toward these joints, so flashing channels it back onto the shingles and away from the gap. These details are where a lot of leaks start when they are skipped or done wrong.' },
+    { t: 'Counter Flashing', z: [458, 162, 120],
+      what: 'A second layer of metal set into the brick or wall that folds down over the top of the base flashing.',
+      why: "It caps the flashing so water can't run down the chimney or wall and sneak in behind it. Together, flashing and counter flashing form a two-part seal." }
+  ];
+
+  var fig = document.getElementById('roofFigure'), svg = document.getElementById('roofSvg');
+  if (!fig || !svg) return;
+  var dots = fig.querySelectorAll('.roof-dot'), chips = document.querySelectorAll('.roof-list button');
+  var groups = svg.querySelectorAll('.part');
+  var stepEl = document.getElementById('roofStep'), titleEl = document.getElementById('roofTitle'), bodyEl = document.getElementById('roofBody'), nav = document.getElementById('roofNav');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var FULL = [0, 0, 800, 520], vb = FULL.slice(), cur = -1, anim = null;
+
+  function esc(x){ var d = document.createElement('div'); d.textContent = x; return d.innerHTML; }
+  function box(z){
+    var w = z[2], h = w * 0.65;
+    var x = Math.max(0, Math.min(800 - w, z[0] - w / 2)), y = Math.max(0, Math.min(520 - h, z[1] - h / 2));
+    return [x, y, w, h];
+  }
+  function zoomTo(target){
+    if (anim) cancelAnimationFrame(anim);
+    var from = vb.slice(), t0 = null, dur = reduce ? 0 : 750;
+    function step(ts){
+      if (t0 === null) t0 = ts;
+      var k = dur ? Math.min(1, (ts - t0) / dur) : 1;
+      var e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      for (var i = 0; i < 4; i++) vb[i] = from[i] + (target[i] - from[i]) * e;
+      svg.setAttribute('viewBox', vb.join(' '));
+      if (k < 1) anim = requestAnimationFrame(step);
+    }
+    anim = requestAnimationFrame(step);
+  }
+  function mark(i){
+    Array.prototype.forEach.call(groups, function(g){ g.classList.toggle('hl', +g.getAttribute('data-part') === i); });
+    Array.prototype.forEach.call(chips, function(c){
+      var on = +c.getAttribute('data-i') === i;
+      c.classList.toggle('active', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function open(i){
+    cur = (i + parts.length) % parts.length;
+    var p = parts[cur];
+    stepEl.textContent = 'Part ' + (cur + 1) + ' of ' + parts.length;
+    titleEl.textContent = p.t;
+    bodyEl.innerHTML = '<h4>What it is</h4><p>' + esc(p.what) + '</p><h4>Its job on your roof</h4><p>' + esc(p.why) + '</p>';
+    nav.hidden = false;
+    fig.classList.add('zoomed');
+    mark(cur);
+    zoomTo(box(p.z));
+  }
+  function close(){
+    cur = -1;
+    stepEl.textContent = 'Explore Your Roof';
+    titleEl.textContent = 'Every Layer Has a Job';
+    bodyEl.innerHTML = '<p>Tap a number on the roof, or pick a part below, to zoom in for a closer look at what it is and why it matters.</p>';
+    nav.hidden = true;
+    fig.classList.remove('zoomed');
+    mark(-1);
+    zoomTo(FULL);
+  }
+  Array.prototype.forEach.call(dots, function(d){ d.addEventListener('click', function(){ open(+d.getAttribute('data-i')); }); });
+  Array.prototype.forEach.call(chips, function(c){ c.addEventListener('click', function(){ open(+c.getAttribute('data-i')); }); });
+  document.getElementById('roofBack').addEventListener('click', close);
+  document.getElementById('roofPrev').addEventListener('click', function(){ open(cur - 1); });
+  document.getElementById('roofNext').addEventListener('click', function(){ open(cur + 1); });
 })();
 </script>
 
