@@ -149,16 +149,34 @@ nav_active: service-areas
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "RoofingContractor",
-  "name": "4P Roofing LLC",
+  "@type": "Service",
+  "@id": "https://4proofingllc.com/joshua-roofing.html#roofing-service",
+  "name": "Roofing services in Joshua, TX",
+  "serviceType": "Roofing services",
   "url": "https://4proofingllc.com/joshua-roofing.html",
-  "telephone": "+1-817-713-1407",
-  "image": "https://4proofingllc.com/parker-panther.png",
+  "description": "Family-owned roofing contractor serving Joshua, TX and Johnson County with roof replacement, roof repair, hail and storm damage repair, roof leak repair, metal roofing, and free roof inspections.",
+  "provider": {
+    "@type": "Organization",
+    "@id": "https://4proofingllc.com/#organization",
+    "name": "4P Roofing LLC",
+    "url": "https://4proofingllc.com/",
+    "telephone": "+1-817-713-1407",
+    "image": "https://4proofingllc.com/parker-panther.png"
+  },
   "areaServed": [
-    { "@type": "City", "name": "Joshua", "containedInPlace": { "@type": "State", "name": "Texas" } },
-    { "@type": "AdministrativeArea", "name": "Johnson County, Texas" }
-  ],
-  "description": "Family-owned roofing contractor serving Joshua, TX and Johnson County with roof replacement, roof repair, hail and storm damage repair, roof leak repair, metal roofing, and free roof inspections."
+    {
+      "@type": "City",
+      "name": "Joshua",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Texas"
+      }
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Johnson County, Texas"
+    }
+  ]
 }
 </script>
 

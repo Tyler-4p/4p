@@ -153,16 +153,34 @@ nav_active: service-areas
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "RoofingContractor",
-  "name": "4P Roofing LLC",
+  "@type": "Service",
+  "@id": "https://4proofingllc.com/granbury-roofing.html#roofing-service",
+  "name": "Roofing services in Granbury, TX",
+  "serviceType": "Roofing services",
   "url": "https://4proofingllc.com/granbury-roofing.html",
-  "telephone": "+1-817-713-1407",
-  "image": "https://4proofingllc.com/parker-panther.png",
+  "description": "Family-owned roofing company serving Granbury, TX and Hood County with roof replacement, roof repair, hail and storm damage repair, roof leak repair, metal roofing for homes and lake houses, and free roof inspections.",
+  "provider": {
+    "@type": "Organization",
+    "@id": "https://4proofingllc.com/#organization",
+    "name": "4P Roofing LLC",
+    "url": "https://4proofingllc.com/",
+    "telephone": "+1-817-713-1407",
+    "image": "https://4proofingllc.com/parker-panther.png"
+  },
   "areaServed": [
-    { "@type": "City", "name": "Granbury", "containedInPlace": { "@type": "State", "name": "Texas" } },
-    { "@type": "AdministrativeArea", "name": "Hood County, Texas" }
-  ],
-  "description": "Family-owned roofing company serving Granbury, TX and Hood County with roof replacement, roof repair, hail and storm damage repair, roof leak repair, metal roofing for homes and lake houses, and free roof inspections."
+    {
+      "@type": "City",
+      "name": "Granbury",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Texas"
+      }
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Hood County, Texas"
+    }
+  ]
 }
 </script>
 
