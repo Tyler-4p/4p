@@ -8,3 +8,63 @@
     link.addEventListener('click', () => mainNav.classList.remove('open'));
   });
 </script>
+
+<script>
+(function () {
+  'use strict';
+  // Session-scoped attribution: no full referrer URLs, query strings or persistent identifier.
+  var storageKey = '4p_lead_attribution_v1';
+  var sitePath = location.pathname;
+  var ref = null;
+  try { if (document.referrer) ref = new URL(document.referrer); } catch (_) {}
+  var previous = ref && ref.origin === location.origin ? ref.pathname : '';
+  var externalRef = ref && ref.origin !== location.origin && /^https?:$/.test(ref.protocol) ? ref.origin : '';
+  function safeTag(value) {
+    // Restrict campaign labels to ordinary short identifier characters.
+    return value && /^[a-zA-Z0-9_. -]{1,100}$/.test(value) ? value : '';
+  }
+  var params = new URLSearchParams(location.search);
+  var source = safeTag(params.get('utm_source'));
+  var medium = safeTag(params.get('utm_medium'));
+  var campaign = safeTag(params.get('utm_campaign'));
+  var saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem(storageKey) || 'null'); } catch (_) {}
+  // A new tagged visit or external referral starts new attribution.
+  if (!saved || typeof saved !== 'object' || !saved.landing || source || medium || campaign || externalRef) {
+    saved = { landing: sitePath, referrer: externalRef, source: source, medium: medium, campaign: campaign };
+    try { sessionStorage.setItem(storageKey, JSON.stringify(saved)); } catch (_) {}
+  }
+  var form = document.getElementById('inspectionForm');
+  if (!form) return;
+  function fill(id, value) {
+    var input = document.getElementById(id);
+    if (input) input.value = typeof value === 'string' ? value.slice(0, 240) : '';
+  }
+  fill('leadLanding', saved.landing);
+  fill('leadPrevious', previous);
+  fill('leadReferrer', saved.referrer);
+  fill('leadUtmSource', safeTag(saved.source));
+  fill('leadUtmMedium', safeTag(saved.medium));
+  fill('leadUtmCampaign', safeTag(saved.campaign));
+  var phone = document.getElementById('phone');
+  var name = document.getElementById('fullName');
+  var sms = document.getElementById('smsConsent');
+  var noSms = document.getElementById('smsDeclined');
+  function validate() {
+    var digits = phone.value.replace(/\D/g, '');
+    phone.setCustomValidity(!phone.value || /^(?:1)?[0-9]{10}$/.test(digits) ? '' : 'Enter a 10-digit US phone number, with optional country code +1.');
+    name.setCustomValidity(!name.value || name.value.trim() ? '' : 'Please enter your name.');
+  }
+  function syncConsent() { noSms.disabled = sms.checked; }
+  phone.addEventListener('input', validate);
+  name.addEventListener('input', validate);
+  sms.addEventListener('change', syncConsent);
+  syncConsent();
+  form.addEventListener('submit', function (event) {
+    validate();
+    if (!form.checkValidity()) { event.preventDefault(); form.reportValidity(); return; }
+    syncConsent();
+    fill('leadSubmittedAt', new Date().toISOString());
+  });
+})();
+</script>
