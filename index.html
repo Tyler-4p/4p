@@ -184,6 +184,28 @@ nav_active: home
   .inspection .lead-contact-note, .inspection .lead-privacy-links { color:#55606b; font-size:.78rem; line-height:1.5; margin:0 0 12px; }
   .inspection .lead-privacy-links a { text-decoration:underline; color:var(--black); }
 </style>
+<style>
+  /* Homepage roofing services — scoped to this section only */
+  .hp-roofing-services { background:#f4f8fb; padding:clamp(3rem,6vw,4.5rem) 0; }
+  .hp-roofing-services .hp-services-heading { text-align:center; max-width:48rem; margin:0 auto 2rem; }
+  .hp-roofing-services .eyebrow { color:var(--sky-deep); }
+  .hp-roofing-services .section-title { color:#000; font-size:clamp(1.7rem,3vw,2.3rem); line-height:1.15; }
+  .hp-roofing-services .rule { background:var(--sky); width:48px; height:3px; margin-left:auto; margin-right:auto; }
+  .hp-roofing-services p { color:var(--body-text); line-height:1.65; }
+  .hp-roofing-services .hp-service-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; }
+  .hp-roofing-services .hp-service-card { display:flex; flex-direction:column; min-width:0; overflow:hidden; background:#fff; border:1px solid rgba(0,0,0,.12); border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,.06); }
+  .hp-roofing-services .hp-service-card img { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; }
+  .hp-roofing-services .hp-service-body { display:flex; flex-direction:column; flex:1; padding:1.1rem; }
+  .hp-roofing-services h3 { font-family:Montserrat,Arial,sans-serif; font-size:1.12rem; line-height:1.3; color:#000; margin:0 0 .55rem; font-weight:800; }
+  .hp-roofing-services .hp-service-body p { font-size:.95rem; margin:0 0 1.15rem; }
+  .hp-roofing-services .hp-service-link { color:var(--sky-deep); font-weight:700; text-decoration:underline; text-underline-offset:3px; margin-top:auto; align-self:flex-start; }
+  .hp-roofing-services .hp-service-link:hover { color:#000; }
+  .hp-roofing-services .hp-services-cta { margin:2rem 0 0; text-align:center; }
+  .hp-roofing-services .hp-services-cta .btn-primary { background:var(--sky) !important; color:#000 !important; border:2px solid var(--sky) !important; font-weight:700; }
+  .hp-roofing-services .hp-services-cta .btn-primary:hover { background:#000 !important; color:#fff !important; border-color:#000 !important; }
+  @media (max-width:980px) { .hp-roofing-services .hp-service-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:560px) { .hp-roofing-services .hp-service-grid { grid-template-columns:1fr; } }
+</style>
 </head>
 <body>
 
@@ -240,6 +262,55 @@ nav_active: home
     </div>
   </div>
   <img class="hero-mascot" src="parker-panther.png" alt="Parker the Panther, the 4P Roofing mascot, waving">
+</section>
+
+<!-- ===== ROOFING SERVICES ===== -->
+<section class="hp-roofing-services" aria-labelledby="hp-services-title">
+  <div class="container">
+    <div class="hp-services-heading">
+      <span class="eyebrow">Our Roofing Services</span>
+      <h2 class="section-title" id="hp-services-title">Roofing Services in Burleson, TX</h2>
+      <div class="rule"></div>
+      <p>From a small leak to a complete roof replacement, 4P Roofing helps homeowners in Burleson and surrounding communities protect their homes with honest recommendations and experienced workmanship.</p>
+    </div>
+    <div class="hp-service-grid">
+      <article class="hp-service-card">
+        <img src="/assets/projects/joshua-drive/damaged-shingle.webp" alt="Cracked shingle near a ridge vent on a Burleson roof before replacement" width="630" height="840" loading="lazy" decoding="async">
+        <div class="hp-service-body">
+          <h3>Roof Repair</h3>
+          <p>Missing shingles, roof leaks or damaged flashing? We identify the problem and recommend a repair when it makes sense for your roof.</p>
+          <a class="hp-service-link" href="roof-repair.html">Learn more about roof repair</a>
+        </div>
+      </article>
+      <article class="hp-service-card">
+        <img src="/assets/projects/joshua-drive/finished-roof.webp" alt="Completed 4P Roofing architectural shingle roof in Burleson" width="630" height="840" loading="lazy" decoding="async">
+        <div class="hp-service-body">
+          <h3>Roof Replacement</h3>
+          <p>When your roof is beyond repair, we help you choose a dependable roofing system and explain your replacement options.</p>
+          <a class="hp-service-link" href="roof-replacement.html">Learn more about roof replacement</a>
+        </div>
+      </article>
+      <article class="hp-service-card">
+        <img src="/Justin%20Turner%20Poc.jpeg" alt="New roof installed on a Burleson home after wind and hail damage" loading="lazy" decoding="async">
+        <div class="hp-service-body">
+          <h3>Storm Damage Roofing</h3>
+          <p>Concerned about hail or wind damage? We inspect your roof, document our findings and explain the next steps.</p>
+          <a class="hp-service-link" href="storm-damage-roofing.html">Learn more about storm damage</a>
+        </div>
+      </article>
+      <article class="hp-service-card">
+        <img src="/assets/projects/joshua-drive/chimney-before.webp" alt="Roof and chimney condition documented before a Burleson roofing project" width="630" height="840" loading="lazy" decoding="async">
+        <div class="hp-service-body">
+          <h3>Free Roof Inspections</h3>
+          <p>Get a no-obligation, 21-point roof inspection and clear recommendations about your roof’s condition.</p>
+          <a class="hp-service-link" href="roof-inspection.html">Learn more about roof inspections</a>
+        </div>
+      </article>
+    </div>
+    <div class="hp-services-cta">
+      <a class="btn btn-primary" href="#inspection-form">Request My Free Inspection</a>
+    </div>
+  </div>
 </section>
 
 <!-- ===== WHY HOMEOWNERS TRUST US ===== -->
