@@ -16,34 +16,227 @@ nav_active: services
 <meta property="og:url" content="https://4proofingllc.com/roof-replacement-cost-burleson.html">
 <meta property="og:image" content="https://4proofingllc.com/assets/projects/joshua-drive/finished-ridge.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<style>
+  /* ===== HERO: video background, wording on the left ===== */
+  .page-hero {
+    position: relative; overflow: hidden; isolation: isolate;
+    background: #000000 !important; background-image: none !important;
+    min-height: clamp(420px, 44vw, 600px);
+    display: flex; align-items: center;
+  }
+  .page-hero .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+  .page-hero .hero-shade {
+    position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(90deg, rgba(0,0,0,.84) 0%, rgba(0,0,0,.62) 50%, rgba(0,0,0,.35) 100%), linear-gradient(0deg, rgba(0,0,0,.5), transparent 40%);
+  }
+  .page-hero .container { position: relative; z-index: 2; width: 100%; text-align: left; }
+  .page-hero .hero-copy { max-width: 40rem; margin: 0; }
+  .page-hero h1 {
+    font-family: 'Montserrat', Arial, sans-serif; font-weight: 900;
+    font-size: clamp(2.3rem, 5.2vw, 3.9rem); line-height: 1.05; letter-spacing: -0.02em;
+    color: #ffffff !important; margin: 0 0 1.2rem; text-align: left;
+  }
+  .page-hero h1 .text-accent { color: #5CB8F0 !important; }
+  .page-hero p { font-family: 'Inter', Arial, sans-serif; font-size: 1.05rem; line-height: 1.75; color: #e8eef3 !important; margin: 0; max-width: 38rem; text-align: left; }
+  .page-hero .hero-btns { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 1.9rem; justify-content: flex-start; }
+  .page-hero .btn-primary {
+    background: #5CB8F0 !important; color: #000 !important; border: 2px solid #5CB8F0 !important;
+    font-weight: 700 !important; box-shadow: 0 8px 24px rgba(92,184,240,.35) !important; animation: none !important;
+    transition: background .2s ease, color .2s ease, transform .2s ease;
+  }
+  .page-hero .btn-primary:hover { background: #fff !important; border-color: #fff !important; color: #000 !important; transform: translateY(-2px); }
+  .page-hero .btn-outline {
+    background: transparent !important; color: #fff !important; border: 2px solid #fff !important;
+    font-weight: 700 !important; transition: background .2s ease, color .2s ease, transform .2s ease;
+  }
+  .page-hero .btn-outline:hover { background: #fff !important; color: #000 !important; transform: translateY(-2px); }
+
+  /* ===== Content rows: heading left, text right ===== */
+  .rr-body { background: #ffffff; padding: clamp(.5rem, 2vw, 1.25rem) 0 0; }
+  .rr-row {
+    display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: clamp(1rem, 4vw, 3.5rem); padding: clamp(1.9rem, 3.8vw, 2.8rem) 0;
+    border-bottom: 1px solid rgba(0,0,0,.14); align-items: start;
+  }
+  .rr-row h2, .rr-row h3 {
+    font-family: 'Montserrat', Arial, sans-serif; font-weight: 800;
+    font-size: clamp(1.3rem, 2.2vw, 1.6rem); line-height: 1.2; letter-spacing: -0.015em;
+    color: #000000 !important; margin: 0;
+  }
+  .rr-row h2::after, .rr-row h3::after { content: ""; display: block; width: 36px; height: 3px; background: #5CB8F0; margin-top: .7rem; }
+  .rr-row .num { display: block; font-family: 'Montserrat', Arial, sans-serif; font-weight: 900; font-size: .95rem; letter-spacing: .08em; color: #146EAB; margin-bottom: .45rem; }
+  .rr-row p { font-family: 'Inter', Arial, sans-serif; font-size: 1rem; line-height: 1.75; color: #3d4852 !important; margin: 0 0 .85rem; max-width: 44rem; }
+  .rr-row p:last-child { margin-bottom: 0; }
+  .rr-row p.lead { font-weight: 500; color: #1d252c !important; }
+  .rr-row ul { list-style: none; margin: .2rem 0 .9rem; padding: 0; max-width: 44rem; }
+  .rr-row li { position: relative; padding-left: 1.2rem; margin: 0 0 .55rem; font-family: 'Inter', Arial, sans-serif; font-size: 1rem; line-height: 1.65; color: #3d4852; }
+  .rr-row li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; background: #5CB8F0; }
+  .rr-row a.inline { color: #146EAB; font-weight: 600; text-decoration: none; border-bottom: 2px solid rgba(20,110,171,.3); }
+  .rr-row a.inline:hover { border-bottom-color: #146EAB; }
+
+  /* ===== Recent projects ===== */
+  .rr-projects { background: #ffffff; padding: clamp(2rem, 4vw, 3rem) 0 clamp(3rem, 6vw, 4.5rem); }
+  .rr-projects h2 {
+    font-family: 'Montserrat', Arial, sans-serif; font-weight: 900;
+    font-size: clamp(1.9rem, 3.8vw, 2.8rem); line-height: 1.08; letter-spacing: -0.025em;
+    color: #000000 !important; margin: 0 0 1.8rem; text-align: left;
+  }
+  .rr-projects h2::after { content: ""; display: block; width: 56px; height: 3px; background: #5CB8F0; margin-top: 1.1rem; }
+  .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 4vw, 3rem); align-items: start; }
+  .pf-card .pf-photo { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 6px; background: #e9eef3; }
+  .pf-card h3 { font-family: 'Montserrat', Arial, sans-serif; font-weight: 800; font-size: clamp(1.25rem, 2.3vw, 1.6rem); line-height: 1.2; letter-spacing: -0.02em; color: #000000 !important; margin: 1.1rem 0 .8rem; }
+  .pf-card .pf-specs { margin: 0; padding: 0; border-top: 1px solid rgba(0,0,0,.14); }
+  .pf-card .pf-row { display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem; padding: .75rem 0; border-bottom: 1px solid rgba(0,0,0,.14); }
+  .pf-card .pf-row dt { font-family: 'Inter', Arial, sans-serif; font-weight: 600; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; color: #146EAB; margin: 0; }
+  .pf-card .pf-row dd { font-family: 'Montserrat', Arial, sans-serif; font-weight: 700; font-size: 1rem; color: #000000; margin: 0; text-align: right; }
+
+  /* ===== Closing call to action ===== */
+  .page-cta { background: #ffffff; border-top: 1px solid rgba(0,0,0,.14); padding: clamp(3rem, 6vw, 4.5rem) 0 clamp(3.5rem, 7vw, 5.5rem); }
+  .page-cta .cta-wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.75rem 3rem; }
+  .page-cta h2 { font-family: 'Montserrat', Arial, sans-serif; font-weight: 900; font-size: clamp(1.8rem, 3.6vw, 2.7rem); line-height: 1.1; letter-spacing: -0.025em; color: #000000 !important; margin: 0 0 .8rem; max-width: 34rem; text-align: left; }
+  .page-cta h2::after { content: ""; display: block; width: 56px; height: 3px; background: #5CB8F0; margin-top: 1.1rem; }
+  .page-cta p { font-family: 'Inter', Arial, sans-serif; font-size: 1.08rem; line-height: 1.75; color: #3d4852 !important; margin: 0; max-width: 34rem; }
+  .page-cta .btn-primary {
+    background: #5CB8F0 !important; color: #000 !important; border: 2px solid #5CB8F0 !important;
+    font-weight: 700 !important; box-shadow: 0 8px 24px rgba(92,184,240,.35) !important; animation: none !important;
+    transition: background .2s ease, color .2s ease, transform .2s ease;
+  }
+  .page-cta .btn-primary:hover { background: #000 !important; border-color: #000 !important; color: #fff !important; transform: translateY(-2px); }
+
+  @media (max-width: 760px) {
+    .page-hero { min-height: 360px; }
+    .rr-row { grid-template-columns: 1fr; gap: .8rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none !important; } }
+</style>
 <link rel="stylesheet" href="homeowner-guides.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"2027 Roof Replacement Cost in Burleson, TX","description":"Plan your 2027 roof replacement in Burleson, TX. See cost per roofing square, example prices by roof size, factors that affect quotes, and free inspections.","mainEntityOfPage":{"@type":"WebPage","@id":"https://4proofingllc.com/roof-replacement-cost-burleson.html"},"author":{"@type":"Organization","name":"4P Roofing LLC","url":"https://4proofingllc.com/"},"publisher":{"@type":"Organization","name":"4P Roofing LLC","url":"https://4proofingllc.com/","logo":{"@type":"ImageObject","url":"https://4proofingllc.com/4P_LOGO.png"}},"image":"https://4proofingllc.com/assets/projects/joshua-drive/finished-ridge.webp","inLanguage":"en-US"}</script>
 </head>
 <body>
+
 {% include header.html %}
 <main>
-<section class="guide-hero">
-<div class="container guide-hero-grid">
-<div><p class="guide-eyebrow">4P Roofing • Homeowner Guide</p><h1>2027 Roof Replacement Cost<br><span>in Burleson, TX</span></h1><p>Get a realistic starting budget before you request a quote. Learn what affects the cost of a new roof in North Texas and how to compare estimates.</p><div class="guide-actions"><a class="btn btn-primary" href="/#inspection-form">Request My Free Inspection</a><a class="btn btn-outline" href="tel:8177131407">Call (817) 713-1407</a></div></div>
-<figure><img src="/assets/projects/joshua-drive/finished-ridge.webp" alt="Completed Owens Corning Duration roof near Joshua Drive, Burleson, TX." width="800" height="600"><figcaption>Completed Owens Corning Duration roof near Joshua Drive, Burleson, TX.</figcaption></figure>
-</div>
+<!-- ===== HERO ===== -->
+<section class="page-hero">
+  <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+    <source src="/Website%20Home%20Page%20Background%201.mp4" type="video/mp4">
+  </video>
+  <div class="hero-shade"></div>
+  <div class="container">
+    <div class="hero-copy">
+      <h1>2027 Roof Replacement Cost<br><span class="text-accent">in Burleson, TX</span></h1>
+      <p>Get a realistic starting budget before you request a quote. Learn what affects the cost of a new roof in North Texas and how to compare estimates.</p>
+      <div class="hero-btns">
+        <a href="/#inspection-form" class="btn btn-primary btn-glow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Schedule My Roof Inspection
+        </a>
+        <a href="tel:8177131407" class="btn btn-outline">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          (817) 713-1407
+        </a>
+      </div>
+    </div>
+  </div>
 </section>
-<div class="guide-main">
-<div class="container guide-layout">
-<article><section id="typical-cost"><h2>How much does a roof replacement cost in Burleson?</h2><div class="guide-callout"><p class="guide-number">$450–$550 per roofing square</p><p>At 4P Roofing, this approximate range is a useful starting point for budgeting a typical asphalt shingle replacement. One roofing square equals 100 square feet of roof area. This is a planning range, not a fixed price, market-wide average or guaranteed quote.</p></div><p>Steep, complex or multi-story roofs, premium materials and additional work can fall outside this range. We'll measure your roof, inspect its condition and give you a written quote before work begins.</p><p>Examples below assume the contractor's quoted number of squares and an illustrative rate within the range. Ask whether waste is already included in your quoted square count so you don't count it twice.</p><div class="guide-table-wrap"><table class="guide-table"><thead><tr><th scope="col">Quoted roof quantity</th><th scope="col">Equivalent area</th><th scope="col">Planning range</th></tr></thead><tbody><tr><th scope="row">20 squares</th><td>2,000 sq. ft.</td><td>$9,000–$11,000</td></tr><tr><th scope="row">25 squares</th><td>2,500 sq. ft.</td><td>$11,250–$13,750</td></tr><tr><th scope="row">30 squares</th><td>3,000 sq. ft.</td><td>$13,500–$16,500</td></tr><tr><th scope="row">35 squares</th><td>3,500 sq. ft.</td><td>$15,750–$19,250</td></tr><tr><th scope="row">40 squares</th><td>4,000 sq. ft.</td><td>$18,000–$22,000</td></tr><tr><th scope="row">50 squares</th><td>5,000 sq. ft.</td><td>$22,500–$27,500</td></tr><tr><th scope="row">60 squares</th><td>6,000 sq. ft.</td><td>$27,000–$33,000</td></tr></tbody></table></div><p class="guide-small">Examples are arithmetic illustrations at $450–$550 per quoted square, not estimates for individual properties. Extra work and upgrades may change the total.</p><div class="guide-calculator"><h3>Estimate a planning range</h3><label for="guide-squares">Quoted roofing squares</label><input id="guide-squares" type="number" min="1" max="200" step="0.1" value="30" inputmode="decimal" aria-describedby="guide-calc-note"><output id="guide-range" for="guide-squares" aria-live="polite">$13,500–$16,500</output><p class="guide-small" id="guide-calc-note">Uses the same illustrative rate. No information is collected or sent.</p></div></section>
-<section id="measurements"><h2>House size is not roof size</h2><p>A 2,000-square-foot house does not necessarily have a 20-square roof. Overhangs, garages, covered patios, slope and overall layout change the actual roof surface area. A steeper roof has more surface area than a flat footprint of the same size.</p><p>Roofing estimates may include additional shingle quantity for cuts, valleys, hips and waste. We recommend comparing written measurements and the scope, not just the advertised square price.</p></section>
-<section id="price-factors"><h2>What affects the final price?</h2><ul><li><strong>Roof pitch and access:</strong> a steep 12/12 pitch, a second story and difficult staging can add labor and safety requirements.</li><li><strong>Roof design:</strong> hips, valleys, dormers, roof-to-wall transitions and chimneys affect labor and material quantities.</li><li><strong>Number of existing layers:</strong> additional layers may increase removal and disposal costs.</li><li><strong>Shingle selection:</strong> impact rating, product, color availability and compatible accessories affect the scope and price.</li><li><strong>Decking:</strong> damaged wood may require replacement after tear-off. Clarify how it is priced and approved.</li><li><strong>Ventilation and flashing:</strong> balancing intake and exhaust, replacing vents or reflashing a chimney can change the scope.</li></ul><p>Want to compare material options? Read our <a href="class-3-vs-class-4-shingles.html">Class 3 vs. Class 4 shingle guide</a>.</p></section>
-<section id="scope"><h2>What's included in a quality roof replacement?</h2><p>A complete quote should specify removal and disposal, the new shingles, underlayment, starter, drip edge, hip and ridge materials, flashing, ventilation, cleanup and warranty terms. It should also tell you how repairs to hidden decking will be handled.</p><p>Learn more about <a href="roof-replacement.html">4P Roofing's roof replacement process</a> and see a <a href="burleson-joshua-drive-roof-replacement.html">completed wind and hail replacement near Joshua Drive in Burleson</a>.</p></section>
-<section id="payment"><h2>Cash, insurance and financing</h2><h3>Cash roof replacement</h3><p>When paying out of pocket, compare the written price, the scope and the workmanship warranty. Ask which options are included and which cost extra.</p><h3>Insurance-related replacement</h3><p>The insurer determines coverage, settlement and deductible under your policy. We can provide photos, measurements and a detailed roofing estimate. Texas law prohibits contractors from waiving, rebating or absorbing your deductible. See the <a href="https://www.tdi.texas.gov/Consumer/storms/roofing-and-insurance-know-the-law.html">Texas Department of Insurance guidance</a>.</p><h3>Financing</h3><p>Ask about available financing options, eligibility, terms and total repayment costs before choosing a payment plan. Availability and approval are not guaranteed.</p></section>
-<section id="faq"><h2>Roof replacement cost questions</h2><h3>Can I get an exact roof quote online?</h3><p>Not reliably. Measurements, site conditions and the written scope determine the actual cost; the calculator above is only a budget illustration.</p><h3>Is a Class 4 upgrade worth the extra cost?</h3><p>It depends on the price difference, product and any verified insurance savings. We can explain both options after the inspection.</p><h3>Do I need to replace the whole roof?</h3><p>No. If a targeted repair is appropriate, we recommend it. See our <a href="roof-repair.html">roof repair service</a> and <a href="roof-inspection.html">free roof inspection</a>.</p><h3>Where does 4P Roofing serve?</h3><p>We are based in <a href="burleson-roofing.html">Burleson, Texas</a>, and work across nearby North Texas communities.</p></section><section class="guide-cta"><h2>Get a roofing estimate for your home</h2><p>Start with a free 21-point inspection, photos of our findings and a written scope tailored to your roof. No pressure, no obligation.</p><div class="guide-actions"><a class="btn btn-primary" href="/#inspection-form">Request My Free Inspection</a><a class="btn btn-outline" href="tel:8177131407">Call (817) 713-1407</a></div></section></article>
-<aside class="guide-aside" aria-label="Guide navigation"><h2>In this guide</h2><nav><ul><li><a href="#typical-cost">Cost by roof size</a></li><li><a href="#measurements">Measuring your roof</a></li><li><a href="#price-factors">What affects cost</a></li><li><a href="#scope">What is included</a></li><li><a href="#payment">Cash, insurance & financing</a></li><li><a href="#faq">Common questions</a></li></ul></nav><h2>Need a roof inspection?</h2><p>Local, family owned and based in Burleson.</p><div class="guide-actions"><a class="btn btn-primary" href="/#inspection-form">Request My Free Inspection</a></div></aside>
+
+<div class="rr-body">
+<div class="container">
+  <section class="rr-row" id="typical-cost">
+    <h2>How much does a roof replacement cost in Burleson?</h2>
+    <div>
+      <div class="guide-callout"><p class="guide-number">$450–$550 per roofing square</p><p>At 4P Roofing, this approximate range is a useful starting point for budgeting a typical asphalt shingle replacement. One roofing square equals 100 square feet of roof area. This is a planning range, not a fixed price, market-wide average or guaranteed quote.</p></div><p>Steep, complex or multi-story roofs, premium materials and additional work can fall outside this range. We'll measure your roof, inspect its condition and give you a written quote before work begins.</p><p>Examples below assume the contractor's quoted number of squares and an illustrative rate within the range. Ask whether waste is already included in your quoted square count so you don't count it twice.</p><div class="guide-table-wrap"><table class="guide-table"><thead><tr><th scope="col">Quoted roof quantity</th><th scope="col">Equivalent area</th><th scope="col">Planning range</th></tr></thead><tbody><tr><th scope="row">20 squares</th><td>2,000 sq. ft.</td><td>$9,000–$11,000</td></tr><tr><th scope="row">25 squares</th><td>2,500 sq. ft.</td><td>$11,250–$13,750</td></tr><tr><th scope="row">30 squares</th><td>3,000 sq. ft.</td><td>$13,500–$16,500</td></tr><tr><th scope="row">35 squares</th><td>3,500 sq. ft.</td><td>$15,750–$19,250</td></tr><tr><th scope="row">40 squares</th><td>4,000 sq. ft.</td><td>$18,000–$22,000</td></tr><tr><th scope="row">50 squares</th><td>5,000 sq. ft.</td><td>$22,500–$27,500</td></tr><tr><th scope="row">60 squares</th><td>6,000 sq. ft.</td><td>$27,000–$33,000</td></tr></tbody></table></div><p class="guide-small">Examples are arithmetic illustrations at $450–$550 per quoted square, not estimates for individual properties. Extra work and upgrades may change the total.</p><div class="guide-calculator"><h3>Estimate a planning range</h3><label for="guide-squares">Quoted roofing squares</label><input id="guide-squares" type="number" min="1" max="200" step="0.1" value="30" inputmode="decimal" aria-describedby="guide-calc-note"><output id="guide-range" for="guide-squares" aria-live="polite">$13,500–$16,500</output><p class="guide-small" id="guide-calc-note">Uses the same illustrative rate. No information is collected or sent.</p></div>
+    </div>
+  </section>
+
+  <section class="rr-row" id="measurements">
+    <h2>House size is not roof size</h2>
+    <div>
+      <p>A 2,000-square-foot house does not necessarily have a 20-square roof. Overhangs, garages, covered patios, slope and overall layout change the actual roof surface area. A steeper roof has more surface area than a flat footprint of the same size.</p><p>Roofing estimates may include additional shingle quantity for cuts, valleys, hips and waste. We recommend comparing written measurements and the scope, not just the advertised square price.</p>
+    </div>
+  </section>
+
+  <section class="rr-row" id="price-factors">
+    <h2>What affects the final price?</h2>
+    <div>
+      <ul><li><strong>Roof pitch and access:</strong> a steep 12/12 pitch, a second story and difficult staging can add labor and safety requirements.</li><li><strong>Roof design:</strong> hips, valleys, dormers, roof-to-wall transitions and chimneys affect labor and material quantities.</li><li><strong>Number of existing layers:</strong> additional layers may increase removal and disposal costs.</li><li><strong>Shingle selection:</strong> impact rating, product, color availability and compatible accessories affect the scope and price.</li><li><strong>Decking:</strong> damaged wood may require replacement after tear-off. Clarify how it is priced and approved.</li><li><strong>Ventilation and flashing:</strong> balancing intake and exhaust, replacing vents or reflashing a chimney can change the scope.</li></ul><p>Want to compare material options? Read our <a class="inline" href="class-3-vs-class-4-shingles.html">Class 3 vs. Class 4 shingle guide</a>.</p>
+    </div>
+  </section>
+
+  <section class="rr-row" id="scope">
+    <h2>What's included in a quality roof replacement?</h2>
+    <div>
+      <p>A complete quote should specify removal and disposal, the new shingles, underlayment, starter, drip edge, hip and ridge materials, flashing, ventilation, cleanup and warranty terms. It should also tell you how repairs to hidden decking will be handled.</p><p>Learn more about <a class="inline" href="roof-replacement.html">4P Roofing's roof replacement process</a> and see a <a class="inline" href="burleson-joshua-drive-roof-replacement.html">completed wind and hail replacement near Joshua Drive in Burleson</a>.</p>
+    </div>
+  </section>
+
+  <section class="rr-row" id="payment">
+    <h2>Cash, insurance and financing</h2>
+    <div>
+      <h3>Cash roof replacement</h3><p>When paying out of pocket, compare the written price, the scope and the workmanship warranty. Ask which options are included and which cost extra.</p><h3>Insurance-related replacement</h3><p>The insurer determines coverage, settlement and deductible under your policy. We can provide photos, measurements and a detailed roofing estimate. Texas law prohibits contractors from waiving, rebating or absorbing your deductible. See the <a class="inline" href="https://www.tdi.texas.gov/Consumer/storms/roofing-and-insurance-know-the-law.html">Texas Department of Insurance guidance</a>.</p><h3>Financing</h3><p>Ask about available financing options, eligibility, terms and total repayment costs before choosing a payment plan. Availability and approval are not guaranteed.</p>
+    </div>
+  </section>
+
+  <section class="rr-row" id="faq">
+    <h2>Roof replacement cost questions</h2>
+    <div>
+      <h3>Can I get an exact roof quote online?</h3><p>Not reliably. Measurements, site conditions and the written scope determine the actual cost; the calculator above is only a budget illustration.</p><h3>Is a Class 4 upgrade worth the extra cost?</h3><p>It depends on the price difference, product and any verified insurance savings. We can explain both options after the inspection.</p><h3>Do I need to replace the whole roof?</h3><p>No. If a targeted repair is appropriate, we recommend it. See our <a class="inline" href="roof-repair.html">roof repair service</a> and <a class="inline" href="roof-inspection.html">free roof inspection</a>.</p><h3>Where does 4P Roofing serve?</h3><p>We are based in <a class="inline" href="burleson-roofing.html">Burleson, Texas</a>, and work across nearby North Texas communities.</p>
+    </div>
+  </section>
 </div>
 </div>
+
+<section class="rr-projects">
+  <div class="container">
+    <h2>Completed Burleson Roof Replacement</h2>
+    <div class="projects-grid">
+      <div class="pf-card">
+        <a href="burleson-joshua-drive-roof-replacement.html"><img class="pf-photo" src="/assets/projects/joshua-drive/finished-ridge.webp" alt="Completed Owens Corning Duration roof near Joshua Drive in Burleson, Texas" loading="lazy"></a>
+      </div>
+      <div class="pf-card">
+        <h3>Joshua Drive Roof Replacement</h3>
+        <dl class="pf-specs">
+          <div class="pf-row"><dt>Manufacturer</dt><dd>Owens Corning</dd></div>
+          <div class="pf-row"><dt>Shingle</dt><dd>TruDefinition Duration</dd></div>
+          <div class="pf-row"><dt>Color</dt><dd>Onyx Black</dd></div>
+          <div class="pf-row"><dt>Impact rating</dt><dd>Class 3</dd></div>
+          <div class="pf-row"><dt>Completed</dt><dd>March 2026</dd></div>
+        </dl>
+        <p style="margin-top:1.1rem"><a class="guide-project-link" href="burleson-joshua-drive-roof-replacement.html">View the complete project</a></p>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
+
+<!-- ===== CTA ===== -->
+<section class="page-cta">
+  <div class="container cta-wrap">
+    <div>
+      <h2>Ready to Schedule Your Roof Inspection?</h2>
+      <p>Start with a free roof inspection, photos of our findings, and a straightforward explanation of your options. No pressure, no obligation.</p>
+    </div>
+    <a href="/#inspection-form" class="btn btn-primary btn-glow">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Schedule My Free Inspection
+    </a>
+  </div>
+</section>
+
 {% include footer.html %}
+
 {% include nav-script.html %}
+
+<script>
+(function(){
+  var v = document.querySelector('.page-hero .hero-video');
+  if (v && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.pause(); }
+})();
+</script>
+
 <script>(function(){var i=document.getElementById('guide-squares'),o=document.getElementById('guide-range'),f=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});function calc(){var n=Number(i.value);o.textContent=i.value!==''&&Number.isFinite(n)&&n>=1&&n<=200?f.format(n*450)+'–'+f.format(n*550):'Enter a number from 1 to 200 squares.';}i.addEventListener('input',calc);calc();})();</script>
 </body>
 </html>

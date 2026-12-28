@@ -1,31 +1,21 @@
-/* 4P homeowner guides — scoped to avoid changing existing layouts */
-.guide-hero{background:#080e14;color:#fff;padding:clamp(2.7rem,6vw,5rem) 0}
-.guide-hero .guide-hero-grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:clamp(1.6rem,4vw,3.5rem);align-items:center}
-.guide-hero h1{font-family:Montserrat,Arial,sans-serif;font-weight:900;line-height:1.09;letter-spacing:-.035em;font-size:clamp(2rem,4.6vw,3.55rem);margin:.6rem 0 1rem;color:#fff}
-.guide-hero h1 span,.guide-hero .guide-eyebrow{color:#5CB8F0}
-.guide-eyebrow{font:700 .8rem Montserrat,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;margin:0}
-.guide-hero p{color:#e1e8ed;font-size:1.04rem;line-height:1.7;max-width:40rem;margin:0 0 1.2rem}
-.guide-hero figure{margin:0}.guide-hero img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
-.guide-hero figcaption{color:#c6d2da;font-size:.8rem;line-height:1.45;margin-top:.65rem}
-.guide-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;margin-top:1.4rem}
-.guide-actions .btn-primary{background:#5CB8F0!important;color:#080e14!important;border:2px solid #5CB8F0!important;animation:none!important;box-shadow:none!important}
-.guide-actions .btn-outline{border:2px solid currentColor!important;color:inherit!important;background:transparent!important;animation:none!important}
-.guide-actions a:focus-visible,.guide-main a:focus-visible,.guide-main input:focus-visible{outline:3px solid #146EAB;outline-offset:3px}
-.guide-main{background:#fff;color:#26323c;padding:clamp(2rem,5vw,4rem) 0 0;font:400 1rem/1.75 Inter,Arial,sans-serif}
-.guide-main .guide-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,252px);gap:clamp(2rem,5vw,4.5rem);align-items:start}
-.guide-main article{min-width:0}.guide-main section{padding:0 0 2rem;margin:0 0 2rem;border-bottom:1px solid #dfe5e8;scroll-margin-top:100px}
-.guide-main h2{font:800 clamp(1.45rem,3vw,2rem)/1.2 Montserrat,Arial,sans-serif;color:#0a1117;letter-spacing:-.02em;margin:0 0 1rem}
-.guide-main h3{font:700 1.12rem/1.35 Montserrat,Arial,sans-serif;color:#0a1117;margin:1.25rem 0 .5rem}
-.guide-main p{margin:0 0 1rem}.guide-main ul,.guide-main ol{padding-left:1.35rem;margin:0 0 1rem}.guide-main li{margin-bottom:.45rem}
-.guide-main a{color:#146EAB;text-decoration:underline;text-underline-offset:.15em;font-weight:600}.guide-main .btn{text-decoration:none}
-.guide-main .guide-aside{background:#f2f6f8;border-top:4px solid #5CB8F0;padding:1.3rem;border-radius:5px}
-.guide-aside h2{font-size:1.05rem}.guide-aside ul{list-style:none;padding:0;font-size:.9rem}.guide-aside li{margin:.6rem 0}
-.guide-aside p{font-size:.9rem}.guide-aside .btn{white-space:normal;text-align:center;width:100%;box-sizing:border-box}
-.guide-callout{border-left:4px solid #5CB8F0;background:#eef7fc;padding:1.1rem 1.3rem;margin:1.2rem 0}
-.guide-callout p:last-child{margin-bottom:0}.guide-main .guide-number{font:900 clamp(1.65rem,4vw,2.6rem)/1.15 Montserrat,Arial,sans-serif;color:#0b1b33;margin:0 0 .4rem}
-.guide-table-wrap{overflow-x:auto;margin:1.2rem 0}.guide-table{width:100%;border-collapse:collapse;font-size:.93rem;line-height:1.55}
-.guide-table th,.guide-table td{padding:.75rem .8rem;text-align:left;border-bottom:1px solid #d7e0e6;vertical-align:top}.guide-table thead th{background:#0b1b33;color:white;font-weight:700}.guide-table tbody tr:nth-child(even){background:#f5f8fa}.guide-table th[scope=row]{font-weight:700;color:#19242c}
-.guide-calculator{background:#f2f6f8;padding:1.25rem;border-radius:8px;margin:1.2rem 0}.guide-calculator label{display:block;font-weight:700;margin-bottom:.45rem}.guide-calculator input{width:100%;max-width:280px;box-sizing:border-box;padding:.7rem;border:1px solid #9eaeb9;border-radius:5px;background:#fff;color:#101820;font:inherit}.guide-calculator output{display:block;margin-top:.7rem;font:800 1.35rem/1.3 Montserrat,Arial,sans-serif;color:#0b1b33}
-.guide-small{font-size:.88rem;color:#52616c}.guide-main .guide-cta{padding:1.5rem;background:#0b1b33;color:white;border-radius:8px;border:0;margin-bottom:2.5rem}.guide-main .guide-cta h2,.guide-main .guide-cta p{color:#fff}.guide-main .guide-cta .guide-actions a{color:white}
-@media(max-width:880px){.guide-hero .guide-hero-grid,.guide-main .guide-layout{grid-template-columns:1fr}.guide-hero figure{max-width:620px}.guide-main .guide-aside{order:-1}.guide-aside ul{columns:2}.guide-aside .guide-actions{display:none}}
-@media(max-width:480px){.guide-aside ul{columns:1}.guide-table th,.guide-table td{padding:.6rem .55rem;font-size:.82rem}.guide-actions .btn{white-space:normal;max-width:100%}.guide-main .guide-cta{padding:1.15rem}}
+/* New guide-specific components; match the existing roof replacement layout. */
+.rr-row { scroll-margin-top:100px; }
+.rr-row > div { min-width:0; }
+.rr-row > div h3 { font-size:1.05rem; line-height:1.4; margin:1.15rem 0 .4rem; }
+.rr-row > div h3::after { display:none; }
+.rr-row .guide-callout { border-left:3px solid #5CB8F0; padding:.15rem 0 .15rem 1rem; margin:0 0 1.2rem; }
+.rr-row .guide-callout .guide-number { font-family:'Montserrat',Arial,sans-serif; font-size:clamp(1.4rem,3vw,2rem); font-weight:900; line-height:1.2; color:#000!important; margin:0 0 .55rem; }
+.guide-table-wrap { overflow-x:auto; margin:1.15rem 0; }
+.guide-table { width:100%; border-collapse:collapse; text-align:left; line-height:1.5; font:400 .9rem/1.55 'Inter',Arial,sans-serif; }
+.guide-table th,.guide-table td { padding:.65rem .55rem; border-bottom:1px solid rgba(0,0,0,.14); vertical-align:top; }
+.guide-table thead th { color:#146EAB; border-bottom:2px solid #5CB8F0; font-weight:700; }
+.guide-table tbody th { font-weight:700; color:#000; }
+.rr-row .guide-calculator { padding:1.25rem 0 0; border-top:1px solid rgba(0,0,0,.14); margin:1.3rem 0 0; }
+.rr-row .guide-calculator h3 { margin-top:0; }
+.guide-calculator label { font-weight:600; display:block; margin-bottom:.45rem; color:#000; }
+.guide-calculator input { width:100%; max-width:240px; padding:.65rem; box-sizing:border-box; border:1px solid rgba(0,0,0,.35); border-radius:5px; font:inherit; background:#fff; color:#000; }
+.guide-calculator input:focus-visible { outline:3px solid #5CB8F0; outline-offset:2px; }
+.guide-calculator output { display:block; color:#000; font:800 1.35rem/1.4 'Montserrat',Arial,sans-serif; margin:.75rem 0; }
+.rr-row .guide-small { font-size:.88rem; }
+.guide-project-link { color:#146EAB; font-weight:600; text-decoration:underline; }
+@media(max-width:480px){.guide-table th,.guide-table td{padding:.55rem .4rem;font-size:.8rem;}.guide-table td,.guide-table th{overflow-wrap:anywhere;}}
