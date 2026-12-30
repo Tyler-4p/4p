@@ -194,7 +194,8 @@ nav_active: home
   .hp-roofing-services p { color:var(--body-text); line-height:1.65; }
   .hp-roofing-services .hp-service-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; }
   .hp-roofing-services .hp-service-card { display:flex; flex-direction:column; min-width:0; overflow:hidden; background:#fff; border:1px solid rgba(0,0,0,.12); border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,.06); }
-  .hp-roofing-services .hp-service-card img { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; }
+  .hp-roofing-services .hp-service-media { position:relative; flex:none; width:100%; aspect-ratio:16/10; overflow:hidden; background:#eef2f5; }
+  .hp-roofing-services .hp-service-media img { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; }
   .hp-roofing-services .hp-service-body { display:flex; flex-direction:column; flex:1; padding:1.1rem; }
   .hp-roofing-services h3 { font-family:Montserrat,Arial,sans-serif; font-size:1.12rem; line-height:1.3; color:#000; margin:0 0 .55rem; font-weight:800; }
   .hp-roofing-services .hp-service-body p { font-size:.95rem; margin:0 0 1.15rem; }
@@ -275,7 +276,7 @@ nav_active: home
     </div>
     <div class="hp-service-grid">
       <article class="hp-service-card">
-        <img src="/assets/projects/joshua-drive/damaged-shingle.webp" alt="Cracked shingle near a ridge vent on a Burleson roof before replacement" width="630" height="840" loading="lazy" decoding="async">
+        <div class="hp-service-media"><img src="/assets/projects/joshua-drive/damaged-shingle.webp" alt="Cracked shingle near a ridge vent on a Burleson roof before replacement" width="630" height="840" loading="lazy" decoding="async"></div>
         <div class="hp-service-body">
           <h3>Roof Repair</h3>
           <p>Missing shingles, roof leaks or damaged flashing? We identify the problem and recommend a repair when it makes sense for your roof.</p>
@@ -283,7 +284,7 @@ nav_active: home
         </div>
       </article>
       <article class="hp-service-card">
-        <img src="/assets/projects/joshua-drive/finished-roof.webp" alt="Completed 4P Roofing architectural shingle roof in Burleson" width="630" height="840" loading="lazy" decoding="async">
+        <div class="hp-service-media"><img src="/assets/projects/joshua-drive/finished-roof.webp" alt="Completed 4P Roofing architectural shingle roof in Burleson" width="630" height="840" loading="lazy" decoding="async"></div>
         <div class="hp-service-body">
           <h3>Roof Replacement</h3>
           <p>When your roof is beyond repair, we help you choose a dependable roofing system and explain your replacement options.</p>
@@ -291,7 +292,7 @@ nav_active: home
         </div>
       </article>
       <article class="hp-service-card">
-        <img src="/Justin%20Turner%20Poc.jpeg" alt="New roof installed on a Burleson home after wind and hail damage" loading="lazy" decoding="async">
+        <div class="hp-service-media"><img src="/Justin%20Turner%20Poc.jpeg" alt="New roof installed on a Burleson home after wind and hail damage" loading="lazy" decoding="async"></div>
         <div class="hp-service-body">
           <h3>Storm Damage Roofing</h3>
           <p>Concerned about hail or wind damage? We inspect your roof, document our findings and explain the next steps.</p>
@@ -299,7 +300,7 @@ nav_active: home
         </div>
       </article>
       <article class="hp-service-card">
-        <img src="/assets/projects/joshua-drive/chimney-before.webp" alt="Roof and chimney condition documented before a Burleson roofing project" width="630" height="840" loading="lazy" decoding="async">
+        <div class="hp-service-media"><img src="/assets/projects/joshua-drive/chimney-before.webp" alt="Roof and chimney condition documented before a Burleson roofing project" width="630" height="840" loading="lazy" decoding="async"></div>
         <div class="hp-service-body">
           <h3>Free Roof Inspections</h3>
           <p>Get a no-obligation, 21-point roof inspection and clear recommendations about your roof’s condition.</p>

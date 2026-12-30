@@ -132,6 +132,19 @@ nav_active: service-areas
     .cond-grid, .projects { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: reduce) { .btn, .link-item { transition: none !important; } .link-item:hover { padding-left: 0; } }
+
+  /* Full-width project showcase, isolated from the standard information rows */
+  .rr-row.project-showcase { grid-template-columns:minmax(0,1fr); gap:1.25rem; }
+  .project-showcase .projects { max-width:none; gap:1.25rem; }
+  .project-showcase .project { min-width:0; background:#fff; border:1px solid #dce5eb; border-radius:10px; padding:1.1rem; box-shadow:0 6px 18px rgba(0,0,0,.05); }
+  .project-showcase .project img { width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; border-radius:6px; }
+  .project-showcase .project h3 { font-size:1.16rem; line-height:1.35; }
+  .project-showcase .project a { color:#146EAB; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+  .project-showcase .project-intro { margin:0; max-width:none; }
+  .project-showcase .projects { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .project-showcase .project p { margin-top:1rem; font-size:.95rem; }
+  @media(max-width:900px) { .project-showcase .projects { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media(max-width:620px) { .project-showcase .projects { grid-template-columns:minmax(0,1fr); } }
 </style>
 
 <!-- FAQ info for Google search results. If you change an FAQ answer on the page, change it here too. -->
@@ -213,9 +226,9 @@ nav_active: service-areas
 
   <!-- ===== RECENT PROJECTS ===== -->
   <!-- To add another project, copy one whole <div class="project"> ... </div> block and paste it below the last one. -->
-  <section class="rr-row">
+  <section class="rr-row project-showcase">
     <h2>Recent Projects in Burleson</h2>
-    <p style="margin-bottom:1.4rem">See our detailed <a href="burleson-joshua-drive-roof-replacement.html" style="color:#146EAB;text-decoration:underline;font-weight:600">March 2026 wind and hail roof replacement near Joshua Drive</a>, including inspection photos, Onyx Black shingles and chimney work.</p>
+    <p class="project-intro">See our detailed <a href="burleson-joshua-drive-roof-replacement.html" style="color:#146EAB;text-decoration:underline;font-weight:600">March 2026 wind and hail roof replacement near Joshua Drive</a>, including inspection photos, Onyx Black shingles and chimney work.</p>
     <div class="projects">
       <div class="project">
         <a href="burleson-joshua-drive-roof-replacement.html"><img src="/assets/projects/joshua-drive/finished-ridge.webp" alt="Completed Onyx Black roof near Joshua Drive in Burleson, TX" loading="lazy"></a>

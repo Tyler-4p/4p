@@ -128,6 +128,20 @@ nav_active: service-areas
     .cond-grid, .projects { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: reduce) { .btn, .link-item { transition: none !important; } .link-item:hover { padding-left: 0; } }
+
+  /* Full-width project showcase, isolated from the standard information rows */
+  .rr-row.project-showcase { grid-template-columns:minmax(0,1fr); gap:1.25rem; }
+  .project-showcase .projects { max-width:none; gap:1.25rem; }
+  .project-showcase .project { min-width:0; background:#fff; border:1px solid #dce5eb; border-radius:10px; padding:1.1rem; box-shadow:0 6px 18px rgba(0,0,0,.05); }
+  .project-showcase .project img { width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; border-radius:6px; }
+  .project-showcase .project h3 { font-size:1.16rem; line-height:1.35; }
+  .project-showcase .project a { color:#146EAB; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+  .project-showcase .projects { display:block; }
+  .project-showcase .project { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); align-items:center; gap:clamp(1rem,3vw,2rem); }
+  .project-showcase .project img { margin:0; }
+  .project-showcase .project-info { min-width:0; }
+  .project-showcase .project h3 { font-size:clamp(1.2rem,2vw,1.5rem); }
+  @media(max-width:760px) { .project-showcase .project { grid-template-columns:minmax(0,1fr); } }
 </style>
 
 <!-- FAQ info for Google search results. If you change an FAQ answer on the page, change it here too. -->
@@ -207,12 +221,14 @@ nav_active: service-areas
     </div>
   </section>
 
-  <section class="rr-row">
+  <section class="rr-row project-showcase">
     <h2>Recent Projects in Cleburne</h2>
     <div class="projects"><div class="project">
       <img src="/Roy%20Luna%20Cleburne.jpg" alt="Completed roof replacement in Cleburne, TX with Onyx Black shingles" loading="lazy">
+      <div class="project-info">
       <span class="tag">Roof Replacement</span><h3>Onyx Black Roof Replacement</h3>
       <dl><dt>Manufacturer</dt><dd>Owens Corning</dd><dt>Shingle</dt><dd>TruDefinition Duration</dd><dt>Color</dt><dd>Onyx Black</dd><dt>Impact rating</dt><dd>Class 3</dd><dt>Scope</dt><dd>Full roof replacement</dd></dl>
+      </div>
     </div></div>
   </section>
 
