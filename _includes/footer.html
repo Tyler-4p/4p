@@ -1,3 +1,6 @@
+{% if page.nav_active == 'services' or page.nav_active == 'service-areas' %}
+{% include inspection-form.html %}
+{% endif %}
 <!-- ===== FOOTER ===== -->
 <footer id="contact">
   <div class="container">
@@ -62,3 +65,10 @@
     </div>
   </div>
 </footer>
+
+{% unless page.url == '/thanks.html' or page.nav_active == 'privacy' or page.nav_active == 'terms' %}
+<nav class="mobile-lead-bar" aria-label="Contact 4P Roofing">
+  <a href="tel:8177131407" class="mobile-lead-call">Call Now</a>
+  <a href="/#inspection-form" class="mobile-lead-inspection">Free Inspection</a>
+</nav>
+{% endunless %}

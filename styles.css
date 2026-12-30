@@ -575,3 +575,40 @@
     .page-hero h1{font-size:2rem;}
     .trust-strip-inner{gap:20px;}
   }
+
+/* Matching inspection form and mobile lead buttons */
+.inspection { --sky:#5CB8F0; --sky-deep:#146EAB; --black:#000; --white:#fff; --body-text:#3d4852; }
+/* ============ INSPECTION FORM: plain, no card ============ */
+  .inspection { background: var(--white) !important; background-image: none !important; border-top: 1px solid var(--line); padding: clamp(2.5rem, 5vw, 4rem) 0 !important; }
+  .inspection .eyebrow { color: var(--sky-deep) !important; }
+  .inspection h2 { font-family: 'Montserrat', Arial, sans-serif; font-weight: 800; font-size: clamp(1.6rem, 2.8vw, 2.2rem); line-height: 1.15; letter-spacing: -0.02em; color: var(--black) !important; }
+  .inspection .rule { background: var(--sky) !important; }
+  .inspection .inspection-copy p { color: var(--body-text) !important; font-size: 1rem; line-height: 1.7; }
+  .inspection .inspection-points li { color: var(--black) !important; font-weight: 600; }
+  .inspection .inspection-points svg { color: var(--sky-deep) !important; }
+  .inspection .inspection-form-card { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 !important; }
+  .inspection .inspection-form-card label { color: var(--black) !important; font-weight: 600; }
+  .inspection .inspection-form-card input[type="text"], .inspection .inspection-form-card input[type="tel"], .inspection .inspection-form-card input[type="email"], .inspection .inspection-form-card textarea { background: var(--white) !important; color: var(--black) !important; border: 1.5px solid #C5DCEC !important; border-radius: 8px !important; }
+  .inspection .inspection-form-card input:focus, .inspection .inspection-form-card textarea:focus { border-color: var(--sky) !important; box-shadow: 0 0 0 4px rgba(92,184,240,.28) !important; outline: none; }
+  .inspection .consent span { color: #55606b !important; }
+
+  
+/* Short inspection form controls */
+  .inspection .inspection-form-card select { display:block; width:100%; padding:12px 14px; font:inherit; font-size:1rem; color:var(--black); background:var(--white); border:1.5px solid #C5DCEC; border-radius:8px; min-height:46px; }
+  .inspection .inspection-form-card select:focus-visible { outline:2px solid var(--sky); outline-offset:2px; }
+  .inspection .lead-notes summary { cursor:pointer; font-weight:600; color:var(--black); padding:8px 0; }
+  .inspection .lead-notes .form-field { padding-top:10px; }
+  .inspection .lead-contact-note, .inspection .lead-privacy-links { color:#55606b; font-size:.78rem; line-height:1.5; margin:0 0 12px; }
+  .inspection .lead-privacy-links a { text-decoration:underline; color:var(--black); }
+
+#inspection-form { scroll-margin-top:90px; }
+.mobile-lead-bar { display:none; }
+@media(max-width:767px) {
+  body:has(.mobile-lead-bar) { padding-bottom:calc(68px + env(safe-area-inset-bottom,0px)); }
+  .mobile-lead-bar { display:grid; grid-template-columns:1fr 1.35fr; gap:8px; position:fixed; z-index:950; bottom:0; left:0; right:0; padding:9px 12px calc(9px + env(safe-area-inset-bottom,0px)); background:#000; border-top:2px solid #5CB8F0; box-shadow:0 -4px 18px #0003; }
+  .mobile-lead-bar a { display:flex; align-items:center; justify-content:center; min-height:44px; border-radius:7px; font:800 .88rem Montserrat,Arial,sans-serif; text-decoration:none; text-align:center; }
+  .mobile-lead-call { color:#fff !important; border:1px solid #5CB8F0; }
+  .mobile-lead-inspection { color:#000 !important; background:#5CB8F0; }
+  .mobile-lead-bar a:focus-visible { outline:2px solid white; outline-offset:2px; }
+  .parker-cta { display:none !important; }
+}
