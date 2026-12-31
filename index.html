@@ -1,6 +1,3 @@
----
-nav_active: home
----
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,7 +9,621 @@ nav_active: home
 <title>Roofing Company in Burleson, TX | 4P Roofing LLC</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<style>:root{
+    --navy:#0c1c33;
+    --navy-2:#0a1830;
+    --blue:#2f7bf6;
+    --blue-dark:#1e5fd6;
+    --accent:#4fb0ff;
+    --accent-dark:#2f8fe6;
+    --ink:#14213a;
+    --gray:#6b7280;
+    --line:#e7e9ee;
+    --off:#f4f6f9;
+    --white:#ffffff;
+    --star:#f5b400;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    line-height:1.55;
+  }
+  h1,h2,h3,h4{font-family:'Montserrat',sans-serif;}
+  img{max-width:100%;display:block;}
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  .container{max-width:1180px;margin:0 auto;padding:0 24px;}
+  .eyebrow{
+    color:var(--blue);
+    font-weight:700;
+    font-size:.78rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    display:block;
+    margin-bottom:8px;
+  }
+  .eyebrow-badge{
+    display:inline-block;
+    background:rgba(79,176,255,.12);border:1px solid rgba(79,176,255,.4);
+    color:var(--blue);font-weight:700;font-size:.76rem;letter-spacing:.12em;
+    text-transform:uppercase;padding:7px 18px;border-radius:30px;
+    margin-bottom:14px;
+    box-shadow:0 0 20px rgba(79,176,255,.18);
+  }
+  .text-accent{
+    color:var(--accent);
+    text-shadow:0 0 30px rgba(79,176,255,.35);
+  }
+  .section-title{
+    font-size:2rem;
+    font-weight:800;
+    letter-spacing:.01em;
+  }
+  .rule{
+    width:56px;height:3px;background:var(--blue);
+    margin:14px auto 0;border-radius:3px;
+  }
+  .rule.left{margin:14px 0 0;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:14px 26px;
+    font-weight:700;font-size:.82rem;
+    letter-spacing:.04em;text-transform:uppercase;
+    border-radius:6px;border:2px solid transparent;
+    cursor:pointer;transition:all .2s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--blue);color:#fff;}
+  .btn-primary:hover{background:var(--blue-dark);transform:translateY(-1px);}
+  .btn-outline{border-color:rgba(255,255,255,.5);color:#fff;background:transparent;}
+  .btn-outline:hover{background:rgba(255,255,255,.12);border-color:#fff;}
+  .btn-outline-blue{border-color:var(--blue);color:var(--blue);background:transparent;}
+  .btn-outline-blue:hover{background:var(--blue);color:#fff;}
+  .btn-white{background:#fff;color:var(--navy);}
+  .btn-white:hover{background:#eaf0fb;}
+  .btn-glow{
+    background:var(--accent);
+    box-shadow:0 8px 24px rgba(79,176,255,.45);
+  }
+  .btn-glow:hover{background:var(--accent-dark);box-shadow:0 10px 30px rgba(79,176,255,.6);transform:translateY(-2px);}
+  .btn-block{width:100%;justify-content:center;font-size:.9rem;padding:16px 26px;}
+
+  /* ===== HEADER ===== */
+  header{
+    background:#fff;
+    position:sticky;top:0;z-index:50;
+    box-shadow:0 2px 12px rgba(12,28,51,.08);
+  }
+  .nav-wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 24px;max-width:1180px;margin:0 auto;
+  }
+  .logo{
+    display:flex;align-items:center;gap:12px;
+  }
+  .logo-img{height:78px;width:auto;flex-shrink:0;object-fit:contain;}
+  nav.main-nav > ul{display:flex;align-items:center;gap:clamp(14px,1.8vw,24px);}
+  nav.main-nav > ul > li{display:flex;align-items:center;}
+  nav.main-nav a{
+    color:var(--ink);font-weight:600;font-size:.82rem;
+    letter-spacing:.04em;text-transform:uppercase;
+    position:relative;line-height:1;
+  }
+  nav.main-nav a.active{color:var(--blue);}
+  nav.main-nav a:not(.active):hover{color:var(--blue);}
+
+  .header-right{display:flex;align-items:center;gap:22px;}
+  .desktop-social{display:flex;align-items:center;gap:10px;}
+  .desktop-social a{
+    width:34px;height:34px;border-radius:50%;background:var(--off);
+    display:flex;align-items:center;justify-content:center;
+    transition:background .2s ease;
+  }
+  .desktop-social a:hover{background:var(--line);}
+  .call-cta{display:flex;align-items:center;gap:12px;color:var(--ink);}
+  .call-icon{
+    width:40px;height:40px;border-radius:50%;background:var(--blue);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .call-cta .call-label{font-size:.7rem;color:var(--gray);}
+  .call-cta .call-number{font-weight:800;font-size:1rem;color:var(--ink);}
+  .menu-toggle{display:none;background:none;border:none;cursor:pointer;padding:4px;}
+  .menu-toggle span{display:block;width:26px;height:3px;background:var(--ink);margin:5px 0;border-radius:2px;}
+  .mobile-social{display:none;align-items:center;gap:10px;}
+  .mobile-social a{
+    width:34px;height:34px;border-radius:50%;background:var(--off);
+    display:flex;align-items:center;justify-content:center;
+    transition:background .2s ease;
+  }
+  .mobile-social a:hover{background:var(--line);}
+  .mobile-actions{display:none;align-items:center;gap:14px;}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    background:linear-gradient(100deg, rgba(4,10,22,.96) 0%, rgba(6,16,34,.85) 40%, rgba(10,25,48,.35) 70%),
+      url('4p_hero.png') right center/cover no-repeat;
+    color:#fff;padding:100px 0 140px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;top:0;right:-6%;width:46%;height:100%;
+    background:linear-gradient(180deg, rgba(79,176,255,.14), rgba(79,176,255,0));
+    clip-path:polygon(30% 0, 100% 0, 100% 100%, 0% 100%);
+    pointer-events:none;
+  }
+  .hero .container{margin:0;max-width:none;padding-left:64px;}
+  .hero-inner{max-width:720px;position:relative;z-index:1;}
+  .hero .eyebrow{
+    background:rgba(79,176,255,.14);border:1px solid rgba(79,176,255,.5);
+    color:var(--accent);display:inline-block;padding:6px 16px;border-radius:30px;
+    font-size:.74rem;margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:4.6rem;font-weight:900;line-height:1.02;margin-bottom:22px;
+    letter-spacing:-.02em;
+  }
+  .hero h1 .accent{
+    color:var(--accent);
+    text-shadow:0 0 40px rgba(79,176,255,.35);
+  }
+  .hero p{color:#cdd6e6;font-size:1.08rem;max-width:460px;margin-bottom:34px;}
+  .hero-btns{display:flex;gap:16px;flex-wrap:wrap;}
+  .hero-btns .btn svg{width:16px;height:16px;}
+  .hero-btns .btn{font-size:.86rem;padding:16px 30px;}
+  .hero-badges{
+    display:flex;gap:26px;flex-wrap:wrap;margin-top:38px;
+  }
+  .hero-badges span{
+    display:flex;align-items:center;gap:8px;
+    font-size:.8rem;font-weight:600;color:#c3cde3;
+  }
+  .hero-badges svg{color:var(--accent);flex-shrink:0;}
+
+
+  /* ===== FEATURE STRIP ===== */
+  .features{
+    background:var(--off);
+    padding:80px 0 84px;
+  }
+  .features-heading{text-align:center;max-width:640px;margin:0 auto 46px;}
+  .features-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:26px;text-align:center;
+  }
+  .features-grid.cols-3{
+    grid-template-columns:repeat(3,1fr);max-width:920px;margin:0 auto;
+  }
+  .feature{
+    position:relative;overflow:hidden;
+    background:#fff;padding:38px 24px 30px;border-radius:14px;
+    box-shadow:0 10px 30px rgba(12,28,51,.06);
+    border-top:4px solid var(--blue);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .feature:hover{
+    transform:translateY(-8px);
+    box-shadow:0 20px 44px rgba(12,28,51,.14);
+  }
+  .feature-icon{
+    width:72px;height:72px;border-radius:50%;
+    background:linear-gradient(135deg, var(--navy), var(--blue));
+    display:flex;align-items:center;justify-content:center;margin:0 auto 20px;
+    color:#fff;
+    box-shadow:0 10px 24px rgba(47,123,246,.28);
+  }
+  .feature h4{
+    font-size:1rem;font-weight:800;letter-spacing:.01em;margin-bottom:12px;
+  }
+  .feature p{color:var(--gray);font-size:.88rem;line-height:1.6;}
+
+  /* ===== ABOUT ===== */
+  .about{padding:0;}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;}
+  .about-img{
+    position:relative;overflow:hidden;
+    clip-path:polygon(0 0, 100% 0, 82% 100%, 0% 100%);
+  }
+  .about-img img{width:100%;height:100%;object-fit:cover;min-height:480px;}
+  .about-copy{padding:70px 60px 70px 20px;display:flex;flex-direction:column;justify-content:center;}
+  .about-copy h2{font-size:1.9rem;font-weight:800;margin-bottom:16px;}
+  .about-copy p{color:var(--gray);margin-bottom:22px;max-width:480px;}
+  .about-list{display:flex;flex-direction:column;gap:10px;margin-bottom:26px;}
+  .about-list li{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.92rem;}
+  .about-list svg{color:var(--blue);flex-shrink:0;}
+  .signature{
+    display:flex;align-items:center;gap:26px;flex-wrap:wrap;
+  }
+  .signature .script{font-family:'Segoe Script','Brush Script MT',cursive;font-size:1.3rem;color:#333;}
+
+  /* ===== CTA BANNER ===== */
+  .cta-banner{
+    position:relative;overflow:hidden;
+    background:linear-gradient(100deg, var(--navy) 0%, var(--blue-dark) 100%);
+    color:#fff;padding:44px 0;
+  }
+  .cta-inner{
+    position:relative;z-index:1;
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;
+  }
+  .cta-left{display:flex;align-items:center;gap:18px;}
+  .cta-left .icon-circle{
+    width:52px;height:52px;border-radius:50%;background:var(--accent);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .cta-left h3{font-size:1.4rem;font-weight:800;}
+  .cta-left p{font-size:.9rem;color:#e2ebfc;margin-top:4px;}
+
+  /* ===== INSPECTION FORM ===== */
+  .inspection{
+    position:relative;overflow:hidden;
+    background:var(--off);padding:90px 0;
+  }
+  .inspection-grid{
+    position:relative;z-index:1;
+    display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
+  }
+  .inspection-copy h2{font-size:2.1rem;font-weight:800;margin-top:2px;}
+  .inspection-copy .eyebrow{margin-bottom:6px;}
+  .inspection-copy p{color:var(--gray);margin:18px 0 24px;max-width:440px;}
+  .inspection-points{display:flex;flex-direction:column;gap:12px;}
+  .inspection-points li{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.92rem;}
+  .inspection-points svg{color:var(--accent);flex-shrink:0;}
+
+  .inspection-form-card{
+    background:#fff;border-radius:14px;padding:36px;
+    box-shadow:0 20px 50px rgba(12,28,51,.1);
+  }
+  .form-row{margin-bottom:18px;}
+  .form-row.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .form-field label{
+    display:block;font-size:.8rem;font-weight:700;color:var(--ink);margin-bottom:6px;
+  }
+  .form-field input,
+  .form-field textarea{
+    width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:7px;
+    font-family:'Inter',sans-serif;font-size:.92rem;color:var(--ink);
+    transition:border-color .2s ease;
+  }
+  .form-field input:focus,
+  .form-field textarea:focus{
+    outline:none;border-color:var(--blue);
+  }
+  .form-field textarea{resize:vertical;}
+  .consent{
+    display:flex;align-items:flex-start;gap:10px;margin-bottom:22px;cursor:pointer;
+  }
+  .consent input{margin-top:3px;flex-shrink:0;}
+  .consent span{font-size:.76rem;color:var(--gray);line-height:1.5;}
+  .form-status{margin-top:14px;font-size:.86rem;font-weight:600;min-height:1.2em;}
+  .form-status.success{color:#1a9c56;}
+  .form-status.error{color:#d9432b;}
+
+  /* ===== ABOUT PAGE ===== */
+  .page-hero{
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(79,176,255,.16), rgba(79,176,255,0) 60%),
+      var(--navy);
+    color:#fff;padding:100px 0 76px;text-align:center;
+    position:relative;
+  }
+  .page-hero .eyebrow{display:inline-block;}
+  .page-hero h1{font-size:2.8rem;font-weight:900;margin:16px 0 18px;letter-spacing:-.01em;}
+  .page-hero p{color:#cdd6e6;font-size:1.05rem;max-width:600px;margin:0 auto;}
+
+  .story-section{padding:80px 0;}
+  .story-section .container{max-width:760px;text-align:center;}
+  .story-section h2{font-size:1.9rem;font-weight:800;margin-bottom:18px;}
+  .story-section p{color:var(--gray);font-size:1rem;line-height:1.8;}
+
+  .trust-strip{background:#fff;padding:50px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .trust-strip-inner{display:flex;justify-content:center;align-items:center;gap:40px;flex-wrap:wrap;}
+  .trust-strip-inner span{
+    display:flex;align-items:center;gap:8px;
+    color:var(--ink);font-weight:700;font-size:.92rem;
+  }
+  .trust-strip-inner svg{color:var(--blue);flex-shrink:0;}
+
+  /* ===== SERVICE DETAIL PAGES ===== */
+  .service-hero-photo-section{background:#fff;padding:50px 0 0;}
+  .service-hero-photo{
+    width:100%;height:420px;object-fit:cover;border-radius:16px;
+    box-shadow:0 20px 50px rgba(12,28,51,.14);display:block;
+  }
+  .service-overview{padding:80px 0 40px;}
+  .service-overview .container{max-width:800px;text-align:center;}
+  .service-overview h2{font-size:2rem;font-weight:800;margin-bottom:18px;letter-spacing:-.01em;}
+  .service-overview p{color:var(--gray);font-size:1.02rem;line-height:1.8;margin-bottom:16px;}
+
+  .signs-section{background:var(--off);padding:80px 0;}
+  .signs-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:6px 40px;
+    max-width:840px;margin:0 auto;
+  }
+  .signs-grid li{
+    display:flex;gap:12px;align-items:flex-start;
+    font-weight:600;color:var(--ink);font-size:.94rem;
+    padding:14px 0;border-bottom:1px solid var(--line);
+  }
+  .signs-grid svg{color:var(--accent);flex-shrink:0;margin-top:2px;}
+
+  .service-gallery{padding:80px 0;}
+  .service-gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+
+  /* ===== SERVICES PAGE ===== */
+  .services-page{background:var(--off);padding:90px 0;}
+  .services-page-grid{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:28px;text-align:center;
+  }
+  .services-page-grid .service-card-detail{
+    flex:1 1 300px;max-width:340px;
+  }
+  .service-card-detail{
+    display:block;
+    background:#fff;border-radius:16px;padding:40px 26px;
+    box-shadow:0 12px 32px rgba(12,28,51,.08);
+    border-top:4px solid var(--blue);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .service-card-detail:hover{
+    transform:translateY(-8px);
+    box-shadow:0 20px 44px rgba(79,176,255,.2);
+  }
+  .service-card-link{
+    display:inline-block;margin-top:16px;
+    color:var(--blue);font-weight:700;font-size:.86rem;
+  }
+  .service-icon-lg{
+    width:72px;height:72px;border-radius:50%;
+    background:linear-gradient(135deg, var(--navy), var(--blue));
+    display:flex;align-items:center;justify-content:center;margin:0 auto 20px;
+    color:#fff;
+    box-shadow:0 10px 24px rgba(47,123,246,.28);
+  }
+  .service-card-detail h3{font-size:1.1rem;font-weight:800;margin-bottom:14px;}
+
+  /* ===== SERVICE AREAS GRID ===== */
+  .service-areas-grid{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:28px;
+  }
+  .service-areas-grid .service-card-detail{
+    flex:1 1 280px;max-width:320px;
+  }
+  .service-card-detail p{color:var(--gray);font-size:.9rem;line-height:1.7;}
+
+  /* ===== PROCESS SECTION (Our Work) ===== */
+  .process-section{background:var(--off);padding:90px 0;}
+  .process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;}
+  .process-step{
+    position:relative;background:#fff;border-radius:16px;padding:22px;
+    box-shadow:0 12px 32px rgba(12,28,51,.08);
+    border-top:4px solid var(--blue);
+  }
+  .process-step:nth-child(2){border-top-color:var(--navy);}
+  .process-step:nth-child(3){border-top-color:var(--accent);}
+  .step-number{
+    position:absolute;top:38px;left:38px;z-index:2;
+    width:38px;height:38px;border-radius:50%;
+    background:var(--blue);color:#fff;font-weight:800;font-size:.85rem;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 0 4px #fff, 0 6px 20px rgba(47,123,246,.55);
+  }
+  .process-step:nth-child(2) .step-number{background:var(--navy);box-shadow:0 0 0 4px #fff, 0 6px 20px rgba(12,28,51,.5);}
+  .process-step:nth-child(3) .step-number{background:var(--accent);box-shadow:0 0 0 4px #fff, 0 6px 20px rgba(79,176,255,.55);}
+  .process-img{
+    position:relative;border-radius:10px;overflow:hidden;
+    height:200px;margin-bottom:20px;
+  }
+  .process-img img{width:100%;height:100%;object-fit:cover;}
+  .process-step h4{font-size:1.05rem;font-weight:800;margin-bottom:12px;}
+  .process-step p{color:var(--gray);font-size:.88rem;line-height:1.68;}
+
+  /* ===== YARD SIGN FEATURE ===== */
+  .yard-sign-section{background:#fff;padding:94px 0;position:relative;overflow:hidden;}
+  .yard-sign-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+  .yard-sign-img{
+    position:relative;border-radius:16px;overflow:hidden;
+    box-shadow:0 0 0 6px rgba(79,176,255,.1), 0 24px 54px rgba(79,176,255,.25);
+  }
+  .yard-sign-img img{width:100%;height:100%;object-fit:cover;display:block;}
+  .yard-sign-copy h2{font-size:2rem;font-weight:800;margin:10px 0 18px;letter-spacing:-.01em;}
+  .yard-sign-copy p{color:var(--gray);font-size:1.02rem;line-height:1.8;}
+
+  /* ===== WORK GALLERY ===== */
+  .work-gallery{background:var(--off);padding:94px 0;}
+  .work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .work-item{
+    position:relative;border-radius:14px;overflow:hidden;
+    box-shadow:0 12px 32px rgba(12,28,51,.1);
+    border:2px solid transparent;
+    transition:border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+  }
+  .work-item:hover{
+    border-color:var(--accent);
+    box-shadow:0 18px 44px rgba(79,176,255,.28);
+    transform:translateY(-4px);
+  }
+  .work-item img{width:100%;height:230px;object-fit:cover;display:block;transition:transform .35s ease;}
+  .work-item:hover img{transform:scale(1.06);}
+  .work-caption{
+    position:absolute;bottom:0;left:0;right:0;
+    background:linear-gradient(0deg, rgba(6,14,28,.92), rgba(10,25,50,.15) 70%, rgba(10,25,50,0));
+    color:#fff;font-weight:700;font-size:.86rem;
+    padding:38px 18px 16px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .work-caption::before{
+    content:"";width:8px;height:8px;border-radius:50%;
+    background:var(--accent);flex-shrink:0;
+    box-shadow:0 0 10px rgba(79,176,255,.8);
+  }
+
+  /* ===== REVIEWS PAGE ===== */
+  .reviews-page{background:var(--off);padding:80px 0;}
+  .reviews-page-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:26px;
+    align-items:start;
+  }
+  .review-card{
+    background:#fff;border-radius:14px;padding:28px 26px;
+    box-shadow:0 10px 30px rgba(12,28,51,.06);
+  }
+  .review-card-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+  .review-avatar{
+    width:42px;height:42px;border-radius:50%;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-weight:800;font-size:1.05rem;
+  }
+  .review-name{font-weight:700;font-size:.92rem;color:var(--ink);}
+  .review-meta{font-size:.76rem;color:var(--gray);}
+  .review-stars{
+    color:var(--star);font-size:.9rem;letter-spacing:2px;margin-bottom:12px;
+  }
+  .review-stars .review-time{
+    color:var(--gray);font-size:.76rem;letter-spacing:normal;margin-left:4px;
+  }
+  .review-card p{color:var(--ink);font-size:.86rem;line-height:1.65;margin-bottom:10px;}
+  .review-card p:last-child{margin-bottom:0;}
+
+  /* ===== LEGAL PAGES ===== */
+  .legal-page{padding:70px 0 100px;}
+  .legal-page .container{max-width:800px;}
+  .legal-title{font-size:2.4rem;font-weight:900;letter-spacing:-.01em;margin-bottom:14px;}
+  .legal-intro{color:var(--gray);font-size:1rem;margin-bottom:40px;}
+  .legal-section{margin-bottom:32px;}
+  .legal-section h2{color:var(--blue);font-size:1.15rem;font-weight:800;margin-bottom:12px;}
+  .legal-section p{color:var(--ink);font-size:.94rem;line-height:1.7;margin-bottom:12px;}
+  .legal-section p:last-child{margin-bottom:0;}
+  .legal-section ul{margin:14px 0;padding-left:22px;}
+  .legal-section li{list-style:disc;color:var(--ink);font-size:.94rem;line-height:1.7;margin-bottom:6px;}
+  .legal-section a{color:var(--blue);text-decoration:underline;text-underline-offset:2px;}
+  .legal-back{
+    display:inline-flex;align-items:center;gap:6px;margin-top:12px;
+    color:var(--accent);font-weight:700;font-size:.9rem;
+  }
+  .legal-back:hover{color:var(--accent-dark);}
+
+  /* ===== FOOTER ===== */
+  footer{background:#e3e9f3;color:var(--ink);padding:60px 0 0;border-top:1px solid var(--line);}
+  .footer-grid{
+    display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:30px;padding-bottom:44px;
+    border-bottom:1px solid rgba(12,28,51,.1);
+  }
+  .footer-brand{display:flex;align-items:flex-start;gap:12px;}
+  .footer-logo-img{height:60px;width:auto;object-fit:contain;display:block;}
+  .footer-brand p{font-size:.85rem;margin-top:14px;color:var(--gray);max-width:260px;}
+  .footer-col h5{color:var(--ink);font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px;}
+  .footer-col ul{display:flex;flex-direction:column;gap:11px;}
+  .footer-col a{font-size:.87rem;color:var(--gray);}
+  .footer-col a:hover{color:var(--blue);}
+  .footer-col li.contact-item{display:flex;align-items:flex-start;gap:10px;font-size:.87rem;color:var(--gray);}
+  .footer-col li.contact-item svg{flex-shrink:0;margin-top:2px;color:var(--blue);}
+  .social-icons{display:flex;gap:10px;margin-top:16px;}
+  .social-icons a{
+    width:34px;height:34px;border-radius:50%;background:var(--off);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .social-icons a:hover{background:var(--line);}
+  .footer-bottom{
+    display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 18px;
+    padding:22px 0;font-size:.76rem;color:var(--gray);text-align:center;
+  }
+  .footer-bottom a{color:var(--gray);text-decoration:underline;text-underline-offset:2px;}
+  .footer-bottom a:hover{color:var(--blue);}
+  .footer-legal-links{display:flex;align-items:center;gap:8px;}
+  .footer-legal-links .dot{color:var(--gray);}
+
+  @media (max-width:960px){
+    .features-grid{grid-template-columns:repeat(2,1fr);}
+    .features-grid.cols-3{grid-template-columns:repeat(2,1fr);max-width:none;}
+    .about-grid{grid-template-columns:1fr;}
+    .about-img{clip-path:none;min-height:320px;}
+    .about-copy{padding:50px 24px;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .inspection-grid{grid-template-columns:1fr;gap:44px;}
+    .reviews-page-grid{grid-template-columns:repeat(2,1fr);}
+    .process-grid{grid-template-columns:1fr;}
+    .yard-sign-grid{grid-template-columns:1fr;gap:32px;}
+    .yard-sign-img{order:-1;}
+    .work-grid{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (min-width:881px) and (max-width:1060px){
+    nav.main-nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;padding:20px 24px;box-shadow:0 8px 20px rgba(12,28,51,.1);max-height:calc(100vh - 100px);overflow-y:auto;-webkit-overflow-scrolling:touch;}
+    nav.main-nav.open{display:block;}
+    nav.main-nav ul{flex-direction:column;gap:18px;}
+    .menu-toggle{display:block;}
+    .header-right{display:none;}
+    .mobile-social{display:flex;}
+    .mobile-actions{display:flex;}
+  }
+  @media (max-width:880px){
+    nav.main-nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;padding:20px 24px;box-shadow:0 8px 20px rgba(12,28,51,.1);max-height:calc(100vh - 100px);overflow-y:auto;-webkit-overflow-scrolling:touch;}
+    nav.main-nav.open{display:block;}
+    nav.main-nav ul{flex-direction:column;gap:18px;}
+    .menu-toggle{display:block;}
+    .header-right{display:none;}
+    .mobile-social{display:flex;}
+    .mobile-actions{display:flex;}
+    .hero{padding:60px 0 90px;text-align:left;}
+    .hero .container{padding-left:24px;}
+    .hero h1{font-size:2.6rem;}
+    .hero-badges{gap:16px;}
+    .features-grid{grid-template-columns:1fr;}
+    .features-grid.cols-3{grid-template-columns:1fr;}
+    .cta-inner{flex-direction:column;align-items:flex-start;}
+    .footer-grid{grid-template-columns:1fr;}
+    .inspection{padding:64px 0;}
+    .inspection-form-card{padding:26px;}
+    .form-row.two-col{grid-template-columns:1fr;}
+    .reviews-page-grid{grid-template-columns:1fr;}
+    .signs-grid{grid-template-columns:1fr;}
+    .service-gallery-grid{grid-template-columns:1fr;}
+    .service-hero-photo{height:260px;}
+    .work-grid{grid-template-columns:1fr;}
+    .page-hero{padding:70px 0 56px;}
+    .page-hero h1{font-size:2rem;}
+    .trust-strip-inner{gap:20px;}
+  }
+
+/* Matching inspection form and mobile lead buttons */
+.inspection { --sky:#5CB8F0; --sky-deep:#146EAB; --black:#000; --white:#fff; --body-text:#3d4852; }
+/* ============ INSPECTION FORM: plain, no card ============ */
+  .inspection { background: var(--white) !important; background-image: none !important; border-top: 1px solid var(--line); padding: clamp(2.5rem, 5vw, 4rem) 0 !important; }
+  .inspection .eyebrow { color: var(--sky-deep) !important; }
+  .inspection h2 { font-family: 'Montserrat', Arial, sans-serif; font-weight: 800; font-size: clamp(1.6rem, 2.8vw, 2.2rem); line-height: 1.15; letter-spacing: -0.02em; color: var(--black) !important; }
+  .inspection .rule { background: var(--sky) !important; }
+  .inspection .inspection-copy p { color: var(--body-text) !important; font-size: 1rem; line-height: 1.7; }
+  .inspection .inspection-points li { color: var(--black) !important; font-weight: 600; }
+  .inspection .inspection-points svg { color: var(--sky-deep) !important; }
+  .inspection .inspection-form-card { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 !important; }
+  .inspection .inspection-form-card label { color: var(--black) !important; font-weight: 600; }
+  .inspection .inspection-form-card input[type="text"], .inspection .inspection-form-card input[type="tel"], .inspection .inspection-form-card input[type="email"], .inspection .inspection-form-card textarea { background: var(--white) !important; color: var(--black) !important; border: 1.5px solid #C5DCEC !important; border-radius: 8px !important; }
+  .inspection .inspection-form-card input:focus, .inspection .inspection-form-card textarea:focus { border-color: var(--sky) !important; box-shadow: 0 0 0 4px rgba(92,184,240,.28) !important; outline: none; }
+  .inspection .consent span { color: #55606b !important; }
+
+  
+/* Short inspection form controls */
+  .inspection .inspection-form-card select { display:block; width:100%; padding:12px 14px; font:inherit; font-size:1rem; color:var(--black); background:var(--white); border:1.5px solid #C5DCEC; border-radius:8px; min-height:46px; }
+  .inspection .inspection-form-card select:focus-visible { outline:2px solid var(--sky); outline-offset:2px; }
+  .inspection .lead-notes summary { cursor:pointer; font-weight:600; color:var(--black); padding:8px 0; }
+  .inspection .lead-notes .form-field { padding-top:10px; }
+  .inspection .lead-contact-note, .inspection .lead-privacy-links { color:#55606b; font-size:.78rem; line-height:1.5; margin:0 0 12px; }
+  .inspection .lead-privacy-links a { text-decoration:underline; color:var(--black); }
+
+#inspection-form { scroll-margin-top:90px; }
+.mobile-lead-bar { display:none; }
+@media(max-width:767px) {
+  body:has(.mobile-lead-bar) { padding-bottom:calc(68px + env(safe-area-inset-bottom,0px)); }
+  .mobile-lead-bar { display:grid; grid-template-columns:1fr 1.35fr; gap:8px; position:fixed; z-index:950; bottom:0; left:0; right:0; padding:9px 12px calc(9px + env(safe-area-inset-bottom,0px)); background:#000; border-top:2px solid #5CB8F0; box-shadow:0 -4px 18px #0003; }
+  .mobile-lead-bar a { display:flex; align-items:center; justify-content:center; min-height:44px; border-radius:7px; font:800 .88rem Montserrat,Arial,sans-serif; text-decoration:none; text-align:center; }
+  .mobile-lead-call { color:#fff !important; border:1px solid #5CB8F0; }
+  .mobile-lead-inspection { color:#000 !important; background:#5CB8F0; }
+  .mobile-lead-bar a:focus-visible { outline:2px solid white; outline-offset:2px; }
+  .parker-cta { display:none !important; }
+}
+</style>
 <style>
   :root { --sky: #5CB8F0; --sky-deep: #146EAB; --line: rgba(0,0,0,.14); --black: #000000; --white: #ffffff; --body-text: #3d4852; }
   html { scroll-behavior: smooth; }
@@ -85,15 +696,17 @@ nav_active: home
   .roof-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(1.75rem, 4vw, 3.5rem); align-items: center; margin-top: 2.25rem; }
   .roof-figure { position: relative; border-radius: 14px; overflow: hidden; background: #86a95f; box-shadow: 0 14px 34px rgba(0,0,0,.16); }
   .roof-figure svg { display: block; width: 100%; height: auto; }
+  .roof-photo { display: block; width: 100%; height: auto; aspect-ratio: 800 / 520; object-fit: cover; transform-origin: 0 0; transform: translate(var(--roof-x, 0%), var(--roof-y, 0%)) scale(var(--roof-scale, 1)); transition: transform .65s cubic-bezier(.22,.61,.36,1); }
+  .roof-photo-caption { position: absolute; right: 9px; bottom: 9px; color: white; background: rgba(10,20,28,.82); padding: 4px 8px; font-size: .67rem; border-radius: 4px; pointer-events: none; }
   .roof-figure .part { transition: filter .3s ease; }
   .roof-figure .part.hl { filter: drop-shadow(0 0 2px #5CB8F0) drop-shadow(0 0 6px rgba(92,184,240,.9)); }
   .roof-dot { position: absolute; transform: translate(-50%, -50%); width: 32px; height: 32px; border-radius: 50%; border: 3px solid var(--white); background: var(--sky); color: var(--black); font-family: 'Montserrat', Arial, sans-serif; font-weight: 800; font-size: .82rem; line-height: 1; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,.35); padding: 0; transition: opacity .25s ease, transform .2s ease; }
   .roof-dot::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--sky); animation: roofPulse 2.2s ease-out infinite; pointer-events: none; }
   .roof-dot:hover { transform: translate(-50%, -50%) scale(1.12); }
   @keyframes roofPulse { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.9); opacity: 0; } }
-  .roof-figure.zoomed .roof-dot { opacity: 0; pointer-events: none; }
-  .roof-back { position: absolute; top: 12px; left: 12px; font-family: 'Montserrat', Arial, sans-serif; font-weight: 700; font-size: .85rem; background: var(--black); color: var(--white); border: 2px solid var(--sky); border-radius: 999px; padding: .45rem .95rem; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .25s ease, background .2s ease, color .2s ease; }
-  .roof-figure.zoomed .roof-back { opacity: 1; pointer-events: auto; }
+  .roof-figure.zoomed .roof-dot { opacity: 0; pointer-events: none; visibility: hidden; }
+  .roof-back { position: absolute; top: 12px; left: 12px; font-family: 'Montserrat', Arial, sans-serif; font-weight: 700; font-size: .85rem; background: var(--black); color: var(--white); border: 2px solid var(--sky); border-radius: 999px; padding: .45rem .95rem; cursor: pointer; opacity: 0; pointer-events: none; visibility: hidden; transition: opacity .25s ease, background .2s ease, color .2s ease; }
+  .roof-figure.zoomed .roof-back { opacity: 1; pointer-events: auto; visibility: visible; }
   .roof-back:hover { background: var(--sky); color: var(--black); }
   .roof-panel { border-top: 3px solid var(--sky); padding-top: 1.25rem; min-height: 17rem; }
   .roof-panel .roof-step { font-family: 'Montserrat', Arial, sans-serif; font-weight: 800; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--sky-deep); }
@@ -116,7 +729,7 @@ nav_active: home
     .roof-dot { width: 24px; height: 24px; font-size: .68rem; border-width: 2px; }
     .roof-back { font-size: .75rem; padding: .35rem .75rem; top: 8px; left: 8px; }
   }
-  @media (prefers-reduced-motion: reduce) { .roof-dot::after { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .roof-dot::after { animation: none; } .roof-photo { transition: none; } }
 
   /* ============ REVIEWS ============ */
   .reviews { background: var(--white); border-top: 1px solid var(--line); padding: clamp(3rem, 6vw, 4.5rem) 0; }
@@ -207,18 +820,367 @@ nav_active: home
   @media (max-width:980px) { .hp-roofing-services .hp-service-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
   @media (max-width:560px) { .hp-roofing-services .hp-service-grid { grid-template-columns:1fr; } }
 </style>
+<style>
+/* 4P preview: a distinct two-panel composition with the original site content */
+:root{--blue:#146eab;--accent:#5cb8f0;--ink:#111820;--off:#f6f9fb;--navy:#101820}
+body{background:#fff;line-height:1.55} .container{max-width:1250px;padding:0 32px}
+header{box-shadow:none;border-bottom:1px solid #e5eaf0;position:sticky;top:0}
+.nav-wrap{max-width:1440px;padding:10px 36px;gap:18px;min-height:84px}
+.logo-img{height:64px;max-width:136px;object-fit:contain}
+nav.main-nav>ul{gap:18px}nav.main-nav a{text-transform:none;letter-spacing:-.01em;font-size:.91rem;font-weight:600}
+.desktop-social{display:none}.header-right{gap:20px}.call-icon,.call-label{display:none!important}.call-number{white-space:nowrap;font-size:.94rem!important}
+.header-inspection{display:inline-flex;align-items:center;background:#5cb8f0;color:#071723;border:1px solid #5cb8f0;border-radius:4px;padding:13px 18px;font-size:.83rem;font-weight:800;white-space:nowrap}
+.header-inspection:hover{background:#101820;color:#fff}
+.hero-composition{max-width:1440px;margin:22px auto 0;padding:0 24px;display:grid;grid-template-columns:minmax(0,1.28fr) minmax(370px,.85fr);gap:18px;align-items:stretch}
+.hero{padding:0!important;min-height:680px;display:flex;align-items:center;border-radius:10px 0 0 10px;background:#182631 url('https://4proofingllc.com/assets/projects/joshua-drive/finished-roof.webp') center/cover!important}
+.hero::before{display:none}.hero .hero-shade{background:linear-gradient(95deg,rgba(4,13,23,.88),rgba(4,13,23,.65) 55%,rgba(4,13,23,.24))!important}
+.hero .hero-inner{max-width:none!important;width:100%;padding:64px 42px 110px!important;margin:0!important}
+.hero .eyebrow{font:700 .76rem Inter,Arial;letter-spacing:.14em;padding:0;background:none;border:0;border-radius:0;margin:0 0 22px;text-transform:uppercase}
+.hero h1{font:800 clamp(2.7rem,4.4vw,4.9rem)/1.03 Montserrat,Arial;letter-spacing:-.055em;margin:0 0 20px}
+.hero h1 .accent{text-shadow:none;color:#8ed2ff!important}
+.hero .hero-service{font-size:clamp(1.1rem,1.7vw,1.5rem);margin:0 0 14px;max-width:34rem}
+.hero .hero-inner>p{max-width:35rem;font-size:1.05rem;line-height:1.7;margin:0 0 28px}
+.hero-btns{gap:10px}.btn,.hero-btns .btn{text-transform:none;letter-spacing:0;border-radius:4px;font-size:.94rem;box-shadow:none!important;font-weight:700!important;padding:13px 19px}
+.hero .hero-mascot{height:116px!important;right:21px!important;bottom:0;z-index:21;filter:drop-shadow(0 5px 8px #0007)}
+.hero-inspection{background:#f1f7fb!important;border:1px solid #dae7f0!important;padding:28px!important;border-radius:0 10px 10px 0;display:flex;align-items:center;overflow:visible;scroll-margin-top:100px}
+.hero-inspection .inspection-grid{display:block;width:100%;padding:0}.hero-inspection .inspection-copy h2{font-size:clamp(1.45rem,2.25vw,2rem);letter-spacing:-.035em;line-height:1.1;margin:0 0 8px}
+.hero-inspection .inspection-copy .eyebrow{font-size:.72rem;letter-spacing:.12em}.hero-inspection .inspection-copy .rule{display:none}.hero-inspection .inspection-copy p{font-size:.92rem;line-height:1.5;margin:0 0 20px;max-width:none}
+.hero-inspection .form-row{margin-bottom:12px}.hero-inspection .form-row.two-col{gap:10px;grid-template-columns:1fr 1fr}.hero-inspection .form-field label{font-size:.82rem;margin:0 0 4px}
+.hero-inspection .form-field input,.hero-inspection select{padding:10px 12px!important;border-radius:4px!important;min-height:42px!important;font-size:1rem!important}
+.hero-inspection .lead-notes summary{padding:4px 0;font-size:.86rem}.hero-inspection .lead-contact-note{font-size:.75rem!important;margin:5px 0 8px}.hero-inspection .consent{margin:6px 0 8px;gap:8px}.hero-inspection .consent span{font-size:.74rem;line-height:1.48}
+.hero-inspection .lead-privacy-links{margin:0 0 11px}.hero-inspection .btn-block{min-height:48px}.hero-inspection .form-status{color:#146eab}
+.proof-band{border-bottom:1px solid #e5eaf0;background:white;margin:0}.proof-band .container{max-width:1390px;padding:24px 30px}
+.proof-band .hero-trust{display:flex;align-items:stretch;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.proof-band .trust-chip{display:flex;align-items:center;gap:11px;font-weight:700;font-size:.9rem;color:#1a252d;padding:5px 8px}
+.proof-band .trust-chip svg{width:27px;height:27px;color:#146eab}.proof-band .chip-text{display:flex;flex-direction:column}.proof-band .chip-top{font-size:1.12rem;font-weight:800}.proof-band .chip-label{font-size:.83rem}.proof-band .stars{color:#e5a821;letter-spacing:2px}.proof-band .grade{color:#146eab}
+.proof-band .inspection-points{display:flex;flex-direction:row;justify-content:center;gap:28px;margin-top:17px;padding-top:16px;border-top:1px solid #e5eaf0;flex-wrap:wrap}.proof-band .inspection-points li{font-size:.82rem;color:#405160}.proof-band .inspection-points svg{color:#146eab}
+.hp-roofing-services{background:white;padding:70px 0!important}
+.hp-roofing-services .hp-services-heading,.features .features-heading,.roof-anatomy .roof-heading,.reviews .reviews-heading{text-align:left!important;max-width:780px;margin-left:0!important;margin-right:0!important}
+.hp-roofing-services .rule,.features .rule,.roof-anatomy .rule,.reviews .rule{margin:12px 0 18px!important}
+.hp-roofing-services .section-title,.features .section-title,.roof-anatomy .section-title,.reviews .section-title{font-size:clamp(1.9rem,3.2vw,2.7rem)!important;letter-spacing:-.04em;margin-left:0!important;margin-right:0!important}
+.hp-roofing-services .hp-service-grid{gap:18px}
+.hp-roofing-services .hp-service-card{border:0;border-radius:6px;box-shadow:none;background:#f4f8fb;transition:transform .2s}
+.hp-roofing-services .hp-service-card:hover{transform:translateY(-3px)}
+.hp-roofing-services .hp-service-media{aspect-ratio:4/3}.hp-roofing-services .hp-service-body{padding:21px 18px}.hp-roofing-services h3{font-size:1.16rem}
+.hp-roofing-services .hp-services-cta{text-align:left}
+.features{background:#f4f8fb!important;padding:70px 0!important}
+.features-heading .features-intro{margin:0;max-width:780px}.features .trust-list{gap:0 36px;border-top:1px solid #d9e2e9}.features .trust-row{border-color:#d9e2e9}.features .trust-row h3{letter-spacing:-.02em}
+.roof-anatomy{padding:70px 0}.roof-anatomy .roof-intro{margin:0;max-width:760px}.roof-figure{border-radius:7px;box-shadow:none}.roof-panel{min-height:0}.roof-list{justify-content:flex-start}
+.reviews{background:#f4f8fb!important;padding:70px 0}.reviews .review-list{gap:20px}.reviews .review{border:1px solid #e0e7ec;background:#fff;border-radius:6px;padding:22px}.reviews .reviews-more{text-align:left}
+.cta-banner{background:#5cb8f0!important;border:0!important;padding:36px 0!important}.cta-banner .btn-white{background:#101820!important;color:#fff!important;border-color:#101820!important}
+footer{background:#101820!important}
+@media(max-width:1200px){.nav-wrap{padding:10px 20px} nav.main-nav>ul{gap:11px} nav.main-nav a{font-size:.8rem}.header-right{gap:12px}.header-inspection{font-size:.77rem;padding:12px 10px}.call-number{font-size:.83rem!important}.hero .hero-inner{padding:46px 30px 105px!important}}
+@media(max-width:1060px){.header-right{display:none}.nav-wrap{min-height:72px}}
+@media(max-width:850px){.hero-composition{display:block;margin:0;padding:0}.hero{min-height:520px;border-radius:0!important}.hero .hero-inner{padding:55px 25px 105px!important}.hero-inspection{padding:28px 24px!important;border-radius:0;display:block}.hero-inspection .inspection-grid{max-width:620px;margin:0 auto}.proof-band .container{padding:20px 22px}.proof-band .hero-trust{justify-content:center;gap:10px}.proof-band .inspection-points{justify-content:flex-start;gap:12px}.container{padding:0 22px}.hero .hero-mascot{height:95px!important}.hp-roofing-services,.features,.roof-anatomy,.reviews{padding:45px 0!important}}
+@media(max-width:420px){.hero .hero-inner{padding:44px 21px 105px!important}.hero h1{font-size:2.65rem}.hero .hero-inner>p{font-size:.98rem}.hero-btns .btn{width:100%;justify-content:center}.hero-inspection .form-row.two-col{grid-template-columns:1fr}.hero-inspection .consent span{font-size:.8rem}.proof-band .trust-chip{font-size:.78rem;padding:4px}}
+</style><style>
+/* Still-photo hero — the supplied full-resolution aerial image. */
+.hero{background:#26333b url('/assets/homepage-2027/hero-roof-overview.webp') 58% 47%/cover no-repeat!important;align-items:flex-end}
+.hero .hero-shade{background:linear-gradient(180deg,rgba(3,12,19,.04) 0%,rgba(3,12,19,.10) 20%,rgba(3,12,19,.72) 50%,rgba(3,12,19,.94) 100%),linear-gradient(90deg,rgba(3,12,19,.30),transparent 100%)!important}
+.hero .hero-inner{padding:180px 42px 45px!important}
+.hero .hero-mascot{height:94px!important}
+.hero .eyebrow{color:#d9efff!important;text-shadow:0 1px 3px #07121b}
+@media(max-width:1200px){.hero .hero-inner{padding:145px 30px 40px!important}}
+@media(max-width:850px){.hero{min-height:550px;background-position:58% 35%!important}.hero .hero-inner{padding:130px 25px 90px!important}.hero .hero-shade{background:linear-gradient(180deg,rgba(3,12,19,.06) 0%,rgba(3,12,19,.65) 35%,rgba(3,12,19,.96) 100%)!important}}
+</style><style>
+/* Continuous roof photo with a translucent, accessible lead panel. */
+.hero-composition{position:relative;isolation:isolate;overflow:hidden;border-radius:12px;background:#172733 url('/assets/homepage-2027/hero-roof-overview.webp') 50% 47%/cover no-repeat;margin:20px auto 0;padding:25px;gap:26px;max-width:calc(1440px - 32px);align-items:stretch}
+.hero-composition:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(3,12,19,.79) 0%,rgba(3,12,19,.57) 39%,rgba(3,12,19,.19) 65%,rgba(3,12,19,.08) 100%)}
+.hero{background:transparent!important;min-height:650px;border-radius:0;align-items:center}
+.hero .hero-shade{display:none}
+.hero .hero-inner{padding:45px 28px 100px!important}
+.hero .hero-mascot{right:14px!important;bottom:0;height:102px!important}
+.parker-cta{transition:none!important}
+.hero .hero-inner>p{color:#fff!important;text-shadow:0 1px 3px #0a1722}
+.hero .eyebrow{color:#c9e8fb!important}
+.hero-inspection{background:rgba(245,250,253,.83)!important;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);border:1px solid rgba(255,255,255,.78)!important;border-radius:9px!important;box-shadow:0 12px 35px rgba(0,0,0,.18);padding:25px 28px!important}
+.hero-inspection .inspection-form-card input[type="text"],.hero-inspection .inspection-form-card input[type="tel"],.hero-inspection select,.hero-inspection textarea{background:rgba(255,255,255,.91)!important;border:1px solid #b6c8d4!important}
+.hero-inspection .inspection-copy p,.hero-inspection .lead-contact-note,.hero-inspection .consent span{color:#263740!important}
+.hero-inspection .inspection-copy .eyebrow{color:#0d537e!important}
+.proof-band{background:#fff;border:0!important;margin-top:0}
+.proof-band .container{padding:42px 32px 0;max-width:1200px}
+.credentials-title{text-align:center;font:700 .79rem Inter,Arial;letter-spacing:.13em;text-transform:uppercase;color:#485862;margin:0 0 27px}
+.credential-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:auto;max-width:1020px;align-items:stretch;padding:0 5px 26px;gap:0}
+.credential-entry{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-width:0;padding:0 28px;color:#14222d}
+.credential-entry+.credential-entry{border-left:1px solid #dce4e9}
+.credential-visual{display:flex;align-items:center;justify-content:center;min-height:76px;gap:12px;max-width:100%}
+.google-credential .credential-visual{flex-direction:column;gap:3px}
+.google-name{font-size:2rem;line-height:1.08;font-weight:700;letter-spacing:-.055em;color:#394754}
+.rating-stars{font-size:1.3rem;letter-spacing:3px;color:#d99d15;line-height:1}
+.credential-caption{font-size:.88rem;font-weight:650;color:#344955;line-height:1.3}
+.bbb-mark img{width:170px;max-width:170px;max-height:76px;object-fit:contain}
+.bbb-letter{font-weight:800;font-size:2.4rem;letter-spacing:-.07em;color:#005a78;line-height:1;padding-left:8px}
+.bbb-fallback{max-width:110px;font-size:.95rem;font-weight:700;color:#005a78}
+.oc-credential img{max-height:77px;width:235px;object-fit:contain;max-width:100%;mix-blend-mode:multiply}
+.oc-fallback{font-weight:800;color:#c60c30;font-size:1.05rem}
+.proof-band .secondary-proof{border-top:1px solid #dce4e9;justify-content:center;gap:42px;padding:19px 0 12px}
+.proof-band .secondary-proof .trust-chip{font-size:.86rem;font-weight:650;color:#344955;padding:0}
+.proof-band .secondary-proof svg{width:20px;height:20px}
+.proof-band .inspection-points{border-top:0;margin:0;padding:5px 0 20px;gap:24px}
+.proof-band .inspection-points li{font-weight:500;font-size:.82rem}
+.hp-roofing-services{border-top:1px solid #e5eaf0}
+@media(min-width:851px) and (max-width:1490px){.hero-composition{margin-left:16px;margin-right:16px}}
+@media(max-width:1100px){.hero-composition{padding:19px;gap:16px}.hero .hero-inner{padding:36px 18px 96px!important}.hero-inspection{padding:21px!important}.credential-entry{padding:0 16px}}
+@media(max-width:850px){.hero-composition{border-radius:0;padding:0 16px 16px;margin:0;display:block;background-position:56% top}.hero-composition:before{background:linear-gradient(180deg,rgba(3,12,19,.52),rgba(3,12,19,.77) 35%,rgba(3,12,19,.24) 100%)}.hero{min-height:530px}.hero .hero-inner{padding:50px 9px 100px!important}.hero-inspection{padding:24px 20px!important}.proof-band .container{padding:30px 17px 0}.credentials-title{line-height:1.5;margin:0 0 19px}.credential-entry{padding:0 10px;gap:7px}.credential-visual{min-height:57px;gap:3px}.google-name{font-size:1.5rem}.rating-stars{font-size:1rem;letter-spacing:1px}.credential-caption{font-size:.73rem}.bbb-mark{flex-direction:column}.bbb-mark img{max-width:90px;max-height:39px}.bbb-letter{font-size:1.4rem;padding-left:0}.oc-credential img{max-height:65px}.proof-band .secondary-proof{gap:13px;flex-wrap:wrap;padding:14px 0}.proof-band .secondary-proof .trust-chip{font-size:.75rem}.proof-band .inspection-points{padding:0 0 21px;gap:10px;justify-content:center}.proof-band .inspection-points li{font-size:.75rem}}
+@media(max-width:430px){.credential-entry{padding:0 6px}.credential-visual{min-height:53px}.bbb-mark img{max-width:75px}.credential-caption{font-size:.69rem}}
+</style><style>
+/* Homepage services — text-only, editorial rows with clear service links. */
+.hp-roofing-services .hp-services-heading{margin-bottom:30px!important}
+.hp-roofing-services .hp-service-grid{display:block!important;max-width:none;border-top:1px solid #dce5eb}
+.hp-roofing-services .hp-service-card{display:block;background:transparent!important;border:0!important;border-bottom:1px solid #dce5eb!important;border-radius:0!important;box-shadow:none!important;transition:background .2s;overflow:visible}
+.hp-roofing-services .hp-service-card:hover{background:#f5f9fc!important;transform:none!important}
+.hp-roofing-services .hp-service-body{display:grid;grid-template-columns:minmax(200px,.9fr) minmax(0,1.6fr) minmax(170px,.85fr);gap:30px;align-items:center;padding:25px 4px!important}
+.hp-roofing-services .hp-service-body h3{margin:0!important;font-size:1.25rem;letter-spacing:-.025em;line-height:1.3;color:#101820}
+.hp-roofing-services .hp-service-body p{font-size:1rem;margin:0!important;line-height:1.65;color:#46545e}
+.hp-roofing-services .hp-service-link{justify-self:end;align-self:center;margin:0!important;font-size:.91rem;font-weight:700;text-decoration:none;border-bottom:2px solid #5cb8f0;padding-bottom:3px;text-align:left;color:#146eab}
+.hp-roofing-services .hp-service-link:hover{color:#101820;border-color:#101820}
+.hp-roofing-services .hp-services-cta{margin:24px 0 0}
+@media(max-width:850px){.hp-roofing-services .hp-service-body{grid-template-columns:minmax(0,1fr);gap:8px;padding:21px 0!important}.hp-roofing-services .hp-service-link{justify-self:start}.hp-roofing-services .hp-service-body h3{font-size:1.15rem}.hp-roofing-services .hp-service-body p{font-size:.97rem}}
+</style><style>
+/* A compact, photo-led explanation of the roof system between services and trust. */
+.roof-system-story{background:#fff;border-top:1px solid #dce5eb;padding:56px 0 64px}
+.roof-system-story .system-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(34px,5vw,76px);align-items:center}
+.roof-system-story .system-copy .section-title{font-size:clamp(1.85rem,3vw,2.5rem)!important;line-height:1.13;letter-spacing:-.04em;color:#101820;text-align:left;margin:0}
+.roof-system-story .system-copy .rule{margin:14px 0 21px;width:48px;height:3px;background:#5cb8f0}
+.roof-system-story .system-copy p{font-size:1rem;line-height:1.72;color:#46545e;margin:0 0 16px}
+.roof-system-story .system-copy p:last-of-type{margin-bottom:0}
+.roof-system-story .system-photos{margin:0;display:grid;grid-template-columns:1.16fr .84fr;gap:12px;align-items:center}
+.roof-system-story .system-photos img{width:100%;height:auto;aspect-ratio:1.23;object-fit:cover;border-radius:9px;display:block}
+.roof-system-story .system-photos img:nth-child(2){aspect-ratio:1;transform:translateY(16px)}
+.roof-system-story .system-photos figcaption{grid-column:1/-1;font-size:.79rem;color:#65747e;line-height:1.5;margin-top:14px}
+.roof-system-story .system-photos figcaption a{color:#146eab;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+@media(max-width:850px){.roof-system-story{padding:44px 0}.roof-system-story .system-grid{grid-template-columns:1fr;gap:28px}.roof-system-story .system-photos{gap:10px}.roof-system-story .system-photos img:nth-child(2){transform:translateY(9px)}.roof-system-story .system-photos figcaption{margin-top:8px}}
+</style><style>
+.shingle-guide{padding:64px 0 70px;background:#f4f8fb;border-top:1px solid #dce5eb;border-bottom:1px solid #dce5eb}
+.shingle-guide .shingle-layout{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(34px,5vw,72px);align-items:start}
+.shingle-guide .shingle-copy .section-title{text-align:left;font-size:clamp(1.9rem,3vw,2.55rem)!important;line-height:1.14;letter-spacing:-.04em;margin:9px 0 0;color:#101820}
+.shingle-guide .shingle-copy .rule{margin:13px 0 20px;width:48px;height:3px;background:#5cb8f0}
+.shingle-guide .shingle-intro{font-size:1rem;color:#46545e;line-height:1.72;margin:0 0 25px}
+.shingle-guide .brand-tabs{display:flex;flex-direction:column;gap:7px}
+.shingle-guide .brand-tab{text-align:left;font-family:inherit;font-weight:700;font-size:1rem;border:1px solid #d6e1e9;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:15px 17px;color:#101820;border-radius:6px;cursor:pointer;transition:background .2s,border .2s,color .2s}
+.shingle-guide .brand-tab[aria-selected=true]{border-color:#459bcd;background:#def1fc;box-shadow:inset 4px 0 0 #5cb8f0;color:#135c89}
+.shingle-guide .brand-tab:hover{border-color:#5cb8f0}
+.shingle-guide .brand-tab:focus-visible,.shingle-guide a:focus-visible{outline:3px solid #146eab;outline-offset:3px}
+.shingle-guide .brand-arrow{font-size:1.15rem;color:#146eab}
+.shingle-guide .brand-panel{min-width:0;background:white;border:1px solid #dce5eb;border-radius:9px;overflow:hidden}
+.shingle-guide .brand-display{min-height:775px}
+.shingle-guide .brand-panel[hidden]{display:none!important}
+.shingle-guide .brand-photo{margin:0;background:#dfe8ee}
+.shingle-guide .brand-photo img{display:block;width:100%;height:clamp(235px,26vw,315px);object-fit:cover;object-position:center 35%}
+.shingle-guide .brand-photo.sample img{object-fit:cover;object-position:center;background:#e7edf1}
+.shingle-guide .brand-photo figcaption{padding:7px 19px;background:#edf3f6;color:#53636e;font-size:.72rem;line-height:1.4}
+.shingle-guide .brand-photo figcaption a{color:#316580;text-decoration:underline;text-underline-offset:2px}
+.shingle-guide .brand-panel-body{padding:24px 27px}
+.shingle-guide .brand-title{font-family:'Montserrat',Arial,sans-serif;font-size:1.55rem;line-height:1.2;letter-spacing:-.025em;margin:0 0 17px;color:#101820}
+.shingle-guide .class-block{padding:12px 0;border-top:1px solid #dce5eb}
+.shingle-guide .class-block h4{font-size:.79rem;color:#146eab;font-weight:800;letter-spacing:.045em;text-transform:uppercase;margin:0 0 5px}
+.shingle-guide .class-block h5{font-size:1.04rem;color:#101820;margin:0 0 4px;font-weight:750;line-height:1.4}
+.shingle-guide .class-block p{font-size:.94rem;color:#46545e;line-height:1.65;margin:0}
+.shingle-guide .class-block a{color:#146eab;font-size:.79rem;font-weight:700;text-decoration:underline;text-underline-offset:2px;display:inline-block;margin-top:6px}
+.shingle-guide .preferred-line{display:flex;align-items:center;gap:12px;margin:6px 0 3px;font-size:.78rem;color:#46545e;font-weight:650}
+.shingle-guide .preferred-line img{max-width:145px;width:42%;height:auto}
+.shingle-guide .materials-note{margin:14px 0 0;font-size:.79rem;line-height:1.6;color:#65747e}
+.shingle-guide .materials-note a{color:#146eab;text-decoration:underline}
+@media(max-width:850px){.shingle-guide .brand-display{min-height:0}.shingle-guide{padding:44px 0}.shingle-guide .shingle-layout{grid-template-columns:1fr;gap:24px}.shingle-guide .brand-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.shingle-guide .brand-tab{font-size:.88rem;padding:12px 10px}.shingle-guide .brand-panel-body{padding:19px}.shingle-guide .brand-photo img{height:235px}}
+</style>
+<style>
+.manufacturer-strip{background:#fff;padding:60px 0 56px;border-bottom:1px solid #dce5eb;text-align:center}
+.manufacturer-strip .section-title{font-size:clamp(1.85rem,3vw,2.5rem)!important;line-height:1.15;letter-spacing:-.035em;margin:0 auto 15px;color:#101820}
+.manufacturer-strip .manufacturer-intro{max-width:690px;margin:0 auto;color:#46545e;font-size:1rem;line-height:1.7}
+.manufacturer-strip .manufacturer-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:1060px;margin:38px auto 0;padding:0;list-style:none;align-items:center;gap:0}
+.manufacturer-strip .manufacturer-row li{min-width:0;display:flex;align-items:center;justify-content:center;min-height:105px;padding:12px 26px}
+.manufacturer-strip .manufacturer-row li+li{border-left:1px solid #e2e9ee}
+.manufacturer-strip .manufacturer-row img{width:100%;height:88px;object-fit:contain;display:block}
+.manufacturer-strip .manufacturer-row li:first-child img,.manufacturer-strip .manufacturer-row li:last-child img{height:92px}
+.manufacturer-strip .manufacturer-row li:nth-child(2) img{transform:scale(1.45)}
+.manufacturer-strip .manufacturer-row li:nth-child(3) img,.manufacturer-strip .manufacturer-row li:nth-child(4) img{transform:scale(1.8)}
+.manufacturer-strip .manufacturer-row img[hidden]{display:none}
+.manufacturer-strip .logo-fallback{font-weight:800;font-size:1.05rem;color:#101820}
+.manufacturer-strip .logo-fallback[hidden]{display:none}
+@media(max-width:760px){.manufacturer-strip{padding:42px 0}.manufacturer-strip .manufacturer-row{display:flex;flex-wrap:wrap;justify-content:center;margin-top:24px;gap:12px}.manufacturer-strip .manufacturer-row li{width:28%;min-height:78px;padding:8px 10px}.manufacturer-strip .manufacturer-row li+li{border-left:0}.manufacturer-strip .manufacturer-row img,.manufacturer-strip .manufacturer-row li:first-child img,.manufacturer-strip .manufacturer-row li:last-child img{height:66px}}
+</style>
+
+<style>
+.homeowner-guide{background:#fff;border-bottom:1px solid #dce5eb;padding:64px 0}
+.homeowner-guide .guide-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(34px,5vw,76px);align-items:center}
+.homeowner-guide .guide-row+.guide-row{margin-top:58px;padding-top:58px;border-top:1px solid #e2e9ee}
+.homeowner-guide .guide-copy .section-title{font-size:clamp(1.65rem,2.8vw,2.3rem)!important;line-height:1.17;letter-spacing:-.035em;text-align:left;margin:0 0 14px;color:#101820}
+.homeowner-guide .guide-copy .guide-rule{width:44px;height:3px;background:#5cb8f0;margin-bottom:20px}
+.homeowner-guide .guide-copy p{font-size:1rem;line-height:1.75;color:#46545e;margin:0 0 14px}
+.homeowner-guide .guide-copy p:last-of-type{margin-bottom:0}
+.homeowner-guide .guide-copy a{display:inline-block;color:#146eab;font-weight:700;text-decoration:underline;text-underline-offset:3px;margin-top:16px}
+.homeowner-guide .guide-photo{margin:0;min-width:0}
+.homeowner-guide .guide-photo img{width:100%;height:auto;aspect-ratio:1.53;object-fit:cover;object-position:center 35%;border-radius:9px;display:block}
+.homeowner-guide .guide-photo figcaption{font-size:.78rem;color:#65747e;margin-top:8px}
+@media(max-width:760px){.homeowner-guide{padding:42px 0}.homeowner-guide .guide-row{grid-template-columns:1fr;gap:24px}.homeowner-guide .guide-row+.guide-row{margin-top:36px;padding-top:36px}.homeowner-guide .guide-row .guide-copy{order:1}.homeowner-guide .guide-row .guide-photo{order:2}}
+</style>
+
+<style>
+.hail-banner{background:#fff;color:#101820;padding:20px 32px 28px}
+.hail-banner .hail-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(28px,3.6vw,52px);align-items:center;max-width:1186px;background:#dceffc;border:1px solid #c6e4f7;border-radius:18px;padding:42px 38px}
+.hail-banner .hail-copy .eyebrow{color:#146eab!important;display:block;margin-bottom:10px}
+.hail-banner .hail-copy .section-title{color:#101820!important;text-align:left;font-size:clamp(1.9rem,3.2vw,2.65rem)!important;line-height:1.15;letter-spacing:-.035em;margin:0 0 15px}
+.hail-banner .hail-copy p{font-size:1rem;line-height:1.7;color:#334b5b;margin:0 0 20px;max-width:535px}
+.hail-banner .hail-actions{display:flex;flex-wrap:wrap;align-items:center;gap:15px 20px}
+.hail-banner .hail-button{display:inline-flex;align-items:center;justify-content:center;background:#102332;color:white;font-size:.97rem;font-weight:800;padding:15px 20px;border-radius:5px;text-decoration:none;min-height:48px}
+.hail-banner .hail-button:hover{background:#254b65}
+.hail-banner .hail-link{color:#135f90;font-weight:650;text-decoration:underline;text-underline-offset:3px;font-size:.9rem}
+.hail-banner .hail-photos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0;align-items:start}
+.hail-banner .hail-photos figure{margin:0;min-width:0}
+.hail-banner .hail-photos img{width:100%;height:auto;aspect-ratio:1.3;object-fit:cover;object-position:center;border-radius:9px;display:block}
+.hail-banner .hail-photos figcaption{font-size:.75rem;line-height:1.45;color:#435d6d;margin:8px 0 0}
+.hail-banner .hail-photos figcaption a{color:#135f90;text-decoration:underline;text-underline-offset:2px}
+.hail-banner a:focus-visible{outline:3px solid #146eab;outline-offset:4px}
+@media(max-width:760px){.hail-banner{padding:14px 18px 18px}.hail-banner .hail-grid{grid-template-columns:1fr;gap:28px;padding:28px 23px;border-radius:15px}.hail-banner .hail-photos{gap:10px}.hail-banner .hail-photos img{aspect-ratio:1.1}}
+</style>
+
+<style>
+.roof-cost{padding:64px 0;background:#fff;border-bottom:1px solid #dce5eb}
+.roof-cost .cost-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:clamp(32px,6vw,86px);align-items:center}
+.roof-cost .cost-copy .section-title{color:#101820!important;text-align:left;font-size:clamp(1.8rem,3vw,2.5rem)!important;line-height:1.15;letter-spacing:-.035em;margin:0 0 16px}
+.roof-cost .cost-copy .cost-rule{width:44px;height:3px;background:#5cb8f0;margin-bottom:19px}
+.roof-cost .cost-copy p{font-size:1rem;line-height:1.75;color:#46545e;margin:0 0 14px}
+.roof-cost .cost-copy a{display:inline-block;color:#146eab;font-size:.95rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;margin-top:6px}
+.roof-cost .finance-card{background:#e6f4fd;border:1px solid #b9dff5;border-left:5px solid #5cb8f0;border-radius:9px;padding:30px 30px 32px}
+.roof-cost .finance-card .eyebrow{color:#146eab!important;display:block;margin-bottom:10px}
+.roof-cost .finance-card h3{color:#101820;font-size:clamp(1.55rem,2.5vw,2rem);font-family:'Montserrat',Arial,sans-serif;line-height:1.2;font-weight:800;letter-spacing:-.025em;margin:0 0 13px}
+.roof-cost .finance-card p{font-size:1rem;line-height:1.65;color:#334b5b;margin:0 0 13px}
+.roof-cost .finance-card .finance-note{font-size:.83rem;line-height:1.55;color:#4d6879;margin-bottom:20px}
+.roof-cost .finance-button{display:inline-flex;align-items:center;justify-content:center;background:#102332;color:white;min-height:48px;border-radius:5px;padding:13px 18px;text-decoration:none;font-weight:750;font-size:.94rem}
+.roof-cost .finance-button:hover{background:#254b65}
+.roof-cost a:focus-visible{outline:3px solid #146eab;outline-offset:3px}
+@media(max-width:760px){.roof-cost{padding:42px 0}.roof-cost .cost-grid{grid-template-columns:1fr;gap:25px}.roof-cost .finance-card{padding:24px 22px}}
+</style>
+
+<style>
+.warranty-section{background:#fff;padding:58px 0 64px;border-bottom:1px solid #dce5eb}
+.warranty-section .warranty-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(34px,5vw,76px);align-items:center}
+.warranty-section figure{margin:0;min-width:0}
+.warranty-section figure img{width:100%;height:auto;aspect-ratio:1.55;object-fit:cover;object-position:center 40%;border-radius:12px;display:block}
+.warranty-section figcaption{font-size:.78rem;color:#65747e;margin-top:8px}
+.warranty-section .section-title{font-size:clamp(1.9rem,3vw,2.5rem)!important;line-height:1.15;letter-spacing:-.035em;text-align:left;color:#101820!important;margin:0 0 14px}
+.warranty-section .rule{width:44px;height:3px;background:#5cb8f0;margin:0 0 19px}
+.warranty-section p{font-size:1rem;line-height:1.75;color:#46545e;margin:0 0 14px}
+.warranty-section p:last-of-type{margin-bottom:0}
+.warranty-section a{display:inline-block;color:#146eab;font-size:.95rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;margin-top:16px}
+@media(max-width:760px){.warranty-section{padding:42px 0}.warranty-section .warranty-grid{grid-template-columns:1fr;gap:24px}.warranty-section .warranty-copy{order:1}.warranty-section figure{order:2}}
+</style>
+
+<style>
+.choose-4p{background:#f5f9fc;padding:56px 0 62px;border-bottom:1px solid #dce5eb}
+.choose-4p .choose-heading{display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:22px}
+.choose-4p .section-title,.city-links .section-title{font-size:clamp(1.8rem,3vw,2.5rem)!important;line-height:1.15;letter-spacing:-.035em;text-align:left;color:#101820!important;margin:0}
+.choose-4p .choose-heading a,.city-links a{color:#146eab;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.choose-4p .team-banner{margin:0;min-width:0}
+.choose-4p .team-banner img{width:100%;height:clamp(230px,33vw,400px);object-fit:cover;object-position:center 32%;border-radius:13px;display:block}
+.choose-4p .team-banner figcaption{color:#65747e;font-size:.78rem;line-height:1.5;margin-top:8px}
+.choose-4p .choose-values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:29px}
+.choose-4p .value{padding:10px 23px 5px;min-width:0;border-left:1px solid #d7e5ee}
+.choose-4p .value:first-child{border-left:0;padding-left:0}
+.choose-4p .value:last-child{padding-right:0}
+.choose-4p .value .value-name{font-size:1.03rem;font-weight:800;letter-spacing:-.012em;color:#146eab;margin:0 0 8px}
+.choose-4p .value h3{font-size:1.04rem;line-height:1.4;color:#101820;margin:0 0 9px;font-weight:750}
+.choose-4p .value p{font-size:.94rem;line-height:1.65;color:#46545e;margin:0}
+.choose-4p .value p a{color:#146eab;text-decoration:underline;text-underline-offset:3px}
+.city-links{background:#fff;padding:54px 0 60px;border-top:1px solid #dce5eb}
+.city-links .city-panel{background:#f5f9fc;border:1px solid #dce5eb;border-radius:14px;padding:36px}
+.city-links .city-intro{color:#46545e;font-size:1rem;line-height:1.7;max-width:750px;margin:12px 0 22px}
+.city-links .city-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 18px;list-style:none;padding:0;margin:0}
+.city-links .city-grid a{display:flex;align-items:center;min-height:46px;padding:10px 14px;background:#fff;border:1px solid #dce5eb;border-radius:6px;text-decoration:none;color:#102332;font-size:.95rem}
+.city-links .city-grid a:hover{border-color:#5cb8f0;color:#146eab;background:#e6f4fd}
+.city-links .city-grid li:first-child a{background:#dceffc;border-color:#a6d7f3}
+.city-links .city-all{display:inline-block;margin-top:22px}
+@media(max-width:850px){.choose-4p,.city-links{padding:42px 0}.choose-4p .choose-values{grid-template-columns:1fr 1fr;gap:24px 18px}.choose-4p .value{padding:0 0 0 14px!important;border-left:3px solid #5cb8f0!important}.choose-4p .team-banner img{height:260px}.city-links .city-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.city-links .city-panel{padding:24px}}
+@media(max-width:480px){.choose-4p .choose-values{grid-template-columns:1fr}.choose-4p .team-banner img{height:210px}.choose-4p .choose-heading{gap:10px}.city-links .city-panel{padding:20px 16px}.city-links .city-grid{gap:8px}.city-links .city-grid a{font-size:.9rem;padding:9px}}
+</style>
+<style>
+/* 4P brand finish: a legible, light footer and a larger hero mascot. */
+header .logo-img{height:82px;max-width:155px;width:auto;object-fit:contain}
+header .nav-wrap{min-height:94px;padding-top:7px;padding-bottom:7px}
+.hero .hero-mascot{height:clamp(175px,19vw,255px)!important;right:18px!important;bottom:0!important;z-index:21;filter:drop-shadow(0 8px 12px #0008)}
+.hero .hero-inner{padding-top:30px!important;padding-bottom:235px!important}
+.hero{align-items:flex-start!important}
+footer#contact{background:#eef6fc!important;color:#101820;border-top:1px solid #d4e5ef;padding:56px 0 0}
+#contact .footer-grid{grid-template-columns:minmax(220px,1.35fr) minmax(125px,.8fr) minmax(170px,1fr) minmax(230px,1.1fr);gap:clamp(22px,3.4vw,48px);padding-bottom:36px;border-bottom:1px solid #ccdce7;align-items:start}
+#contact .footer-brand{display:block;min-width:0}
+#contact .footer-logo{display:inline-flex;align-items:center;justify-content:center;background:#fff;border:1px solid #d6e5ef;border-radius:10px;padding:10px 18px;margin-bottom:14px;min-width:185px}
+#contact .footer-logo-img{height:128px;width:auto;max-width:180px;object-fit:contain;display:block}
+#contact .footer-brand p{color:#405565;max-width:285px;font-size:.94rem;line-height:1.65;margin:0}
+#contact .footer-col h5{color:#101820;font-size:1rem;font-weight:800;letter-spacing:0;text-transform:none;margin:5px 0 18px}
+#contact .footer-col ul{gap:12px;list-style:none;margin:0;padding:0}
+#contact .footer-col a,#contact .footer-col li.contact-item{color:#334c5d;font-size:.94rem;line-height:1.6}
+#contact .footer-col a:hover,#contact .footer-bottom a:hover{color:#146eab;text-decoration:underline}
+#contact .footer-col li.contact-item svg{color:#146eab;width:17px;height:17px;margin-top:4px}
+#contact .footer-col li.contact-item a{overflow-wrap:anywhere}
+#contact .footer-inspection{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:6px;background:#5cb8f0;color:#101820!important;font-weight:800;font-size:.89rem!important;padding:11px 16px;margin-top:18px}
+#contact .footer-inspection:hover{background:#101820;color:#fff!important;text-decoration:none!important}
+#contact .social-icons{gap:9px;margin-top:15px}
+#contact .social-icons a{background:#fff;border:1px solid #ccdeeb;width:37px;height:37px}
+#contact .social-icons a:hover{background:#d9edfa}
+#contact .footer-bottom{justify-content:space-between;align-items:center;text-align:left;gap:12px 25px;padding:22px 0 80px;font-size:.8rem;line-height:1.6;color:#425867}
+#contact .footer-bottom a,#contact .footer-legal-links .dot{color:#425867}
+@media(max-width:1100px){.hero .hero-inner{padding-bottom:200px!important}.hero .hero-mascot{height:195px!important}#contact .footer-grid{grid-template-columns:1.1fr .85fr 1fr 1.15fr;gap:22px}#contact .footer-logo-img{height:100px}}
+@media(max-width:850px){header .logo-img{height:72px;max-width:135px}header .nav-wrap{min-height:82px}.hero .hero-inner{padding-top:42px!important;padding-bottom:183px!important}.hero .hero-mascot{height:175px!important;right:10px!important}#contact .footer-grid{grid-template-columns:1fr 1fr;gap:30px 24px}#contact .footer-bottom{justify-content:flex-start}}
+@media(max-width:480px){.hero .hero-inner{padding-bottom:167px!important}.hero .hero-mascot{height:158px!important}footer#contact{padding-top:36px}#contact .footer-grid{grid-template-columns:1fr;gap:29px}#contact .footer-brand p{max-width:100%}#contact .footer-bottom{display:grid;gap:8px;padding-bottom:80px}#contact .footer-logo-img{height:110px}}
+</style>
 </head>
 <body>
+<script src="/site-analytics.js"></script>
 
-{% include header.html %}
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="nav-wrap">
+    <a href="#home" class="logo">
+      <img src="https://4proofingllc.com/4P_LOGO.png" alt="4P Roofing LLC" class="logo-img">
+    </a>
+
+    <nav class="main-nav" id="mainNav">
+      <ul>
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="https://4proofingllc.com/about.html" class="active">About Us</a></li>
+        <li><a href="https://4proofingllc.com/services.html" class="active">Services</a></li>
+
+        <li><a href="https://4proofingllc.com/resources.html" class="active">Resources</a></li>
+        <li><a href="https://4proofingllc.com/reviews.html" class="active">Reviews</a></li>
+        <li><a href="https://4proofingllc.com/service-areas.html" class="active">Service Areas</a></li>
+        <li><a href="#inspection-form">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-right">
+      <div class="desktop-social">
+        <a href="https://www.facebook.com/profile.php?id=61587282530883" target="_blank" rel="noopener" aria-label="Facebook"><svg width="15" height="15" viewBox="0 0 24 24" fill="#0c1c33"><path d="M22 12a10 10 0 1 0-11.5 9.87v-6.98H7.9V12h2.6V9.8c0-2.57 1.53-4 3.87-4 1.12 0 2.3.2 2.3.2v2.53h-1.3c-1.28 0-1.68.8-1.68 1.62V12h2.86l-.46 2.89h-2.4v6.98A10 10 0 0 0 22 12z"/></svg></a>
+        <a href="https://share.google/i2JklaTTuhL9mK41X" target="_blank" rel="noopener" aria-label="Google"><svg width="15" height="15" viewBox="0 0 488 512" fill="#0c1c33"><path d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z"/></svg></a>
+      </div>
+
+      <a href="tel:8177131407" class="call-cta">
+        <span class="call-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" fill="#fff"/></svg>
+        </span>
+        <span>
+          <span class="call-label" style="display:block;">Call Us Today!</span>
+          <span class="call-number">(817) 713-1407</span>
+        </span>
+      </a>
+    <a href="#inspection-form" class="header-inspection">Request My Free Inspection</a></div>
+
+    <div class="mobile-actions">
+      <div class="mobile-social">
+        <a href="https://www.facebook.com/profile.php?id=61587282530883" target="_blank" rel="noopener" aria-label="Facebook"><svg width="15" height="15" viewBox="0 0 24 24" fill="#0c1c33"><path d="M22 12a10 10 0 1 0-11.5 9.87v-6.98H7.9V12h2.6V9.8c0-2.57 1.53-4 3.87-4 1.12 0 2.3.2 2.3.2v2.53h-1.3c-1.28 0-1.68.8-1.68 1.62V12h2.86l-.46 2.89h-2.4v6.98A10 10 0 0 0 22 12z"/></svg></a>
+        <a href="https://share.google/i2JklaTTuhL9mK41X" target="_blank" rel="noopener" aria-label="Google"><svg width="15" height="15" viewBox="0 0 488 512" fill="#0c1c33"><path d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z"/></svg></a>
+      </div>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
 
 <!-- ===== HERO ===== -->
-<section class="hero" id="home">
-  <video class="bg-video" muted playsinline preload="auto" src="hero-enhanced-1.mp4" aria-hidden="true"></video>
-  <video class="bg-video" muted playsinline preload="auto" src="hero-enhanced-2.mp4" aria-hidden="true"></video>
-  <video class="bg-video" muted playsinline preload="auto" src="hero-enhanced-3.mp4" aria-hidden="true"></video>
-  <video class="bg-video" muted playsinline preload="auto" src="hero-enhanced-4.mp4" aria-hidden="true"></video>
-  <video class="bg-video" muted playsinline preload="auto" src="hero-enhanced-5.mp4" aria-hidden="true"></video>
+<main><div class="hero-composition"><section class="hero" id="home">
   <div class="hero-shade"></div>
   <div class="container hero-inner">
     <span class="eyebrow">People. Precision. Protection. Pride.</span>
@@ -235,20 +1197,155 @@ nav_active: home
         Call (817) 713-1407
       </a>
     </div>
-    <div class="hero-trust">
-      <div class="trust-chip featured">
-        <span class="chip-text">
-          <span class="chip-top stars" aria-hidden="true">★★★★★</span>
-          <span class="chip-label">5-Star Rated on Google</span>
-        </span>
+    
+  </div>
+  <img class="hero-mascot" src="https://4proofingllc.com/parker-panther.png" alt="Parker the Panther, the 4P Roofing mascot, waving">
+</section><section class="inspection hero-inspection" id="inspection-form"><div class="inspection-grid"><div class="inspection-copy">
+      <span class="eyebrow">Free &amp; No-Obligation</span>
+      <h2>Request My Free Inspection</h2>
+      <div class="rule left"></div>
+      <p>Fill out the form and a member of the 4P Roofing team will reach out to lock in your inspection time — usually the same day. No pressure, no obligation, just an honest look at your roof.</p>
+      
+    </div><form class="inspection-form-card" id="inspectionForm" action="https://api.web3forms.com/submit" method="POST">
+      <!-- Web3Forms configuration -->
+      <input type="hidden" name="access_key" value="dc4df29b-092e-4825-a261-b187af783ed3">
+      <input type="hidden" name="subject" value="New inspection request from 4proofingllc.com">
+      <input type="hidden" name="from_name" value="4P Roofing Website">
+      <input type="hidden" name="redirect" value="https://4proofingllc.com/thanks.html">
+      <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1" autocomplete="off">
+
+      <input type="hidden" name="Lead Source" value="Website">
+      <input type="hidden" name="Form Version" value="short-inspection-v1">
+      <input type="hidden" name="Landing Page" id="leadLanding">
+      <input type="hidden" name="Previous Site Page" id="leadPrevious">
+      <input type="hidden" name="Referring Site" id="leadReferrer">
+      <input type="hidden" name="UTM Source" id="leadUtmSource">
+      <input type="hidden" name="UTM Medium" id="leadUtmMedium">
+      <input type="hidden" name="UTM Campaign" id="leadUtmCampaign">
+      <input type="hidden" name="Submitted At (UTC, client)" id="leadSubmittedAt">
+      <input type="hidden" name="SMS Consent" value="No" id="smsDeclined" disabled>
+      <input type="hidden" name="SMS Disclosure Version" value="short-inspection-v1">
+
+      <div class="form-row">
+        <div class="form-field">
+          <label for="fullName">Full Name *</label>
+          <input type="text" id="fullName" name="Full Name" autocomplete="name" maxlength="100" placeholder="Your name" required>
+        </div>
       </div>
-      <div class="trust-chip featured">
-        <span class="chip-text">
-          <span class="chip-top grade">A+</span>
-          <span class="chip-label">BBB Rating</span>
-        </span>
+      <div class="form-row two-col">
+        <div class="form-field">
+          <label for="phone">Phone Number *</label>
+          <input type="tel" id="phone" name="Phone Number" autocomplete="tel" maxlength="30" placeholder="(817) 555-0100" required>
+        </div>
+        <div class="form-field">
+          <label for="zip">Property ZIP Code *</label>
+          <input type="text" id="zip" name="Property ZIP Code" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="76028" title="Enter a five-digit ZIP code" required>
+        </div>
       </div>
-      <div class="trust-chip">
+      <div class="form-row">
+        <div class="form-field">
+          <label for="reason">How can we help?</label>
+          <select id="reason" name="Reason for Contacting">
+            <option value="Not sure">Not sure yet</option>
+            <option value="Roof leak or repair">Roof leak or repair</option>
+            <option value="Roof replacement">Roof replacement</option>
+            <option value="Hail or wind damage">Hail or wind damage</option>
+            <option value="Free roof inspection">Free roof inspection</option>
+            <option value="Commercial roofing">Commercial roofing</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+      <details class="form-row lead-notes">
+        <summary>Add a note (optional)</summary>
+        <div class="form-field">
+          <label for="message">Tell us about your roof</label>
+          <textarea id="message" name="Message" rows="3" maxlength="1000" placeholder="Anything we should know?"></textarea>
+        </div>
+      </details>
+      <p class="lead-contact-note">By submitting, you are requesting a callback from 4P Roofing about your inspection.</p>
+      <label class="consent">
+        <input type="checkbox" id="smsConsent" name="SMS Consent" value="Yes">
+        <span>Optional: I agree to receive text messages from 4P Roofing LLC about my inspection request, estimates, appointments and service updates. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. SMS consent is not required to request service. We will not send text messages unless you choose to opt in here. By opting in, I confirm I am 18 or older.</span>
+      </label>
+      <p class="lead-privacy-links"><a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a> &middot; <a href="/terms.html" target="_blank" rel="noopener">Terms</a></p>
+      <button type="submit" class="btn btn-primary btn-glow btn-block" id="formSubmitBtn">Request My Free Inspection</button>
+    </form><script>
+(function () {
+  'use strict';
+  // Session-scoped attribution: no full referrer URLs, query strings or persistent identifier.
+  var storageKey = '4p_lead_attribution_v1';
+  var sitePath = location.pathname;
+  var ref = null;
+  try { if (document.referrer) ref = new URL(document.referrer); } catch (_) {}
+  var previous = ref && ref.origin === location.origin ? ref.pathname : '';
+  var externalRef = ref && ref.origin !== location.origin && /^https?:$/.test(ref.protocol) ? ref.origin : '';
+  function safeTag(value) {
+    // Restrict campaign labels to ordinary short identifier characters.
+    return value && /^[a-zA-Z0-9_. -]{1,100}$/.test(value) ? value : '';
+  }
+  var params = new URLSearchParams(location.search);
+  var source = safeTag(params.get('utm_source'));
+  var medium = safeTag(params.get('utm_medium'));
+  var campaign = safeTag(params.get('utm_campaign'));
+  var saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem(storageKey) || 'null'); } catch (_) {}
+  // A new tagged visit or external referral starts new attribution.
+  if (!saved || typeof saved !== 'object' || !saved.landing || source || medium || campaign || externalRef) {
+    saved = { landing: sitePath, referrer: externalRef, source: source, medium: medium, campaign: campaign };
+    try { sessionStorage.setItem(storageKey, JSON.stringify(saved)); } catch (_) {}
+  }
+  var form = document.getElementById('inspectionForm');
+  if (!form) return;
+  function fill(id, value) {
+    var input = document.getElementById(id);
+    if (input) input.value = typeof value === 'string' ? value.slice(0, 240) : '';
+  }
+  fill('leadLanding', saved.landing);
+  fill('leadPrevious', previous);
+  fill('leadReferrer', saved.referrer);
+  fill('leadUtmSource', safeTag(saved.source));
+  fill('leadUtmMedium', safeTag(saved.medium));
+  fill('leadUtmCampaign', safeTag(saved.campaign));
+  var phone = document.getElementById('phone');
+  var name = document.getElementById('fullName');
+  var sms = document.getElementById('smsConsent');
+  var noSms = document.getElementById('smsDeclined');
+  function validate() {
+    var digits = phone.value.replace(/\D/g, '');
+    phone.setCustomValidity(!phone.value || (/^[+0-9().\s-]+$/.test(phone.value) && /^(?:1)?[0-9]{10}$/.test(digits)) ? '' : 'Enter a 10-digit US phone number, with optional country code +1.');
+    name.setCustomValidity(!name.value || name.value.trim() ? '' : 'Please enter your name.');
+  }
+  function syncConsent() { noSms.disabled = sms.checked; }
+  phone.addEventListener('input', validate);
+  name.addEventListener('input', validate);
+  sms.addEventListener('change', syncConsent);
+  syncConsent();
+  form.addEventListener('submit', function (event) {
+    validate();
+    if (!form.checkValidity()) { event.preventDefault(); form.reportValidity(); return; }
+    syncConsent();
+    fill('leadSubmittedAt', new Date().toISOString());
+  });
+})();
+</script></div></section></div><div class="proof-band" aria-labelledby="credentials-title"><div class="container">
+      <h2 id="credentials-title" class="credentials-title">Trusted by Homeowners. Accredited. Manufacturer Preferred.</h2>
+      <div class="credential-grid">
+        <a class="credential-entry google-credential" href="https://share.google/i2JklaTTuhL9mK41X" target="_blank" rel="noopener">
+          <div class="credential-visual"><span class="google-name">Google</span><span class="rating-stars" aria-label="5 out of 5 stars">★★★★★</span></div>
+          <div class="credential-caption">5-Star Rated on Google</div>
+        </a>
+        <a class="credential-entry bbb-credential" href="https://www.bbb.org/us/tx/burleson/profile/residential-roofing/4p-roofing-llc-0825-1000256181" target="_blank" rel="noopener">
+          <div class="credential-visual bbb-mark"><img src="https://m.bbb.org/brand/seals/Accredited_Business_Seal_NoRating_RGB.svg" alt="BBB Accredited Business" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="bbb-fallback" hidden>BBB Accredited Business</span><span class="bbb-letter">A+</span></div>
+          <div class="credential-caption">A+ BBB Rating</div>
+        </a>
+        <div class="credential-entry oc-credential">
+          <div class="credential-visual"><img src="https://imagecdn.owenscorning.com/ocimages/image/upload/c_fill%2Cw_2400%2Ch_908%2Cg_center/f_auto/q_60/v1/pagebuilder/uploads/prod/11183981/blog-preferred-contractor-logo?_a=BAVAZGE70" alt="Owens Corning Preferred Contractor" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="oc-fallback" hidden><strong>Owens Corning</strong><br>Preferred Contractor</span></div>
+          <div class="credential-caption">Owens Corning Preferred Contractor</div>
+        </div>
+      </div>
+      <div class="hero-trust secondary-proof">
+<div class="trust-chip">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
         Fully Insured
       </div>
@@ -260,10 +1357,11 @@ nav_active: home
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9v12h14V9"/><path d="M10 21v-6h4v6"/></svg>
         Local &amp; Family Owned
       </div>
-    </div>
-  </div>
-  <img class="hero-mascot" src="parker-panther.png" alt="Parker the Panther, the 4P Roofing mascot, waving">
-</section>
+    </div><ul class="inspection-points">
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg> Fast response, usually same-day</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg> Honest, straightforward pricing</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg> Zero pressure, zero obligation</li>
+      </ul></div></div>
 
 <!-- ===== ROOFING SERVICES ===== -->
 <section class="hp-roofing-services" aria-labelledby="hp-services-title">
@@ -276,35 +1374,31 @@ nav_active: home
     </div>
     <div class="hp-service-grid">
       <article class="hp-service-card">
-        <div class="hp-service-media"><img src="/assets/projects/joshua-drive/damaged-shingle.webp" alt="Cracked shingle near a ridge vent on a Burleson roof before replacement" width="630" height="840" loading="lazy" decoding="async"></div>
         <div class="hp-service-body">
           <h3>Roof Repair</h3>
           <p>Missing shingles, roof leaks or damaged flashing? We identify the problem and recommend a repair when it makes sense for your roof.</p>
-          <a class="hp-service-link" href="roof-repair.html">Learn more about roof repair</a>
+          <a class="hp-service-link" href="https://4proofingllc.com/roof-repair.html">Learn more about roof repair</a>
         </div>
       </article>
       <article class="hp-service-card">
-        <div class="hp-service-media"><img src="/assets/projects/joshua-drive/finished-roof.webp" alt="Completed 4P Roofing architectural shingle roof in Burleson" width="630" height="840" loading="lazy" decoding="async"></div>
         <div class="hp-service-body">
           <h3>Roof Replacement</h3>
           <p>When your roof is beyond repair, we help you choose a dependable roofing system and explain your replacement options.</p>
-          <a class="hp-service-link" href="roof-replacement.html">Learn more about roof replacement</a>
+          <a class="hp-service-link" href="https://4proofingllc.com/roof-replacement.html">Learn more about roof replacement</a>
         </div>
       </article>
       <article class="hp-service-card">
-        <div class="hp-service-media"><img src="/Justin%20Turner%20Poc.jpeg" alt="New roof installed on a Burleson home after wind and hail damage" loading="lazy" decoding="async"></div>
         <div class="hp-service-body">
           <h3>Storm Damage Roofing</h3>
           <p>Concerned about hail or wind damage? We inspect your roof, document our findings and explain the next steps.</p>
-          <a class="hp-service-link" href="storm-damage-roofing.html">Learn more about storm damage</a>
+          <a class="hp-service-link" href="https://4proofingllc.com/storm-damage-roofing.html">Learn more about storm damage</a>
         </div>
       </article>
       <article class="hp-service-card">
-        <div class="hp-service-media"><img src="/assets/projects/joshua-drive/chimney-before.webp" alt="Roof and chimney condition documented before a Burleson roofing project" width="630" height="840" loading="lazy" decoding="async"></div>
         <div class="hp-service-body">
           <h3>Free Roof Inspections</h3>
           <p>Get a no-obligation, 21-point roof inspection and clear recommendations about your roof’s condition.</p>
-          <a class="hp-service-link" href="roof-inspection.html">Learn more about roof inspections</a>
+          <a class="hp-service-link" href="https://4proofingllc.com/roof-inspection.html">Learn more about roof inspections</a>
         </div>
       </article>
     </div>
@@ -314,53 +1408,246 @@ nav_active: home
   </div>
 </section>
 
-<!-- ===== WHY HOMEOWNERS TRUST US ===== -->
-<section class="features">
-  <div class="container">
-    <div class="features-heading">
-      <span class="eyebrow">Why Homeowners Trust Us</span>
-      <h2 class="section-title">Confidence in Your Contractor. Pride in Your Roof.</h2>
+<!-- ===== ROOF SYSTEM ===== -->
+<section class="roof-system-story" aria-labelledby="roof-system-title">
+  <div class="container system-grid">
+    <div class="system-copy">
+      <h2 class="section-title" id="roof-system-title">A Roof Is More Than Shingles.</h2>
       <div class="rule"></div>
-      <div class="features-intro">
-        <p>Choosing a roofing contractor means trusting someone with your home, your money, and your family's protection. You deserve clean answers, experienced workmanship, and a company that takes responsibility for the work.</p>
-        <p>At 4P Roofing, our approach is built around People, Precision, Protection, and Pride. From your first inspection to the completed project, those values guide how we treat you and how we care for your home.</p>
-      </div>
+      <p>A roof replacement is not just about what you see from the street. Starter strips, underlayment, ice and water shield, flashing, ventilation, shingles, and ridge caps all have a job to do.</p>
+      <p>At 4P Roofing, we focus on the entire roofing system, using dependable materials and taking care of the installation details that help protect your home from North Texas weather.</p>
+      <p>As an Owens Corning Preferred Contractor, we help you understand your shingle options and choose a roofing system that makes sense for your home. We explain the scope of work before the project begins, so you know what is going on your roof and why.</p>
     </div>
+    <figure class="system-photos">
+      <img src="https://4proofingllc.com/assets/projects/joshua-drive/finished-ridge.webp" alt="Completed Onyx Black roof near Joshua Drive in Burleson, Texas" loading="lazy">
+      <img src="https://4proofingllc.com/Aubrey%20Hess%20Pic.jpeg" alt="Completed Owens Corning TruDefinition Duration roof replacement in Burleson, Texas" loading="lazy">
+      <figcaption>Completed 4P Roofing projects in Burleson, TX. <a href="https://4proofingllc.com/burleson-roofing.html">Explore our Burleson roofing projects.</a></figcaption>
+    </figure>
+  </div>
+</section>
 
-    <div class="trust-list">
-      <div class="trust-row">
-        <h3>Locally Owned. Personally Invested.</h3>
-        <p>4P Roofing is based in Burleson and serves homeowners throughout the surrounding DFW communities. See our <a href="burleson-roofing.html" style="color:#146EAB;text-decoration:underline;font-weight:600;">Burleson roofing services and completed projects</a>. This is where we live, work, and build our reputation.</p>
+<!-- ===== SHINGLE BRANDS ===== -->
+<section class="shingle-guide" aria-labelledby="shingle-guide-title">
+  <div class="container shingle-layout">
+    <div class="shingle-copy">
+      <span class="eyebrow">Roofing Materials</span>
+      <h2 class="section-title" id="shingle-guide-title">Shingles We Install</h2>
+      <div class="rule"></div>
+      <p class="shingle-intro">Impact-resistant shingles are tested under UL 2218. Class 3 uses a 1¾-inch steel ball dropped from 17 feet; Class 4, the highest classification, uses a 2-inch steel ball dropped from 20 feet. Choose a manufacturer below to explore its architectural and impact-resistant shingle options.</p>
+      <div class="brand-tabs" role="tablist" aria-label="Shingle manufacturers" aria-orientation="vertical">
+        <button class="brand-tab" id="brand-tab-owens" type="button" role="tab" aria-selected="true" aria-controls="brand-panel-owens" tabindex="0"><span>Owens Corning</span><span class="brand-arrow" aria-hidden="true">›</span></button>
+        <button class="brand-tab" id="brand-tab-certainteed" type="button" role="tab" aria-selected="false" aria-controls="brand-panel-certainteed" tabindex="-1"><span>CertainTeed</span><span class="brand-arrow" aria-hidden="true">›</span></button>
+        <button class="brand-tab" id="brand-tab-tamko" type="button" role="tab" aria-selected="false" aria-controls="brand-panel-tamko" tabindex="-1"><span>TAMKO</span><span class="brand-arrow" aria-hidden="true">›</span></button>
+        <button class="brand-tab" id="brand-tab-iko" type="button" role="tab" aria-selected="false" aria-controls="brand-panel-iko" tabindex="-1"><span>IKO</span><span class="brand-arrow" aria-hidden="true">›</span></button>
+        <button class="brand-tab" id="brand-tab-gaf" type="button" role="tab" aria-selected="false" aria-controls="brand-panel-gaf" tabindex="-1"><span>GAF</span><span class="brand-arrow" aria-hidden="true">›</span></button>
       </div>
-      <div class="trust-row">
-        <h3>Honest Recommendations You Can Understand</h3>
-        <p>You shouldn't have to understand roofing terminology to make a good decision. We explain what we find, share inspection reports along with our 21-point inspection, and walk you through your options. If a <a href="roof-repair.html" style="color:#146EAB;text-decoration:underline;font-weight:600;">roof repair</a> is appropriate, we recommend it. If a <a href="roof-replacement.html" style="color:#146EAB;text-decoration:underline;font-weight:600;">full roof replacement</a> makes more sense, we explain why so you can decide with confidence.</p>
-      </div>
-      <div class="trust-row">
-        <h3>Attention to the Details Beneath the Shingles</h3>
-        <p>A dependable roof takes more than attractive shingles. Decking, underlayment, flashing, ventilation, and other components all play a role in protecting your home. We evaluate those details and explain what your project requires, with a scope that addresses the roofing system as a whole.</p>
-      </div>
-      <div class="trust-row">
-        <h3>Experienced Crews We Know and Trust</h3>
-        <p>The people installing your roof matter as much as the material being installed. We work with experienced crews we know and trust, and we set clear expectations for workmanship, care of your property, and cleanup. We take pride in delivering a finished project you can feel good about.</p>
-      </div>
-      <div class="trust-row">
-        <h3>Clear Pricing and Communication</h3>
-        <p>You deserve to know what you're paying for before work begins. We provide a written scope, explain material options and payment expectations, and keep you informed as your project moves forward. If hidden damage is discovered during the removal, we document it and discuss the necessary work and costs with you.</p>
-      </div>
-      <div class="trust-row">
-        <h3>Protection Backed by a Written Warranty</h3>
-        <p>Our roof replacements include a 5-year workmanship warranty under its written terms. We explain coverage alongside the applicable manufacturer warranty, so you understand how your investment is protected and who to contact if a concern comes up.</p>
-      </div>
-      <div class="trust-row wide">
-        <h3>Experience the Difference for Yourself</h3>
-        <p>Start with a <a href="roof-inspection.html" style="color:#146EAB;text-decoration:underline;font-weight:600;">free roof inspection</a>, photos of our findings, and a straightforward explanation of your options. If hail or wind has hit your neighborhood, learn about our <a href="storm-damage-roofing.html" style="color:#146EAB;text-decoration:underline;font-weight:600;">storm damage roofing services</a>.</p>
-        <a href="#inspection-form" class="btn btn-primary btn-glow">Request My Free Inspection</a>
-      </div>
+      <p class="materials-note">Impact ratings reflect controlled laboratory tests; no shingle is hail-proof. Product availability, ratings, colors and warranty terms vary. We confirm your selected product and its specifications with your estimate. <a href="https://www.owenscorning.com/en-us/roofing/blog/class-4-impact-resistant-roofing-shingles" target="_blank" rel="noopener noreferrer">About impact testing.</a></p>
+    </div>
+    <div class="brand-display">
+      <article class="brand-panel" id="brand-panel-owens" role="tabpanel" aria-labelledby="brand-tab-owens">
+        <figure class="brand-photo sample"><img src="https://static-ng.becn.digital/images/large/412538_default_hero.jpg?v=1773619200497" alt="Owens Corning TruDefinition Duration Onyx Black shingle close-up" loading="lazy"><figcaption><a href="https://www.qxo.com/product/Owens-Corning-TruDefinition-Duration-Shingles/C-480624/412538" target="_blank" rel="noopener noreferrer">Duration · Onyx Black · product sample from QXO</a></figcaption></figure>
+        <div class="brand-panel-body">
+          <h3 class="brand-title">Owens Corning</h3>
+          <div class="class-block"><h4>Class 3 shingles</h4><h5>TruDefinition® Duration® shingles</h5><p>A laminated architectural shingle with a UL 2218 Class 3 rating and a reinforced SureNail® fastening zone. Its dimensional profile and range of colors make it one of our go-to choices for North Texas homes.</p><a href="https://www.owenscorning.com/en-us/roofing/shingles/trudefinition-duration?color=peppercorn" target="_blank" rel="noopener noreferrer">Product details</a></div>
+          <div class="class-block"><h4>Class 4 shingles</h4><h5>Duration STORM® &amp; Duration FLEX® shingles</h5><p>Both Duration STORM® and Duration FLEX® carry the highest UL 2218 rating, Class 4. These shingles are designed for enhanced impact resistance, making them worth considering when hail exposure is a priority.</p><a href="https://www.owenscorning.com/en-us/roofing/blog/class-4-impact-resistant-roofing-shingles" target="_blank" rel="noopener noreferrer">Product details</a></div>
+          <div class="preferred-line"><img src="https://imagecdn.owenscorning.com/ocimages/image/upload/c_fill%2Cw_2400%2Ch_908%2Cg_center/f_auto/q_60/v1/pagebuilder/uploads/prod/11183981/blog-preferred-contractor-logo?_a=BAVAZGE70" alt="Owens Corning Preferred Contractor"> <span>4P Roofing is an Owens Corning Preferred Contractor.</span></div>
+        </div>
+      </article>
+      <article class="brand-panel" id="brand-panel-certainteed" role="tabpanel" aria-labelledby="brand-tab-certainteed" hidden>
+        <figure class="brand-photo sample"><img src="https://static-ng.becn.digital/images/large/680158_default_hero.jpg?v=1772409600477" alt="CertainTeed Landmark ClimateFlex Moire Black shingle close-up" loading="lazy"><figcaption><a href="https://www.qxo.com/productDetail/C-680157" target="_blank" rel="noopener noreferrer">Landmark ClimateFlex · Moire Black · product sample from QXO</a></figcaption></figure>
+        <div class="brand-panel-body">
+          <h3 class="brand-title">CertainTeed</h3>
+          <div class="class-block"><h4>Class 3 shingles</h4><h5>Landmark® shingles</h5><p>Landmark is a dual-layer architectural shingle with a Class 3 impact rating and a dimensional appearance inspired by wood shakes. It comes in a range of blended colors.</p><a href="https://www.certainteed.com/products/residential-roofing-products/landmark" target="_blank" rel="noopener noreferrer">Product details</a></div>
+          <div class="class-block"><h4>Class 4 shingles</h4><h5>Landmark® ClimateFlex® shingles</h5><p>ClimateFlex uses polymer-modified asphalt for added flexibility and earns a UL 2218 Class 4 rating. It offers a dimensional appearance for homeowners looking for enhanced impact resistance.</p><a href="https://www.certainteed.com/products/residential-roofing-products/landmark-climateflex?wsdl=" target="_blank" rel="noopener noreferrer">Product details</a></div>
+        </div>
+      </article>
+      <article class="brand-panel" id="brand-panel-tamko" role="tabpanel" aria-labelledby="brand-tab-tamko" hidden>
+        <figure class="brand-photo sample"><img src="https://mobileimages.lowes.com/productimages/452d7307-aa94-4992-8392-cbc008ac62fc/78686529.jpeg" alt="TAMKO Titan XT Rustic Black shingle close-up" loading="lazy"><figcaption><a href="https://www.lowes.com/pd/TAMKO-Titan-XT-Rustic-Black-Algae-Resistant-Architectural-Roof-Shingles-32-8-sq-ft-per-Bundle/5017542607" target="_blank" rel="noopener noreferrer">Titan XT · Rustic Black · product sample from Lowe’s</a></figcaption></figure>
+        <div class="brand-panel-body">
+          <h3 class="brand-title">TAMKO</h3>
+          <div class="class-block"><h4>Class 3 shingles</h4><h5>Titan XT® shingles</h5><p>Titan XT is a laminated architectural shingle with a reinforced nailing area and a UL 2218 Class 3 rating. Its varied color options can complement traditional and modern homes.</p><a href="https://www.tamko.com/docs/default-source/brochures-literature/tamko-complete-system-sell-sheet.pdf#page=2" target="_blank" rel="noopener noreferrer">Product details</a></div>
+          <div class="class-block"><h4>Class 4 shingles</h4><h5>StormFighter FLEX® shingles</h5><p>StormFighter FLEX earns the Class 4 impact rating and is intended for demanding weather conditions. It is an option for homeowners who put impact resistance high on their list of priorities.</p><a href="https://www.tamko.com/docs/default-source/brochures-literature/tamko-complete-system-sell-sheet.pdf#page=2" target="_blank" rel="noopener noreferrer">Product details</a></div>
+        </div>
+      </article>
+      <article class="brand-panel" id="brand-panel-iko" role="tabpanel" aria-labelledby="brand-tab-iko" hidden>
+        <figure class="brand-photo sample"><img src="https://www.macarthurco.com/storage/1810A7CA56504DEB9194378741922F4D98388AE57FA542C47997C63ADFE1D7EF/d51541d008be4c50afd54e56dc6aa7b7/jpg/media/fe7490f7451d4982aef00b02d3361d44/GRBK_IKO_CRC_PRFM_SWCH.jpg" alt="IKO Dynasty Granite Black shingle close-up" loading="lazy"><figcaption><a href="https://www.macarthurco.com/residential-roofing/steep-slope-roofing-shingles-shakes/shingle-asphalt-mid-laminate/iko-dynasty-granite-black-ar" target="_blank" rel="noopener noreferrer">Dynasty · Granite Black · product sample from MacArthur Co.</a></figcaption></figure>
+        <div class="brand-panel-body">
+          <h3 class="brand-title">IKO</h3>
+          <div class="class-block"><h4>Class 3 shingles</h4><h5>Dynasty® shingles</h5><p>Dynasty carries a Class 3 impact rating and features a woven ArmourZone® nailing area. It offers strong visual dimension with a broad selection of color blends.</p><a href="https://www.iko.com/na/product/dynasty/" target="_blank" rel="noopener noreferrer">Product details</a></div>
+          <div class="class-block"><h4>Class 4 shingles</h4><h5>Nordic™ shingles</h5><p>Nordic combines a reinforced fiberglass base with polymer-modified asphalt and meets the Class 4 impact-resistance standard. It is designed with additional impact resistance in mind for hail-prone regions.</p><a href="https://www.iko.com/na/product/nordic/?color=338" target="_blank" rel="noopener noreferrer">Product details</a></div>
+        </div>
+      </article>
+      <article class="brand-panel" id="brand-panel-gaf" role="tabpanel" aria-labelledby="brand-tab-gaf" hidden>
+        <figure class="brand-photo sample"><img src="https://product-assets.gaf.ca/media/catalog/product/t/i/timberlinehdz_charcoal_shingles-opt.png" alt="GAF Timberline HDZ Charcoal architectural shingle close-up" loading="lazy"><figcaption><a href="https://www.gaf.ca/en-ca/roofing-materials/residential-roofing-materials/shingles/timberline-hdz" target="_blank" rel="noopener noreferrer">Timberline HDZ · Charcoal · manufacturer product sample</a></figcaption></figure>
+        <div class="brand-panel-body">
+          <h3 class="brand-title">GAF</h3>
+          <div class="class-block"><h4>Class 3 shingles</h4><h5>Timberline HDZ® shingles</h5><p>Timberline HDZ is a laminated architectural shingle carrying a UL 2218 Class 3 rating. Its dimensional shadow lines and color selection offer a classic roof appearance.</p><a href="https://www.gaf.com/en-us/roofing-materials/residential-roofing-materials/shingles/timberline-hdz" target="_blank" rel="noopener noreferrer">Product details</a></div>
+          <div class="class-block"><h4>Class 4 shingles</h4><h5>Timberline ArmorShield™ II shingles</h5><p>ArmorShield II uses SBS-modified asphalt to improve flexibility and meets UL 2218 Class 4 impact requirements. It is an alternative when enhanced impact resistance is an important consideration.</p><a href="https://www.gaf.com/en-us/roofing-materials/residential-roofing-materials/shingles/timberline-as-ii?variant=timberline-as-ii-shakewood" target="_blank" rel="noopener noreferrer">Product details</a></div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
+<!-- ===== MANUFACTURERS WE USE ===== -->
+<section class="manufacturer-strip" aria-labelledby="manufacturer-strip-title">
+  <div class="container">
+    <h2 class="section-title" id="manufacturer-strip-title">Trusted Brands. Quality Materials.</h2>
+    <p class="manufacturer-intro">We install shingles from Owens Corning, CertainTeed, TAMKO, IKO and GAF, helping you choose the right style, color and level of impact resistance for your North Texas home.</p>
+    <ul class="manufacturer-row" aria-label="Shingle brands we install">
+      <li><img src="https://kenroc.com/vendor_imgs/supplier-img-41.jpg" alt="Owens Corning" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="logo-fallback" hidden>Owens Corning</span></li>
+      <li><img src="https://www.saint-gobain.com.pe/sites/mac3.saint-gobain.com.pe/files/2025-02/certainteed-logo.png" alt="CertainTeed" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="logo-fallback" hidden>CertainTeed</span></li>
+      <li><img src="https://cdn.freebiesupply.com/logos/large/2x/tamko-logo-png-transparent.png" alt="TAMKO" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="logo-fallback" hidden>TAMKO</span></li>
+      <li><img src="https://images.squarespace-cdn.com/content/v1/5e81301c36405d1c7b91a3c6/e09a224a-6a1e-41e0-bc81-e0dde9956940/IKO%2BRoof%2BShingle%2BManufacturer%2BLogo.jpg" alt="IKO" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="logo-fallback" hidden>IKO</span></li>
+      <li><img src="https://media-s3-us-east-1.ceros.com/gaf/images/2023/12/05/7df08b34a5c09c6cf7b7c7383a1da8ab/gaflogowithwhiteoutline-tobeusedonredbackground-1280x1280.jpeg" alt="GAF" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="logo-fallback" hidden>GAF</span></li>
+    </ul>
+  </div>
+</section>
+<script>
+(function(){
+  var tabs=Array.from(document.querySelectorAll('.shingle-guide .brand-tab'));
+  function select(index,focus){
+    tabs.forEach(function(tab,i){
+      var on=i===index;
+      tab.setAttribute('aria-selected',String(on));
+      tab.tabIndex=on?0:-1;
+      document.getElementById(tab.getAttribute('aria-controls')).hidden=!on;
+    });
+    if(focus) tabs[index].focus({preventScroll:true});
+  }
+  tabs.forEach(function(tab,i){
+    tab.addEventListener('click',function(){select(i,false)});
+    tab.addEventListener('keydown',function(e){
+      var next=i;
+      if(e.key==='ArrowDown'||e.key==='ArrowRight') next=(i+1)%tabs.length;
+      else if(e.key==='ArrowUp'||e.key==='ArrowLeft') next=(i+tabs.length-1)%tabs.length;
+      else if(e.key==='Home') next=0;
+      else if(e.key==='End') next=tabs.length-1;
+      else return;
+      e.preventDefault();select(next,true);
+    });
+  });
+})();
+</script>
+
+
+<!-- ===== HOMEOWNER ROOFING DECISIONS ===== -->
+<section class="homeowner-guide" aria-label="Making informed roofing decisions">
+  <div class="container">
+    <div class="guide-row">
+      <figure class="guide-photo">
+        <img src="https://4proofingllc.com/Brandon%20Rice%20Springtown.jpg" alt="Completed 4P Roofing roof replacement with Onyx Black shingles in Springtown, Texas" loading="lazy">
+        <figcaption>4P Roofing project in Springtown, TX.</figcaption>
+      </figure>
+      <div class="guide-copy">
+        <h2 class="section-title">What a Low Roofing Bid May Leave Out</h2>
+        <div class="guide-rule"></div>
+        <p>A lower price does not always mean you are getting the same roof. Compare the complete scope of work, not just the shingle brand or the total at the bottom of the estimate. Look for proper starter strips, underlayment, ice and water protection where needed, drip edge, flashing, ventilation and matching ridge caps.</p>
+        <p>Ask what is being replaced, what may be reused and why, and how unexpected damage will be handled. A quality roof also depends on the crew installing it, clear communication, thorough cleanup and a contractor who stands behind the work after the job is finished.</p>
+        <a href="https://4proofingllc.com/roof-replacement.html">Explore our roof replacement services</a>
+      </div>
+    </div>
+    <div class="guide-row">
+      <div class="guide-copy">
+        <h2 class="section-title">Roof Repair or Replacement?</h2>
+        <div class="guide-rule"></div>
+        <p>Not every roofing problem calls for a complete replacement. A few missing shingles, a damaged pipe boot or a localized flashing issue may be repairable if the surrounding roof is still in good condition.</p>
+        <p>Widespread damage, deteriorating shingles, recurring leaks or an aging roof near the end of its service life may make replacement the better long-term decision. Our free 21-point roof inspection helps us identify the issue and explain your options, so you can make the right choice for your home without pressure.</p>
+        <a href="https://4proofingllc.com/roof-repair.html">Learn more about roof repair</a>
+      </div>
+      <figure class="guide-photo">
+        <img src="https://4proofingllc.com/Roy%20Luna%20Cleburne.jpg" alt="Completed 4P Roofing roof replacement with Onyx Black shingles in Cleburne, Texas" loading="lazy">
+        <figcaption>4P Roofing project in Cleburne, TX.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== STORM DAMAGE ===== -->
+<section class="hail-banner" aria-labelledby="hail-banner-title">
+  <div class="container hail-grid">
+    <div class="hail-copy">
+      <span class="eyebrow">Storm Damage</span>
+      <h2 class="section-title" id="hail-banner-title">Was Your Roof Hit by Hail?</h2>
+      <p>Hail damage isn't always obvious from the ground. If a North Texas storm has passed through your neighborhood, our free 21-point roof inspection can help identify damaged shingles, flashing, vents and other roofing components. We'll document our findings and explain your repair or replacement options, with no pressure.</p>
+      <div class="hail-actions">
+        <a class="hail-button" href="#inspection-form">Request Your Free Roof Inspection</a>
+        <a class="hail-link" href="https://4proofingllc.com/storm-damage-roofing.html">Storm damage roofing</a>
+      </div>
+    </div>
+    <div class="hail-photos">
+      <figure>
+        <img src="/assets/homepage-2027/4p-hail-shingles.webp" alt="Damaged asphalt roof shingles photographed during a roof inspection" loading="lazy" style="object-position:center 77%">
+        <figcaption>Shingle damage · 4P Roofing inspection photo</figcaption>
+      </figure>
+      <figure>
+        <img src="/assets/homepage-2027/4p-hail-vent.webp" alt="Dents on a metal rooftop vent cap photographed during an inspection" loading="lazy" style="object-position:center 48%">
+        <figcaption>Dented roof vent · 4P Roofing inspection photo</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== ROOF COST AND FINANCING ===== -->
+<section class="roof-cost" aria-labelledby="roof-cost-title">
+  <div class="container cost-grid">
+    <div class="cost-copy">
+      <h2 class="section-title" id="roof-cost-title">What Affects the Cost of a Roof?</h2>
+      <div class="cost-rule"></div>
+      <p>Every roof is different. The cost of a replacement depends on the size and pitch of your roof, the number of existing layers, the condition of the roof decking, the roofing materials you select and any additional work needed to complete the roofing system properly.</p>
+      <p>At 4P Roofing, we start with a free inspection and prepare a detailed estimate for your home. We explain what is included so you know what you are paying for. Financing is also available if you prefer to explore payment options.</p>
+      <a href="https://4proofingllc.com/roof-replacement-cost-burleson.html">Read our roof replacement cost guide</a>
+    </div>
+    <aside class="finance-card" aria-labelledby="finance-card-title">
+      <span class="eyebrow">Financing Available</span>
+      <h3 id="finance-card-title">Let's Find a Payment Option That Works for You.</h3>
+      <p>We offer financing for qualifying roofing projects. Ask our team about available financing options during your free inspection.</p>
+      <p class="finance-note">Financing is subject to credit approval and applicable lender terms.</p>
+      <a class="finance-button" href="#inspection-form">Ask About Financing</a>
+    </aside>
+  </div>
+</section>
+
+
+<!-- ===== WORKMANSHIP WARRANTY ===== -->
+<section class="warranty-section" id="our-warranty" aria-labelledby="our-warranty-title">
+  <div class="container warranty-grid">
+    <figure>
+      <img src="https://4proofingllc.com/Justin%20Turner%20Poc.jpeg" alt="Completed 4P Roofing Owens Corning TruDefinition Duration roof replacement in Burleson, Texas" loading="lazy">
+      <figcaption>Completed 4P Roofing roof replacement in Burleson, TX.</figcaption>
+    </figure>
+    <div class="warranty-copy">
+      <h2 class="section-title" id="our-warranty-title">Our Warranty</h2>
+      <div class="rule"></div>
+      <p>Our roof replacements include a 5-year workmanship warranty under its written terms. We explain coverage alongside the applicable manufacturer warranty, so you understand how your investment is protected and who to contact if a concern comes up.</p>
+      <p>As an Owens Corning Preferred Contractor, we walk you through the manufacturer warranty options available for the roofing products you select. Coverage and eligibility vary by product, roofing system and written warranty terms.</p>
+      <a href="#inspection-form">Ask us about warranty coverage</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== WHY HOMEOWNERS CHOOSE 4P ===== -->
+<section class="choose-4p" aria-labelledby="choose-4p-title">
+  <div class="container">
+    <div class="choose-heading">
+      <h2 class="section-title" id="choose-4p-title">Why Homeowners Choose 4P Roofing</h2>
+      <a href="https://4proofingllc.com/about.html">Meet our team</a>
+    </div>
+    <figure class="team-banner">
+      <img src="https://4proofingllc.com/assets/projects/colleyville/finished-roof.webp" alt="Completed 4P Roofing roof replacement in Colleyville, Texas" loading="lazy" onerror="this.onerror=null;this.src='https://4proofingllc.com/assets/projects/joshua-drive/finished-roof.webp';this.alt='Completed 4P Roofing roof replacement in Burleson, Texas';this.nextElementSibling.textContent='Completed 4P Roofing project in Burleson, TX.'">
+      <figcaption>Completed 4P Roofing project in Colleyville, TX.</figcaption>
+    </figure>
+    <div class="choose-values">
+      <article class="value"><p class="value-name">People</p><h3>Local Team, Real Communication</h3><p>We're based in Burleson, and we keep you informed from your first inspection to your final walkthrough.</p></article>
+      <article class="value"><p class="value-name">Precision</p><h3>Clear Scope. Quality Work.</h3><p>We explain what is included in writing and focus on the details of the whole roofing system, not just the shingles.</p></article>
+      <article class="value"><p class="value-name">Protection</p><h3>5-Year Workmanship Warranty</h3><p>We stand behind our roof replacements with a <a href="#our-warranty">written workmanship warranty</a> and explain applicable manufacturer coverage.</p></article>
+      <article class="value"><p class="value-name">Pride</p><h3>Honest Recommendations</h3><p>We recommend the work your roof actually needs, whether that's a repair or replacement, and treat your property with care.</p></article>
+    </div>
+  </div>
+</section>
 <!-- ===== INTERACTIVE ROOF ===== -->
 <section class="roof-anatomy" id="roof-anatomy">
   <div class="container">
@@ -373,143 +1660,18 @@ nav_active: home
 
     <div class="roof-grid">
       <div class="roof-figure" id="roofFigure">
-        <svg id="roofSvg" viewBox="0 0 800 520" role="img" aria-label="Aerial view of a roof showing each part of the roofing system">
-          <defs>
-            <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.05"/></filter>
-            <filter id="grassGrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".35" numOctaves="3" seed="9"/><feColorMatrix type="matrix" values="0 0 0 0 .12  0 0 0 0 .2  0 0 0 0 .06  0 0 0 -.9 .75"/></filter>
-            <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
-            <filter id="softSm" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
-            <pattern id="shH" width="96" height="12" patternUnits="userSpaceOnUse">
-              <rect x="0" y="0" width="22" height="6" fill="rgba(255,255,255,.05)"/><rect x="22" y="0" width="16" height="6" fill="rgba(0,0,0,.10)"/><rect x="38" y="0" width="28" height="6" fill="rgba(255,255,255,.03)"/><rect x="66" y="0" width="14" height="6" fill="rgba(0,0,0,.14)"/><rect x="80" y="0" width="16" height="6" fill="rgba(255,255,255,.06)"/>
-              <rect x="0" y="6" width="12" height="6" fill="rgba(0,0,0,.12)"/><rect x="12" y="6" width="26" height="6" fill="rgba(255,255,255,.05)"/><rect x="38" y="6" width="18" height="6" fill="rgba(0,0,0,.08)"/><rect x="56" y="6" width="24" height="6" fill="rgba(255,255,255,.04)"/><rect x="80" y="6" width="16" height="6" fill="rgba(0,0,0,.11)"/>
-              <line x1="0" y1="5.6" x2="96" y2="5.6" stroke="rgba(0,0,0,.35)" stroke-width=".8"/><line x1="0" y1="11.6" x2="96" y2="11.6" stroke="rgba(0,0,0,.35)" stroke-width=".8"/>
-            </pattern>
-            <pattern id="shV" href="#shH" patternTransform="rotate(90)"/>
-            <pattern id="deck" width="200" height="24" patternUnits="userSpaceOnUse">
-              <rect width="200" height="24" fill="#c49a63"/><rect y="0" width="200" height="3" fill="#cfa771"/>
-              <line x1="0" y1="23.5" x2="200" y2="23.5" stroke="#9c7443" stroke-width="1"/><line x1="96" y1="0" x2="96" y2="24" stroke="#9c7443" stroke-width="1"/>
-              <path d="M10 8 q30 -3 60 1 M120 14 q35 3 70 -1" stroke="#b48a55" stroke-width=".8" fill="none"/>
-            </pattern>
-            <pattern id="under" width="140" height="30" patternUnits="userSpaceOnUse">
-              <rect width="140" height="30" fill="#c3cad0"/><line x1="0" y1="29.5" x2="140" y2="29.5" stroke="#9ea8b1" stroke-width="1"/>
-              <text x="6" y="17" font-family="Arial, sans-serif" font-size="5.5" font-weight="700" fill="#a3adb6" letter-spacing=".8">SYNTHETIC UNDERLAYMENT</text>
-              <circle cx="12" cy="25" r="1.4" fill="#86919b"/><circle cx="82" cy="25" r="1.4" fill="#86919b"/>
-            </pattern>
-            <linearGradient id="iceG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c333a"/><stop offset=".5" stop-color="#1c2126"/><stop offset="1" stop-color="#262c32"/></linearGradient>
-            <pattern id="brick" width="16" height="8" patternUnits="userSpaceOnUse"><rect width="16" height="8" fill="#97503b"/><path d="M0 .5h16M0 4.5h16M.5 0v4M8.5 4v4" stroke="#bf8a75" stroke-width=".9"/></pattern>
-            <radialGradient id="tree" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#7aa452"/><stop offset=".6" stop-color="#4f7a33"/><stop offset="1" stop-color="#3a5d25"/></radialGradient>
-            <radialGradient id="shrub" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#6f9a4a"/><stop offset="1" stop-color="#40662b"/></radialGradient>
-            <clipPath id="roofClip"><polygon points="140,120 560,120 560,160 720,160 720,320 560,320 560,360 140,360"/></clipPath>
-            <clipPath id="southClip"><polygon points="140,360 560,360 440,240 260,240"/></clipPath>
-            <clipPath id="cutClip"><polygon points="160,364 160,277 170,277 184,274 194,280 204,277 218,274 232,274 242,274 254,277 264,274 274,280 286,274 300,274 310,280 324,280 334,280 348,277 358,274 365,272 365,278 356,278 356,284 361,284 361,290 361,290 361,296 356,296 356,302 365,302 365,308 356,308 356,314 365,314 365,320 361,320 361,326 365,326 365,332 365,332 365,338 356,338 356,344 356,344 356,350 365,350 365,356 365,356 365,362 365,362 365,362 362,364"/></clipPath>
-          </defs>
-
-          <!-- yard -->
-          <rect width="800" height="520" fill="#86a95f"/>
-          <rect width="800" height="520" filter="url(#grassGrain)"/>
-          <rect x="0" y="474" width="800" height="22" fill="#d9d6cf"/>
-          <rect x="596" y="320" width="112" height="154" fill="#d2cfc7"/>
-          <rect x="596" y="320" width="112" height="154" filter="url(#grain)" opacity=".25"/>
-          <rect x="318" y="360" width="26" height="114" fill="#d9d6cf"/>
-          <ellipse cx="88" cy="462" rx="58" ry="52" fill="rgba(0,0,0,.28)" filter="url(#soft)"/>
-          <circle cx="74" cy="446" r="56" fill="url(#tree)"/>
-          <ellipse cx="770" cy="70" rx="54" ry="48" fill="rgba(0,0,0,.28)" filter="url(#soft)"/>
-          <circle cx="758" cy="56" r="52" fill="url(#tree)"/>
-          <g fill="url(#shrub)"><circle cx="170" cy="374" r="11"/><circle cx="196" cy="376" r="10"/><circle cx="222" cy="374" r="11"/><circle cx="416" cy="375" r="10"/><circle cx="442" cy="374" r="11"/><circle cx="468" cy="376" r="10"/></g>
-
-          <!-- house shadow -->
-          <polygon points="154,136 574,136 574,176 734,176 734,336 574,336 574,376 154,376" fill="rgba(0,0,0,.35)" filter="url(#soft)"/>
-
-          <!-- roof planes (shingles) -->
-          <g class="part" data-part="6">
-            <polygon points="140,120 560,120 440,240 260,240" fill="#62666c"/><polygon points="140,120 560,120 440,240 260,240" fill="url(#shH)"/><polygon points="140,120 560,120 440,240 260,240" fill="rgba(255,255,255,.04)"/>
-            <polygon points="560,120 440,240 560,360" fill="#4b4f55"/><polygon points="560,120 440,240 560,360" fill="url(#shV)"/><polygon points="560,120 440,240 560,360" fill="rgba(0,0,0,.10)"/>
-            <polygon points="140,360 560,360 440,240 260,240" fill="#55595f"/><polygon points="140,360 560,360 440,240 260,240" fill="url(#shH)"/><polygon points="140,360 560,360 440,240 260,240" fill="rgba(0,0,0,.04)"/>
-            <polygon points="140,120 260,240 140,360" fill="#6e7278"/><polygon points="140,120 260,240 140,360" fill="url(#shV)"/><polygon points="140,120 260,240 140,360" fill="rgba(255,255,255,.07)"/>
-            <polygon points="560,160 720,160 640,240 480,240" fill="#62666c"/><polygon points="560,160 720,160 640,240 480,240" fill="url(#shH)"/><polygon points="560,160 720,160 640,240 480,240" fill="rgba(255,255,255,.04)"/>
-            <polygon points="560,320 720,320 640,240 480,240" fill="#55595f"/><polygon points="560,320 720,320 640,240 480,240" fill="url(#shH)"/><polygon points="560,320 720,320 640,240 480,240" fill="rgba(0,0,0,.04)"/>
-            <polygon points="720,160 640,240 720,320" fill="#4b4f55"/><polygon points="720,160 640,240 720,320" fill="url(#shV)"/><polygon points="720,160 640,240 720,320" fill="rgba(0,0,0,.10)"/>
-            <rect x="140" y="120" width="580" height="240" clip-path="url(#roofClip)" filter="url(#grain)" opacity=".18"/>
-          </g>
-
-          <!-- valleys -->
-          <path d="M560 160 L480 240 L560 320" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="1.6"/>
-
-          <!-- cutaway: layers under the shingles -->
-          <g clip-path="url(#southClip)">
-            <g clip-path="url(#cutClip)">
-              <g class="part" data-part="2"><rect x="150" y="260" width="220" height="110" fill="url(#under)"/></g>
-              <rect x="150" y="260" width="66" height="110" fill="url(#deck)"/>
-              <path d="M216 262 l3 10 l-4 9 l4 11 l-3 10 l4 12 l-3 11 l3 12 l-4 13 V370 H150 V262 Z" fill="url(#deck)"/>
-              <g class="part" data-part="3"><path d="M218 318 H276 V364 H216 Z" fill="url(#iceG)"/><path d="M220 322 H274" stroke="rgba(255,255,255,.10)" stroke-width="2"/></g>
-              <g class="part" data-part="0"><rect x="276" y="346" width="90" height="18" fill="#3e4248"/><path d="M279 351 H362" stroke="#16191c" stroke-width="2.4" stroke-dasharray="7 4"/><line x1="276" y1="346" x2="366" y2="346" stroke="rgba(0,0,0,.5)" stroke-width="1"/></g>
-            </g>
-            <polygon points="160,364 160,277 170,277 184,274 194,280 204,277 218,274 232,274 242,274 254,277 264,274 274,280 286,274 300,274 310,280 324,280 334,280 348,277 358,274 365,272 365,278 356,278 356,284 361,284 361,290 361,290 361,296 356,296 356,302 365,302 365,308 356,308 356,314 365,314 365,320 361,320 361,326 365,326 365,332 365,332 365,338 356,338 356,344 356,344 356,350 365,350 365,356 365,356 365,362 365,362 365,362 362,364" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="1.4"/>
-          </g>
-
-          <!-- ridge cap on ridges and hips -->
-          <g class="part" data-part="7">
-            <path d="M260 240 L440 240 M140 120 L260 240 M140 360 L260 240 M560 120 L440 240 M560 360 L440 240 M480 240 L640 240 M640 240 L720 160 M640 240 L720 320" fill="none" stroke="#3a3e43" stroke-width="9" stroke-linecap="round"/>
-            <path d="M260 240 L440 240 M140 120 L260 240 M140 360 L260 240 M560 120 L440 240 M560 360 L440 240 M480 240 L640 240 M640 240 L720 160 M640 240 L720 320" fill="none" stroke="#565a60" stroke-width="7" stroke-dasharray="6 1.6"/>
-            <path d="M260 240 L440 240 M140 120 L260 240 M140 360 L260 240 M560 120 L440 240 M560 360 L440 240 M480 240 L640 240 M640 240 L720 160 M640 240 L720 320" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1.2" transform="translate(-1.5 -1.5)"/>
-          </g>
-
-          <!-- drip edge around the eaves -->
-          <g class="part" data-part="1">
-            <polygon points="140,120 560,120 560,160 720,160 720,320 560,320 560,360 140,360" fill="none" stroke="#2a2d31" stroke-width="5"/>
-            <polygon points="140,120 560,120 560,160 720,160 720,320 560,320 560,360 140,360" fill="none" stroke="#cfd5da" stroke-width="2.6"/>
-          </g>
-
-          <!-- pipe jacks -->
-          <g class="part" data-part="4">
-              <ellipse cx="335" cy="181" rx="10" ry="8" fill="rgba(0,0,0,.4)" filter="url(#softSm)"/>
-              <rect x="320" y="165" width="20" height="20" rx="3" fill="#8e979e" stroke="#6f777e" stroke-width="1"/>
-              <circle cx="330" cy="175" r="7" fill="#1d2024"/><circle cx="330" cy="175" r="4.6" fill="#e2e5e7"/><circle cx="330" cy="175" r="2.6" fill="#3a3f44"/>
-              <ellipse cx="201" cy="256" rx="10" ry="8" fill="rgba(0,0,0,.4)" filter="url(#softSm)"/>
-              <rect x="186" y="240" width="20" height="20" rx="3" fill="#8e979e" stroke="#6f777e" stroke-width="1"/>
-              <circle cx="196" cy="250" r="7" fill="#1d2024"/><circle cx="196" cy="250" r="4.6" fill="#e2e5e7"/><circle cx="196" cy="250" r="2.6" fill="#3a3f44"/>
-          </g>
-
-          <!-- box vents -->
-          <g class="part" data-part="5">
-              <rect x="300" y="261" width="22" height="18" rx="3" fill="rgba(0,0,0,.45)" filter="url(#softSm)"/>
-              <rect x="293" y="253" width="26" height="22" rx="2" fill="#33373b"/>
-              <rect x="296" y="256" width="20" height="16" rx="4" fill="#5b6167"/>
-              <path d="M299 261h14M299 264h14M299 267h14" stroke="#41464b" stroke-width="1.2"/>
-              <path d="M298 257.5h16" stroke="#7d848a" stroke-width="1.2" stroke-linecap="round"/>
-              <rect x="338" y="261" width="22" height="18" rx="3" fill="rgba(0,0,0,.45)" filter="url(#softSm)"/>
-              <rect x="331" y="253" width="26" height="22" rx="2" fill="#33373b"/>
-              <rect x="334" y="256" width="20" height="16" rx="4" fill="#5b6167"/>
-              <path d="M337 261h14M337 264h14M337 267h14" stroke="#41464b" stroke-width="1.2"/>
-              <path d="M336 257.5h16" stroke="#7d848a" stroke-width="1.2" stroke-linecap="round"/>
-          </g>
-
-          <!-- chimney -->
-          <polygon points="476,134 500,150 500,196 480,182" fill="rgba(0,0,0,.35)" filter="url(#softSm)"/>
-          <g class="part" data-part="8">
-            <rect x="433" y="146" width="7" height="38" fill="#c3cbd1" stroke="#8f99a2" stroke-width=".8"/>
-            <rect x="476" y="146" width="7" height="38" fill="#aeb7be" stroke="#8f99a2" stroke-width=".8"/>
-            <rect x="433" y="176" width="50" height="9" rx="1" fill="#c9d0d6" stroke="#8f99a2" stroke-width=".8"/>
-          </g>
-          <rect x="440" y="150" width="36" height="26" fill="url(#brick)"/>
-          <g class="part" data-part="9">
-            <rect x="440" y="167" width="36" height="9" fill="#9aa3aa"/>
-            <line x1="440" y1="167.5" x2="476" y2="167.5" stroke="#5e666d" stroke-width="1.4"/>
-          </g>
-          <rect x="437" y="132" width="42" height="20" rx="1.5" fill="#bdb9b1" stroke="#9c988f" stroke-width=".8"/>
-          <rect x="451" y="137" width="14" height="10" rx="1" fill="#6e6a64"/><rect x="454" y="139.5" width="8" height="5" fill="#2a2826"/>
-        </svg>
-
-        <button class="roof-dot" type="button" data-i="0" style="left:39.75%;top:68.27%" aria-label="1: Starter Strip">1</button>
-        <button class="roof-dot" type="button" data-i="1" style="left:24.50%;top:70.00%" aria-label="2: Drip Edge">2</button>
-        <button class="roof-dot" type="button" data-i="2" style="left:37.50%;top:57.31%" aria-label="3: Synthetic Underlayment">3</button>
-        <button class="roof-dot" type="button" data-i="3" style="left:30.75%;top:65.38%" aria-label="4: Ice &amp; Water Shield">4</button>
-        <button class="roof-dot" type="button" data-i="4" style="left:41.25%;top:33.65%" aria-label="5: Pipe Jacks">5</button>
-        <button class="roof-dot" type="button" data-i="5" style="left:40.62%;top:50.77%" aria-label="6: Ventilation">6</button>
-        <button class="roof-dot" type="button" data-i="6" style="left:55.00%;top:60.77%" aria-label="7: Shingles">7</button>
-        <button class="roof-dot" type="button" data-i="7" style="left:49.00%;top:46.15%" aria-label="8: Ridge Cap">8</button>
-        <button class="roof-dot" type="button" data-i="8" style="left:53.75%;top:37.69%" aria-label="9: Flashing">9</button>
-        <button class="roof-dot" type="button" data-i="9" style="left:61.50%;top:32.69%" aria-label="10: Counter Flashing">10</button>
+        <img class="roof-photo" src="/assets/homepage-2027/roof-cutaway.webp" width="1536" height="1024" loading="lazy" alt="Illustrative aerial view of a shingle roof with a corner cut away to show its layers">
+        <span class="roof-photo-caption">Illustrative roof cutaway</span>
+        <button class="roof-dot" type="button" data-i="0" style="left:29%;top:83%" aria-label="1: Starter Strip">1</button>
+        <button class="roof-dot" type="button" data-i="1" style="left:16%;top:88%" aria-label="2: Drip Edge">2</button>
+        <button class="roof-dot" type="button" data-i="2" style="left:20%;top:74%" aria-label="3: Synthetic Underlayment">3</button>
+        <button class="roof-dot" type="button" data-i="3" style="left:23%;top:79%" aria-label="4: Ice &amp; Water Shield">4</button>
+        <button class="roof-dot" type="button" data-i="4" style="left:31.2%;top:39%" aria-label="5: Pipe Jacks">5</button>
+        <button class="roof-dot" type="button" data-i="5" style="left:45%;top:10%" aria-label="6: Ventilation">6</button>
+        <button class="roof-dot" type="button" data-i="6" style="left:43%;top:55%" aria-label="7: Shingles">7</button>
+        <button class="roof-dot" type="button" data-i="7" style="left:58%;top:36%" aria-label="8: Ridge Cap">8</button>
+        <button class="roof-dot" type="button" data-i="8" style="left:71%;top:22%" aria-label="9: Flashing">9</button>
+        <button class="roof-dot" type="button" data-i="9" style="left:77%;top:17%" aria-label="10: Counter Flashing">10</button>
         <button class="roof-back" type="button" id="roofBack">← Full Roof</button>
       </div>
 
@@ -591,242 +1753,137 @@ nav_active: home
 </section>
 
 <!-- ===== INSPECTION FORM ===== -->
-<section class="inspection" id="inspection-form">
-  <div class="container inspection-grid">
-    <div class="inspection-copy">
-      <span class="eyebrow">Free &amp; No-Obligation</span>
-      <h2>Request My Free Inspection</h2>
-      <div class="rule left"></div>
-      <p>Fill out the form and a member of the 4P Roofing team will reach out to lock in your inspection time — usually the same day. No pressure, no obligation, just an honest look at your roof.</p>
-      <ul class="inspection-points">
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg> Fast response, usually same-day</li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg> Honest, straightforward pricing</li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg> Zero pressure, zero obligation</li>
-      </ul>
-    </div>
 
-    <form class="inspection-form-card" id="inspectionForm" action="https://api.web3forms.com/submit" method="POST">
-      <!-- Web3Forms configuration -->
-      <input type="hidden" name="access_key" value="dc4df29b-092e-4825-a261-b187af783ed3">
-      <input type="hidden" name="subject" value="New inspection request from 4proofingllc.com">
-      <input type="hidden" name="from_name" value="4P Roofing Website">
-      <input type="hidden" name="redirect" value="https://4proofingllc.com/thanks.html">
-      <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1" autocomplete="off">
 
-      <input type="hidden" name="Lead Source" value="Website">
-      <input type="hidden" name="Form Version" value="short-inspection-v1">
-      <input type="hidden" name="Landing Page" id="leadLanding">
-      <input type="hidden" name="Previous Site Page" id="leadPrevious">
-      <input type="hidden" name="Referring Site" id="leadReferrer">
-      <input type="hidden" name="UTM Source" id="leadUtmSource">
-      <input type="hidden" name="UTM Medium" id="leadUtmMedium">
-      <input type="hidden" name="UTM Campaign" id="leadUtmCampaign">
-      <input type="hidden" name="Submitted At (UTC, client)" id="leadSubmittedAt">
-      <input type="hidden" name="SMS Consent" value="No" id="smsDeclined" disabled>
-      <input type="hidden" name="SMS Disclosure Version" value="short-inspection-v1">
-
-      <div class="form-row">
-        <div class="form-field">
-          <label for="fullName">Full Name *</label>
-          <input type="text" id="fullName" name="Full Name" autocomplete="name" maxlength="100" placeholder="Your name" required>
-        </div>
-      </div>
-      <div class="form-row two-col">
-        <div class="form-field">
-          <label for="phone">Phone Number *</label>
-          <input type="tel" id="phone" name="Phone Number" autocomplete="tel" maxlength="30" placeholder="(817) 555-0100" required>
-        </div>
-        <div class="form-field">
-          <label for="zip">Property ZIP Code *</label>
-          <input type="text" id="zip" name="Property ZIP Code" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="76028" title="Enter a five-digit ZIP code" required>
-        </div>
-      </div>
-      <div class="form-row">
-        <div class="form-field">
-          <label for="reason">How can we help?</label>
-          <select id="reason" name="Reason for Contacting">
-            <option value="Not sure">Not sure yet</option>
-            <option value="Roof leak or repair">Roof leak or repair</option>
-            <option value="Roof replacement">Roof replacement</option>
-            <option value="Hail or wind damage">Hail or wind damage</option>
-            <option value="Free roof inspection">Free roof inspection</option>
-            <option value="Commercial roofing">Commercial roofing</option>
-            <option value="Other">Other</option>
-          </select>
-        </div>
-      </div>
-      <details class="form-row lead-notes">
-        <summary>Add a note (optional)</summary>
-        <div class="form-field">
-          <label for="message">Tell us about your roof</label>
-          <textarea id="message" name="Message" rows="3" maxlength="1000" placeholder="Anything we should know?"></textarea>
-        </div>
-      </details>
-      <p class="lead-contact-note">By submitting, you are requesting a callback from 4P Roofing about your inspection.</p>
-      <label class="consent">
-        <input type="checkbox" id="smsConsent" name="SMS Consent" value="Yes">
-        <span>Optional: I agree to receive text messages from 4P Roofing LLC about my inspection request, estimates, appointments and service updates. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. SMS consent is not required to request service. We will not send text messages unless you choose to opt in here. By opting in, I confirm I am 18 or older.</span>
-      </label>
-      <p class="lead-privacy-links"><a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a> &middot; <a href="/terms.html" target="_blank" rel="noopener">Terms</a></p>
-      <button type="submit" class="btn btn-primary btn-glow btn-block" id="formSubmitBtn">Request My Free Inspection</button>
-    </form>
-<script>
-(function () {
-  'use strict';
-  // Session-scoped attribution: no full referrer URLs, query strings or persistent identifier.
-  var storageKey = '4p_lead_attribution_v1';
-  var sitePath = location.pathname;
-  var ref = null;
-  try { if (document.referrer) ref = new URL(document.referrer); } catch (_) {}
-  var previous = ref && ref.origin === location.origin ? ref.pathname : '';
-  var externalRef = ref && ref.origin !== location.origin && /^https?:$/.test(ref.protocol) ? ref.origin : '';
-  function safeTag(value) {
-    // Restrict campaign labels to ordinary short identifier characters.
-    return value && /^[a-zA-Z0-9_. -]{1,100}$/.test(value) ? value : '';
-  }
-  var params = new URLSearchParams(location.search);
-  var source = safeTag(params.get('utm_source'));
-  var medium = safeTag(params.get('utm_medium'));
-  var campaign = safeTag(params.get('utm_campaign'));
-  var saved = null;
-  try { saved = JSON.parse(sessionStorage.getItem(storageKey) || 'null'); } catch (_) {}
-  // A new tagged visit or external referral starts new attribution.
-  if (!saved || typeof saved !== 'object' || !saved.landing || source || medium || campaign || externalRef) {
-    saved = { landing: sitePath, referrer: externalRef, source: source, medium: medium, campaign: campaign };
-    try { sessionStorage.setItem(storageKey, JSON.stringify(saved)); } catch (_) {}
-  }
-  var form = document.getElementById('inspectionForm');
-  if (!form) return;
-  function fill(id, value) {
-    var input = document.getElementById(id);
-    if (input) input.value = typeof value === 'string' ? value.slice(0, 240) : '';
-  }
-  fill('leadLanding', saved.landing);
-  fill('leadPrevious', previous);
-  fill('leadReferrer', saved.referrer);
-  fill('leadUtmSource', safeTag(saved.source));
-  fill('leadUtmMedium', safeTag(saved.medium));
-  fill('leadUtmCampaign', safeTag(saved.campaign));
-  var phone = document.getElementById('phone');
-  var name = document.getElementById('fullName');
-  var sms = document.getElementById('smsConsent');
-  var noSms = document.getElementById('smsDeclined');
-  function validate() {
-    var digits = phone.value.replace(/\D/g, '');
-    phone.setCustomValidity(!phone.value || (/^[+0-9().\s-]+$/.test(phone.value) && /^(?:1)?[0-9]{10}$/.test(digits)) ? '' : 'Enter a 10-digit US phone number, with optional country code +1.');
-    name.setCustomValidity(!name.value || name.value.trim() ? '' : 'Please enter your name.');
-  }
-  function syncConsent() { noSms.disabled = sms.checked; }
-  phone.addEventListener('input', validate);
-  name.addEventListener('input', validate);
-  sms.addEventListener('change', syncConsent);
-  syncConsent();
-  form.addEventListener('submit', function (event) {
-    validate();
-    if (!form.checkValidity()) { event.preventDefault(); form.reportValidity(); return; }
-    syncConsent();
-    fill('leadSubmittedAt', new Date().toISOString());
-  });
-})();
-</script>
-  </div>
-</section>
-
-<!-- ===== PARKER SHORTCUT ===== -->
+</main><!-- ===== PARKER SHORTCUT ===== -->
 <a href="#inspection-form" class="parker-cta" id="parkerCta" aria-label="Hey, I'm Parker with 4P Roofing. How can we help with your roof? Request a free roof inspection">
-  <span class="parker-avatar"><img src="parker-panther.png" alt=""></span>
+  <span class="parker-avatar"><img src="https://4proofingllc.com/parker-panther.png" alt=""></span>
   <span class="parker-text">
     <span class="parker-small">Hey, I'm Parker with 4P Roofing.</span>
     <span class="parker-main">How can we help with your roof?</span>
   </span>
 </a>
 
-{% include footer.html %}
 
-{% include nav-script.html %}
+
+
+
+<!-- ===== LOCAL SERVICE AREA LINKS ===== -->
+<section class="city-links" aria-labelledby="city-links-title">
+  <div class="container"><div class="city-panel">
+    <h2 class="section-title" id="city-links-title">Roofing Services Across Burleson &amp; North Texas</h2>
+    <p class="city-intro">Based in Burleson, 4P Roofing provides roof inspections, roof repair and roof replacement across the surrounding DFW communities. Explore roofing services in your city.</p>
+    <ul class="city-grid">
+      <li><a href="https://4proofingllc.com/burleson-roofing.html">Burleson, TX</a></li>
+      <li><a href="https://4proofingllc.com/alvarado-roofing.html">Alvarado, TX</a></li>
+      <li><a href="https://4proofingllc.com/arlington-roofing.html">Arlington, TX</a></li>
+      <li><a href="https://4proofingllc.com/cleburne-roofing.html">Cleburne, TX</a></li>
+      <li><a href="https://4proofingllc.com/crowley-roofing.html">Crowley, TX</a></li>
+      <li><a href="https://4proofingllc.com/fort-worth-roofing.html">Fort Worth, TX</a></li>
+      <li><a href="https://4proofingllc.com/godley-roofing.html">Godley, TX</a></li>
+      <li><a href="https://4proofingllc.com/granbury-roofing.html">Granbury, TX</a></li>
+      <li><a href="https://4proofingllc.com/joshua-roofing.html">Joshua, TX</a></li>
+      <li><a href="https://4proofingllc.com/mansfield-roofing.html">Mansfield, TX</a></li>
+    </ul>
+    <a class="city-all" href="https://4proofingllc.com/service-areas.html">View all service areas</a>
+  </div></div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="#home" aria-label="4P Roofing LLC — Home"><img src="https://4proofingllc.com/4P_LOGO.png" alt="4P Roofing LLC" class="footer-logo-img"></a>
+        <div>
+          <p>Serving Burleson, TX and surrounding areas since 2022. Family owned and operated — we treat every home like it's our own.</p>
+          <div class="social-icons">
+            <a href="https://www.facebook.com/profile.php?id=61587282530883" target="_blank" rel="noopener" aria-label="Facebook"><svg width="15" height="15" viewBox="0 0 24 24" fill="#0c1c33"><path d="M22 12a10 10 0 1 0-11.5 9.87v-6.98H7.9V12h2.6V9.8c0-2.57 1.53-4 3.87-4 1.12 0 2.3.2 2.3.2v2.53h-1.3c-1.28 0-1.68.8-1.68 1.62V12h2.86l-.46 2.89h-2.4v6.98A10 10 0 0 0 22 12z"/></svg></a>
+            <a href="https://share.google/i2JklaTTuhL9mK41X" target="_blank" rel="noopener" aria-label="Google"><svg width="15" height="15" viewBox="0 0 488 512" fill="#0c1c33"><path d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="https://4proofingllc.com/about.html">About Us</a></li>
+          <li><a href="https://4proofingllc.com/services.html">Services</a></li>
+
+          <li><a href="https://4proofingllc.com/resources.html">Resources</a></li>
+          <li><a href="https://4proofingllc.com/reviews.html">Reviews</a></li>
+          <li><a href="https://4proofingllc.com/service-areas.html">Service Areas</a></li>
+          <li><a href="#inspection-form">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="https://4proofingllc.com/roof-replacement.html">Roof Replacement</a></li>
+          <li><a href="https://4proofingllc.com/roof-repair.html">Roof Repair</a></li>
+          <li><a href="https://4proofingllc.com/metal-roofing.html">Metal Roofing</a></li>
+          <li><a href="https://4proofingllc.com/flat-roofing.html">Flat Roofing</a></li>
+          <li><a href="https://4proofingllc.com/commercial-roofing.html">Commercial Roofing</a></li>
+          <li><a href="https://4proofingllc.com/storm-damage-roofing.html">Storm Damage Roofing</a></li>
+          <li><a href="https://4proofingllc.com/roof-inspection.html">Free Roof Inspection</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Contact Us</h5>
+        <ul>
+          <li class="contact-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> <a href="tel:8177131407">(817) 713-1407</a></li>
+          <li class="contact-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" fill="none"/><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg> <a href="mailto:tyler@4proofingllc.com">tyler@4proofingllc.com</a></li>
+          <li class="contact-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Serving Burleson &amp; Surrounding Areas</li>
+        </ul>
+        <a class="footer-inspection" href="#inspection-form">Request My Free Inspection</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 4P Roofing LLC. All Rights Reserved.</span>
+      <span class="footer-legal-links">
+        <a href="https://4proofingllc.com/privacy.html">Privacy Policy</a>
+        <span class="dot">•</span>
+        <a href="https://4proofingllc.com/terms.html">Terms &amp; Conditions</a>
+      </span>
+      <span>Fully Insured</span>
+      <span>Site designed by <a href="https://legacyivdigital.com" target="_blank" rel="noopener">Legacy IV Digital Solutions</a></span>
+    </div>
+  </div>
+</footer>
+
+
+<nav class="mobile-lead-bar" aria-label="Contact 4P Roofing">
+  <a href="tel:8177131407" class="mobile-lead-call">Call Now</a>
+  <a href="#inspection-form" class="mobile-lead-inspection">Free Inspection</a>
+</nav>
+
+
 
 <script>
-(function(){
-  var vids = Array.prototype.slice.call(document.querySelectorAll('.hero .bg-video'));
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var RATE = 0.6;      // video speed: 1 = normal, 0.6 = slowed down (0.5 slower, 0.8 a little slower)
-  var SLIDING = true, SLIDE = 1.4, OVERLAP = 1.4, EASE = 'cubic-bezier(.4,0,.2,1)';
-  var cur = -1, advancing = false;
-
-  vids.forEach(function(v){ v.defaultPlaybackRate = RATE; v.playbackRate = RATE; });
-
-  function whenReady(v, cb){
-    var done = false;
-    function go(){ if (!done){ done = true; cb(); } }
-    v.playbackRate = RATE;
-    var p = v.play();
-    function after(){
-      v.playbackRate = RATE;
-      if ('requestVideoFrameCallback' in v) v.requestVideoFrameCallback(function(){ go(); });
-      else setTimeout(go, 80);
-      setTimeout(go, 600);
-    }
-    if (p && p.then) p.then(after, go); else after();
-  }
-
-  function show(n, first){
-    var v = vids[n], old = cur >= 0 ? vids[cur] : null;
-    advancing = true;
-    vids.forEach(function(x){ x.style.zIndex = 0; });
-    if (old) old.style.zIndex = 1;
-    v.style.zIndex = 2;
-    v.pause();
-    v.currentTime = 0;
-    v.style.transition = 'none';
-    v.style.opacity = '0';
-    v.style.transform = (first || !SLIDING) ? 'translateX(0)' : 'translateX(100%)';
-    whenReady(v, function(){
-      void v.offsetWidth;
-      if (reduce){ v.style.transition = 'none'; }
-      else if (first){ v.style.transition = 'opacity .6s ease'; }
-      else { v.style.transition = (SLIDING ? 'transform ' + SLIDE + 's ' + EASE + ', ' : '') + 'opacity ' + SLIDE + 's ' + EASE; }
-      v.style.transform = 'translateX(0)';
-      v.style.opacity = '1';
-      cur = n;
-      advancing = false;
-      if (old) setTimeout(function(){ old.pause(); old.currentTime = 0; }, SLIDE * 1000 + 150);
-    });
-  }
-
-  function next(){ show((cur + 1) % vids.length, false); }
-
-  function watch(){
-    var v = vids[cur];
-    if (!advancing && v && v.duration && v.currentTime >= v.duration - OVERLAP * RATE) next();
-    requestAnimationFrame(watch);
-  }
-
-  vids.forEach(function(v, i){
-    v.addEventListener('ended', function(){ if (cur === i && !advancing) next(); });
+  const menuToggle = document.getElementById('menuToggle');
+  const mainNav = document.getElementById('mainNav');
+  menuToggle.addEventListener('click', () => {
+    mainNav.classList.toggle('open');
   });
-
-  document.addEventListener('visibilitychange', function(){
-    if (!document.hidden && cur >= 0){
-      var v = vids[cur];
-      if (v.paused && !v.ended){ v.playbackRate = RATE; var p = v.play(); if (p && p.catch) p.catch(function(){}); }
-    }
+  document.querySelectorAll('.main-nav a').forEach(link => {
+    link.addEventListener('click', () => mainNav.classList.remove('open'));
   });
+</script>
 
-  show(0, true);
-  requestAnimationFrame(watch);
-})();
 
-/* Parker shortcut: shows after you scroll past the hero, hides while the inspection form is on screen */
+<script>
+
+
+/* Parker shortcut: show only when the visitor has scrolled beyond the entire hero. */
 (function(){
-  var cta = document.getElementById('parkerCta');
-  var hero = document.querySelector('.hero');
-  var form = document.getElementById('inspection-form');
-  if (!cta) return;
-  if (!('IntersectionObserver' in window) || !hero || !form){ cta.classList.add('show'); return; }
-  var heroOn = true, formOn = false;
-  function update(){ cta.classList.toggle('show', !heroOn && !formOn); }
-  new IntersectionObserver(function(e){ heroOn = e[0].isIntersecting; update(); }, { threshold: 0.15 }).observe(hero);
-  new IntersectionObserver(function(e){ formOn = e[0].isIntersecting; update(); }, { threshold: 0.2 }).observe(form);
+  var cta=document.getElementById('parkerCta'),hero=document.querySelector('.hero-composition');
+  if(!cta||!hero)return;
+  function update(){cta.classList.toggle('show',window.scrollY>0&&hero.getBoundingClientRect().bottom<80);}
+  window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);update();
 })();
 
 /* Interactive roof: click a part to zoom in */
@@ -864,35 +1921,29 @@ nav_active: home
       why: "It caps the flashing so water can't run down the chimney or wall and sneak in behind it. Together, flashing and counter flashing form a two-part seal." }
   ];
 
-  var fig = document.getElementById('roofFigure'), svg = document.getElementById('roofSvg');
-  if (!fig || !svg) return;
+  var fig = document.getElementById('roofFigure');
+  if (!fig || !fig.querySelector('.roof-photo')) return;
   var dots = fig.querySelectorAll('.roof-dot'), chips = document.querySelectorAll('.roof-list button');
-  var groups = svg.querySelectorAll('.part');
   var stepEl = document.getElementById('roofStep'), titleEl = document.getElementById('roofTitle'), bodyEl = document.getElementById('roofBody'), nav = document.getElementById('roofNav');
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var FULL = [0, 0, 800, 520], vb = FULL.slice(), cur = -1, anim = null;
+  var cur = -1;
 
   function esc(x){ var d = document.createElement('div'); d.textContent = x; return d.innerHTML; }
-  function box(z){
-    var w = z[2], h = w * 0.65;
-    var x = Math.max(0, Math.min(800 - w, z[0] - w / 2)), y = Math.max(0, Math.min(520 - h, z[1] - h / 2));
-    return [x, y, w, h];
-  }
-  function zoomTo(target){
-    if (anim) cancelAnimationFrame(anim);
-    var from = vb.slice(), t0 = null, dur = reduce ? 0 : 750;
-    function step(ts){
-      if (t0 === null) t0 = ts;
-      var k = dur ? Math.min(1, (ts - t0) / dur) : 1;
-      var e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-      for (var i = 0; i < 4; i++) vb[i] = from[i] + (target[i] - from[i]) * e;
-      svg.setAttribute('viewBox', vb.join(' '));
-      if (k < 1) anim = requestAnimationFrame(step);
+  function zoomTo(index){
+    if(index < 0){
+      fig.style.setProperty('--roof-x','0%');
+      fig.style.setProperty('--roof-y','0%');
+      fig.style.setProperty('--roof-scale','1');
+      return;
     }
-    anim = requestAnimationFrame(step);
+    var dot = dots[index];
+    var x = parseFloat(dot.style.left), y = parseFloat(dot.style.top);
+    var scale = index === 6 ? 2.05 : index < 4 ? 2.8 : 2.55;
+    function offset(p){ return Math.max(100 - 100 * scale, Math.min(0, 50 - p * scale)); }
+    fig.style.setProperty('--roof-x',offset(x)+'%');
+    fig.style.setProperty('--roof-y',offset(y)+'%');
+    fig.style.setProperty('--roof-scale',String(scale));
   }
   function mark(i){
-    Array.prototype.forEach.call(groups, function(g){ g.classList.toggle('hl', +g.getAttribute('data-part') === i); });
     Array.prototype.forEach.call(chips, function(c){
       var on = +c.getAttribute('data-i') === i;
       c.classList.toggle('active', on);
@@ -908,7 +1959,7 @@ nav_active: home
     nav.hidden = false;
     fig.classList.add('zoomed');
     mark(cur);
-    zoomTo(box(p.z));
+    zoomTo(cur);
   }
   function close(){
     cur = -1;
@@ -918,11 +1969,11 @@ nav_active: home
     nav.hidden = true;
     fig.classList.remove('zoomed');
     mark(-1);
-    zoomTo(FULL);
+    zoomTo(-1);
   }
-  Array.prototype.forEach.call(dots, function(d){ d.addEventListener('click', function(){ open(+d.getAttribute('data-i')); }); });
+  Array.prototype.forEach.call(dots, function(d){ d.addEventListener('click', function(){ open(+d.getAttribute('data-i')); document.getElementById('roofBack').focus({preventScroll:true}); }); });
   Array.prototype.forEach.call(chips, function(c){ c.addEventListener('click', function(){ open(+c.getAttribute('data-i')); }); });
-  document.getElementById('roofBack').addEventListener('click', close);
+  document.getElementById('roofBack').addEventListener('click', function(){ var last=cur; close(); if(last>=0) dots[last].focus({preventScroll:true}); });
   document.getElementById('roofPrev').addEventListener('click', function(){ open(cur - 1); });
   document.getElementById('roofNext').addEventListener('click', function(){ open(cur + 1); });
 })();
@@ -930,3 +1981,4 @@ nav_active: home
 
 </body>
 </html>
+
