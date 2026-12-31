@@ -49,21 +49,14 @@ nav_active: work
   @media(max-width:760px){.case-hero .case-grid{grid-template-columns:1fr}.case-details{grid-template-columns:repeat(2,minmax(0,1fr))}.case-gallery{grid-template-columns:1fr 1fr}}
   @media(max-width:420px){.case-gallery{grid-template-columns:1fr}.case-details{gap:0 1rem}.case-study .btn{white-space:normal}}
 </style>
+<link rel="stylesheet" href="/site-redesign-2027.css">
 </head>
 <body>
-{% include header.html %}
+{% include header-2027.html %}
 <main class="case-study">
-  <section class="case-hero">
-    <div class="container case-grid">
-      <div>
-        <a class="case-back" href="work.html">← Our Work</a>
-        <h1>Wind &amp; Hail Roof Replacement<br><span>Burleson, TX</span></h1>
-        <p>A March 2026 roofing project near Joshua Drive, featuring Owens Corning TruDefinition Duration shingles in Onyx Black, Rizeridge ridge caps and a chimney rewrap.</p>
-        <a href="/#inspection-form" class="btn btn-primary">Schedule a Free Roof Inspection</a>
-      </div>
-      <img src="/assets/projects/joshua-drive/finished-ridge.webp" alt="Completed Onyx Black shingle roof with new ridge caps in Burleson, Texas" width="630" height="840" fetchpriority="high">
-    </div>
-  </section>
+  <section class="p4-hero" style="--p4-hero-image:url('/assets/projects/joshua-drive/finished-roof.webp')" id="home"><div class="p4-hero-copy"><a class="case-back" href="work.html">← Our Work</a><h1>Wind &amp; Hail Roof Replacement<br><span>Burleson, TX</span></h1><p>A March 2026 roofing project near Joshua Drive, featuring Owens Corning TruDefinition Duration shingles in Onyx Black, Rizeridge ridge caps and a chimney rewrap.</p><div class="hero-btns"><a href="#inspection-form" class="btn btn-primary">Schedule a Free Roof Inspection</a></div><img class="p4-mascot" src="/parker-panther.png" alt="Parker the Panther, 4P Roofing mascot"></div>{% include hero-form-2027.html %}</section>
+{% include trust-2027.html %}
+
   <section class="case-block"><div class="container">
     <h2>Project Details</h2>
     <dl class="case-details">
@@ -105,10 +98,10 @@ nav_active: work
       <p>Not every storm-damaged roof needs replacement. Our <a href="burleson-roofing.html">Burleson roofing team</a> can inspect your roof, document the condition and explain whether repair or replacement makes sense. Learn more about <a href="storm-damage-roofing.html">storm damage roofing</a> or see our <a href="work.html">other completed projects</a>.</p>
       <p>Call <a href="tel:8177131407">(817) 713-1407</a> to discuss your roof.</p>
     </div>
-    <a href="/#inspection-form" class="btn btn-primary">Request a Free Inspection</a>
+    <a href="#inspection-form" class="btn btn-primary">Request a Free Inspection</a>
   </div></section>
 </main>
-{% include footer.html %}
+{% include footer-2027.html %}
 {% include nav-script.html %}
 </body>
 </html>

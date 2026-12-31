@@ -49,21 +49,14 @@ nav_active: work
   @media(max-width:760px){.case-hero .case-grid{grid-template-columns:1fr}.case-details{grid-template-columns:repeat(2,minmax(0,1fr))}.case-gallery{grid-template-columns:1fr 1fr}}
   @media(max-width:420px){.case-gallery{grid-template-columns:1fr}.case-details{gap:0 1rem}.case-study .btn{white-space:normal}}
 </style>
+<link rel="stylesheet" href="/site-redesign-2027.css">
 </head>
 <body>
-{% include header.html %}
+{% include header-2027.html %}
 <main class="case-study">
-  <section class="case-hero">
-    <div class="container case-grid">
-      <div>
-        <a class="case-back" href="work.html">← Completed Roofing Projects</a>
-        <h1>Hail Damage Roof Replacement<br><span>Colleyville, TX</span></h1>
-        <p>83 squares of Owens Corning TruDefinition Duration shingles in Driftwood, installed on a steep 12/12 roof in one day.</p>
-        <a href="/#inspection-form" class="btn btn-primary">Schedule a Free Roof Inspection</a>
-      </div>
-      <img src="/assets/projects/colleyville/finished-roof.webp" alt="Completed Colleyville roof replacement on a brick home with Owens Corning Duration Driftwood shingles" width="788" height="1050" fetchpriority="high">
-    </div>
-  </section>
+  <section class="p4-hero" style="--p4-hero-image:url('/assets/projects/colleyville/finished-roof.webp')" id="home"><div class="p4-hero-copy"><a class="case-back" href="work.html">← Completed Roofing Projects</a><h1>Hail Damage Roof Replacement<br><span>Colleyville, TX</span></h1><p>83 squares of Owens Corning TruDefinition Duration shingles in Driftwood, installed on a steep 12/12 roof in one day.</p><div class="hero-btns"><a href="#inspection-form" class="btn btn-primary">Schedule a Free Roof Inspection</a></div><img class="p4-mascot" src="/parker-panther.png" alt="Parker the Panther, 4P Roofing mascot"></div>{% include hero-form-2027.html %}</section>
+{% include trust-2027.html %}
+
   <section class="case-block"><div class="container">
     <h2>Project Details</h2>
     <dl class="case-details">
@@ -89,10 +82,10 @@ nav_active: work
       <h2>Need a Roof Inspection in Colleyville?</h2>
       <p>Our team can inspect your roof, photograph visible concerns and explain whether <a href="roof-repair.html">repair</a> or <a href="roof-replacement.html">replacement</a> makes sense. Learn more about <a href="storm-damage-roofing.html">storm damage roofing</a> and our <a href="roof-inspection.html">free roof inspections</a>.</p>
     </div>
-    <a href="/#inspection-form" class="btn btn-primary">Request a Free Inspection</a>
+    <a href="#inspection-form" class="btn btn-primary">Request a Free Inspection</a>
   </div></section>
 </main>
-{% include footer.html %}
+{% include footer-2027.html %}
 {% include nav-script.html %}
 </body>
 </html>

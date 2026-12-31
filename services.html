@@ -106,31 +106,23 @@ nav_active: services
   }
   @media (prefers-reduced-motion: reduce) { .btn, .svc-link { transition: none !important; } }
 </style>
+<link rel="stylesheet" href="/site-redesign-2027.css">
 </head>
 <body>
 
-{% include header.html %}
+{% include header-2027.html %}
 
 <!-- ===== PAGE HERO ===== -->
-<section class="page-hero">
-  <div class="container">
-    <div class="hero-copy">
-      <h1>Built on Trust.<br><span class="text-accent">Built on Excellence.</span></h1>
-      <p>Your home deserves a roof you can count on, and a contractor who stands behind it. 4P Roofing serves Burleson and the surrounding DFW area with thorough inspections, honest recommendations, and quality repairs and replacements. From your first call to the final cleanup, we keep you informed and pay attention to the details that protect your home.</p>
-      <div class="hero-btns">
-        <a href="/#inspection-form" class="btn btn-primary btn-glow">
+<section class="p4-hero" id="home"><div class="p4-hero-copy"><h1>Built on Trust.<br><span class="text-accent">Built on Excellence.</span></h1><p>Your home deserves a roof you can count on, and a contractor who stands behind it. 4P Roofing serves Burleson and the surrounding DFW area with thorough inspections, honest recommendations, and quality repairs and replacements. From your first call to the final cleanup, we keep you informed and pay attention to the details that protect your home.</p><div class="hero-btns"><a href="#inspection-form" class="btn btn-primary btn-glow">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
           Schedule My Roof Inspection
         </a>
-        <a href="tel:8177131407" class="btn btn-outline">
+<a href="tel:8177131407" class="btn btn-outline">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           (817) 713-1407
-        </a>
-      </div>
-    </div>
-  </div>
-  <img class="hero-mascot" src="/parker-panther.png" alt="Parker the Panther, the 4P Roofing mascot, waving">
-</section>
+        </a></div><img class="p4-mascot" src="/parker-panther.png" alt="Parker the Panther, 4P Roofing mascot"></div>{% include hero-form-2027.html %}</section>
+{% include trust-2027.html %}
+
 
 <!-- ===== SERVICES ===== -->
 <div class="svc-body">
@@ -221,42 +213,22 @@ nav_active: services
 
       <video class="w3" autoplay muted loop playsinline preload="auto" aria-label="Aerial view of a house during a roof replacement">
         <source src="/Colt%20Henderson%20Video.mp4" type="video/mp4">
-        <source src="/Colt%20Henderson%20Video%201.mp4" type="video/mp4">
-        <source src="/Colt%20Henderson%20Video1.mp4" type="video/mp4">
-        <source src="/Colt_Henderson_Video.mp4" type="video/mp4">
-        <source src="/roof-project-1.mp4" type="video/mp4">
       </video>
 
       <video class="w3" autoplay muted loop playsinline preload="auto" aria-label="Aerial view of a roof with underlayment installed">
         <source src="/Colt%20Henderson%20Video%202.mp4" type="video/mp4">
-        <source src="/Colt%20Henderson%20Video2.mp4" type="video/mp4">
-        <source src="/Colt%20Henderson%20Video_2.mp4" type="video/mp4">
-        <source src="/Colt_Henderson_Video_2.mp4" type="video/mp4">
-        <source src="/roof-project-2.mp4" type="video/mp4">
       </video>
 
       <video class="w3" autoplay muted loop playsinline preload="auto" aria-label="Overhead view of a roof with underlayment installed">
         <source src="/Colt%20Henderson%20Video%203.mp4" type="video/mp4">
-        <source src="/Colt%20Henderson%20Video3.mp4" type="video/mp4">
-        <source src="/Colt%20Henderson%20Video_3.mp4" type="video/mp4">
-        <source src="/Colt_Henderson_Video_3.mp4" type="video/mp4">
-        <source src="/roof-project-3.mp4" type="video/mp4">
       </video>
 
       <video class="w2" autoplay muted loop playsinline preload="auto" aria-label="Crew installing shingles on a roof">
         <source src="/Colt%20Henderson%20Video%204.mp4" type="video/mp4">
-        <source src="/Colt%20Henderson%20Video4.mp4" type="video/mp4">
-        <source src="/Colt%20Henderson%20Video_4.mp4" type="video/mp4">
-        <source src="/Colt_Henderson_Video_4.mp4" type="video/mp4">
-        <source src="/roof-project-4.mp4" type="video/mp4">
       </video>
 
       <video class="w2 w-last" autoplay muted loop playsinline preload="auto" aria-label="Crew installing shingles along a roof edge">
         <source src="/Colt%20Henderson%20Video%205.mp4" type="video/mp4">
-        <source src="/Colt%20Henderson%20Video5.mp4" type="video/mp4">
-        <source src="/Colt%20Henderson%20Video_5.mp4" type="video/mp4">
-        <source src="/Colt_Henderson_Video_5.mp4" type="video/mp4">
-        <source src="/roof-project-5.mp4" type="video/mp4">
       </video>
 
     </div>
@@ -283,11 +255,12 @@ nav_active: services
         <p>That's what the free inspection is for — no pressure, no obligation.</p>
       </div>
     </div>
-    <a href="/#inspection-form" class="btn btn-white">Schedule My Free Inspection →</a>
+    <a href="#inspection-form" class="btn btn-white">Schedule My Free Inspection →</a>
   </div>
 </section>
 
-{% include footer.html %}
+<section class="p4-related" aria-label="Related roofing information"><div class="container"><div class="p4-related-inner"><h2>Explore Related Roofing Services &amp; Resources</h2><div class="p4-links"><a href="/resources.html">Roofing Resources</a><a href="/service-areas.html">DFW Service Areas</a><a href="/reviews.html">Homeowner Reviews</a></div></div></div></section>
+{% include footer-2027.html %}
 
 {% include nav-script.html %}
 
