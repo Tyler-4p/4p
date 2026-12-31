@@ -1123,6 +1123,14 @@ footer#contact{background:#eef6fc!important;color:#101820;border-top:1px solid #
 @media(max-width:850px){header .logo-img{height:72px;max-width:135px}header .nav-wrap{min-height:82px}.hero .hero-inner{padding-top:42px!important;padding-bottom:183px!important}.hero .hero-mascot{height:175px!important;right:10px!important}#contact .footer-grid{grid-template-columns:1fr 1fr;gap:30px 24px}#contact .footer-bottom{justify-content:flex-start}}
 @media(max-width:480px){.hero .hero-inner{padding-bottom:167px!important}.hero .hero-mascot{height:158px!important}footer#contact{padding-top:36px}#contact .footer-grid{grid-template-columns:1fr;gap:29px}#contact .footer-brand p{max-width:100%}#contact .footer-bottom{display:grid;gap:8px;padding-bottom:80px}#contact .footer-logo-img{height:110px}}
 </style>
+<style>
+/* Full-bleed desktop hero: the aerial photograph spans the browser viewport. */
+@media (min-width:851px){
+  .hero-composition{width:100%;max-width:none;margin:0;border-radius:0;padding:clamp(24px,3vw,52px) clamp(24px,4vw,72px);grid-template-columns:minmax(0,1fr) minmax(350px,min(39%,575px));gap:clamp(24px,3vw,56px);box-sizing:border-box}
+  .hero-composition .hero{min-width:0}
+  .hero-composition .hero-inspection{min-width:0;width:100%;box-sizing:border-box}
+}
+</style>
 </head>
 <body>
 <script src="/site-analytics.js"></script>
